@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Commitments{% endblock %}
+{% block content %}
+<h1>Commitments</h1>
+{% if not items %}<p class="muted">Nothing approved yet.</p>{% else %}
+<table>
+  <tr><th>Task</th><th>Owner</th><th>Due</th><th>Status</th><th>Source</th></tr>
+  {% for c in items %}
+  <tr>
+    <td>{{ c.description }}{% if c.edited %} <span class="muted">(corrected)</span>{% endif %}</td>
+    <td>{{ c.owner }}</td><td>{{ c.due }}</td><td>{{ c.status }}</td>
+    <td><a href="/calls/{{ c.call_id }}/review#draft-{{ c.draft_id }}">“{{ c.quote }}”</a><br>
+        <span class="muted">{{ c.call_title }} · approved by {{ c.reviewer }}</span></td>
+  </tr>
+  {% endfor %}
+</table>
+{% endif %}
+
+<h2>Calls</h2>
+<ul>
+{% for c in calls %}<li><a href="/calls/{{ c.id }}/review">{{ c.title }}</a> <span class="muted">· {{ c.date }} · job {{ c.state or '—' }}</span></li>{% endfor %}
+</ul>
+{% endblock %}

@@ -1,4 +1,4 @@
-"""FastAPI app: the upload API. Screens are added in app/ui.py (step 4)."""
+"""FastAPI app: the upload API, plus the screens in app/ui.py (step 4)."""
 import os
 import secrets
 from datetime import date
@@ -9,10 +9,12 @@ from pydantic import BaseModel, Field
 
 from app.calls import ConflictError, call_status, create_call
 from app.db import connect
+from app.ui import router as ui_router
 
 MAX_TRANSCRIPT_CHARS = int(os.environ.get("MAX_TRANSCRIPT_CHARS", "60000"))
 
 app = FastAPI(title="Call commitments")
+app.include_router(ui_router)
 
 
 def require_demo_key(x_demo_key: str | None = Header(default=None)) -> None:

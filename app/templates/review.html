@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}Review · {{ call.title }}{% endblock %}
+{% block content %}
+<h1>Review call: {{ call.title }}</h1>
+<p class="muted">{{ call.date }} · {{ call.timezone }}{% if model %} · {{ model }}{% endif %}
+  {% if job %} · job {{ job[0] }} (attempt {{ job[1] }}){% endif %}{% if call.read_only %} · <span class="badge">read-only</span>{% endif %}</p>
+{% if job and job[2] and job[0] != 'done' %}<p class="badge no">Last error: {{ job[2] }}</p>{% endif %}
+
+<h2>Proposed commitments ({{ commitments|length }})</h2>
+{% if not commitments %}<p class="muted">No proposals yet{% if job %} (job is {{ job[0] }}){% endif %}.</p>{% endif %}
+{% for d in commitments %}
+<div class="card" id="draft-{{ d.id }}">
+  <div class="quote">
+    {% if d.minute %}<a class="minute" href="#line-{{ d.line_no }}">{{ d.minute }}</a> · {{ d.speaker }}:{% endif %}
+    {{ d.line_html }}
+  </div>
+  <p class="muted">Lines {{ d.start_line }}–{{ d.end_line }} · quote check: {{ d.quote_check }}
+    {% if d.due_phrase %} · said: “{{ d.due_phrase }}”{% endif %}
+    {% if d.flags %}<span class="flags">{% for f in d.flags %} <span>{{ f }}</span>{% endfor %}</span>{% endif %}</p>
+  {% if d.decision %}
+    <p><span class="badge {{ 'ok' if d.decision == 'approved' else 'no' }}">{{ d.decision }}</span>
+       by {{ d.reviewer }} · <strong>{{ d.description }}</strong> · {{ d.owner_name or '—' }} · {{ d.due_label }} (model's proposal)</p>
+    {% if d.changes %}<p class="muted">Corrected by the reviewer:</p><ul>
+      {% for field, c in d.changes.items() %}<li>{{ field }}: {{ c.before if c.before is not none else '—' }} → <strong>{{ c.after if c.after is not none else '—' }}</strong></li>{% endfor %}
+    </ul>{% endif %}
+  {% elif call.read_only %}
+    <p><strong>{{ d.description }}</strong> · {{ d.owner_name or '—' }} · {{ d.due_label }}</p>
+  {% else %}
+  <form class="review" method="post" action="/drafts/{{ d.id }}/approve">
+    <label>Task</label><input name="description" value="{{ d.description }}" required>
+    <label>Owner</label><input name="owner_name" value="{{ d.owner_name }}">
+    <label>Due</label><span><input type="date" name="due_start" value="{{ d.due_start or '' }}"> to
+      <input type="date" name="due_end" value="{{ d.due_end or '' }}"> <span class="muted">{{ d.due_label }}</span></span>
+    <label>Reviewer</label><input name="reviewer" required placeholder="your name">
+    <label>Demo key</label><input name="demo_key" type="password" required>
+    <div class="actions">
+      <button class="approve" type="submit">Approve</button>
+      <button type="submit" formaction="/drafts/{{ d.id }}/reject" formnovalidate>Reject</button>
+    </div>
+  </form>
+  {% endif %}
+</div>
+{% endfor %}
+
+<details>
+  <summary>Left out by the model ({{ discarded|length }}), with its reason</summary>
+  {% for d in discarded %}
+  <div class="card" id="draft-{{ d.id }}">
+    <div class="quote">{% if d.minute %}<a class="minute" href="#line-{{ d.line_no }}">{{ d.minute }}</a> · {{ d.speaker }}:{% endif %} {{ d.line_html }}</div>
+    <p class="muted">Why not a commitment: {{ d.discard_reason }}</p>
+  </div>
+  {% endfor %}
+</details>
+
+<h2>Transcript</h2>
+<ol class="transcript">
+{% for u in transcript %}<li id="line-{{ u.line_no }}"><span class="minute">{{ u.minute }}</span> · {{ u.speaker }}: {{ u.text }}</li>
+{% endfor %}
+</ol>
+{% endblock %}
