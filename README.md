@@ -43,6 +43,10 @@ pytest                              # DB tests run against a separate Neon branc
 Writes (upload, approve, reject) need the demo key (`X-Demo-Key` header or the form field). With `DEMO_KEY` unset,
 nothing can be written.
 
+On the live demo, call 2 is preloaded **read-only**: anyone can open `/calls/2/review` without the key, and nothing on it
+can be approved or rejected, not even with the key. Call 3 is the same call, open for the reviewer flow.
+`python scripts/seed_demo.py --reset` puts both back to their initial state.
+
 ## Data
 
 The demo uses **fictional calls only**. Real customer calls would need the customer's authorization before upload and

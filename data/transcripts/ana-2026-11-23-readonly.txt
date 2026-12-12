@@ -1,0 +1,21 @@
+# Fictional call, written for the demo (no real customer data). Same call as ana-2026-11-23, preloaded READ-ONLY:
+# anyone can open it without the demo key, and nobody (not even with the key) can approve or reject it.
+# external_id: ana-2026-11-23-readonly
+# read_only: yes
+# date: 2026-11-23
+# timezone: America/Bogota
+# title: Seguimiento de la propuesta con Distribuidora Andina (read-only)
+00:05 · Ana: Hola, Julián, gracias por el espacio. ¿Me escuchas bien?
+00:09 · Julián: Perfecto, Ana. Cuéntame cómo va todo.
+00:40 · Ana: Ya cerramos el análisis de las ventas del trimestre y salieron cosas interesantes.
+02:48 · Julián: Me interesa ver el detalle por región antes de la junta.
+03:02 · Ana: Claro, te envío el informe el viernes con el detalle por región.
+03:15 · Julián: Y si puedes, inclúyeme también las cifras de devoluciones.
+03:30 · Ana: Lo miro, depende de lo que tenga el equipo de bodega.
+09:12 · Julián: Lo otro es el precio para el próximo año.
+09:20 · Ana: Podríamos revisar el presupuesto en enero, cuando tengamos los números cerrados.
+09:31 · Julián: Sí, puede ser, lo vemos más adelante.
+17:55 · Ana: Falta que alguien le pase el contrato firmado al área legal de ustedes.
+18:10 · Julián: Yo me encargo.
+18:40 · Ana: Listo, entonces quedamos así. Gracias, Julián.
+18:44 · Julián: Gracias a ti, Ana. Hablamos.
