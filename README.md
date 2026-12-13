@@ -24,11 +24,15 @@ appears in `/commitments`. The model's draft is never edited: the correction is 
 | Failure | Answer |
 |---|---|
 | The same call arrives twice | `UNIQUE(source, external_id)` + content hash: same text = same id; different text = 409 |
-| The model times out or returns 429/5xx | Retried with growing backoff (and `retry-after`), up to 4 attempts; then `dead` and visible. 400s and refusals are not retried |
+| The model times out or returns 429/5xx | Retried with growing backoff (and `retry-after`), up to 4 attempts; then `dead`, shown in `/jobs` with every attempt and a **Reprocess** button. 400s and refusals are not retried |
 | The worker dies after the model answered | The lease expires, another worker takes the job, the old write is rejected by `lease_id`; its cost stays in `runs` |
 | Two approvals at the same time | `UNIQUE(draft_id)` on reviews and commitments: one task, the second request gets 409 |
 
 Every attempt is a row in `runs` (tokens, cost, latency, error), so cost per approved commitment counts the failures too.
+
+To see the timeout path without spending anything, start the worker with `FAULT_INJECTION=timeout`: every model call
+times out at once and the API is never called. Upload a call, watch it retry and go dead in `/jobs`, restart without
+the variable and press Reprocess. An unknown value stops the worker instead of falling back to the real API.
 
 ## Run it
 
@@ -47,13 +51,32 @@ On the live demo, call 2 is preloaded **read-only**: anyone can open `/calls/2/r
 can be approved or rejected, not even with the key. Call 3 is the same call, open for the reviewer flow.
 `python scripts/seed_demo.py --reset` puts both back to their initial state.
 
-## Data
+## Data and Ley 1581 (Colombia)
 
-The demo uses **fictional calls only**. Real customer calls would need the customer's authorization before upload and
-a data-transfer agreement: sending them to an LLM API is an international transfer of personal data (Colombia,
-Ley 1581 de 2012).
+A call transcript is personal data: names, what a customer said, and sometimes prices or phone numbers. Under Colombia's
+data protection law (Ley 1581 de 2012) it needs the person's prior authorization, and sending it abroad is an
+international transfer.
+
+Where an uploaded transcript goes in this app:
+- **Anthropic's API** (the model reads the whole text): a transfer outside Colombia;
+- **Postgres on Neon** (calls, lines, quotes in drafts) and the web service on **Render**. Log lines never carry call
+  text with line breaks, and the jobs page shows errors, never call text;
+- any tracing tool added later (Langfuse, PostHog) would be **one more recipient** and has to be listed here first.
+
+So the rules of this demo are:
+- **only fictional calls**: no real customer call is uploaded, not even "just to test";
+- calls recorded for the evaluation are **role-plays** with an invented customer and product, and **written
+  authorization from both people** (their voices are personal data too);
+- using real calls would need, before any upload, the customer's authorization (that the call is recorded, transcribed
+  and processed by an AI provider abroad), a data-transfer agreement with each provider, and a retention and deletion
+  rule. None of that exists here, which is why there are no real calls.
 
 ## Status
 
-Steps 1-4 of the plan are done (schema, idempotent upload, hand-written Postgres queue with its tests against a real
-database, the two screens). Next: the evaluation set (hand-labelled before any prompt tuning) and the failure views.
+Steps 1-5 of the plan are done (schema, idempotent upload, hand-written Postgres queue with its tests against a real
+database, the two screens, the live demo). Step 6 is under way: the timeout failure is visible (`/jobs`, Reprocess);
+the prompt-change case ("possible duplicate") comes next. Then the evaluation set, hand-labelled before any prompt
+tuning.
+
+Before building more, one discovery conversation: [what I heard](docs/lo-que-oi.md). The pain it found is finding
+commitments again, not forgetting them.

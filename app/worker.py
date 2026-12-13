@@ -115,7 +115,7 @@ def process_one(conn: psycopg.Connection, extractor) -> str | None:
 
 def run_forever(stop: threading.Event, extractor=None) -> None:
     """Polls with backoff when idle (1 s up to 30 s) instead of asking Neon every second."""
-    extractor = extractor or extract.ClaudeExtractor()
+    extractor = extractor or extract.make_extractor()
     idle = 1.0
     while not stop.is_set():
         try:

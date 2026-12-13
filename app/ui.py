@@ -14,6 +14,7 @@ from fastapi.templating import Jinja2Templates
 from markupsafe import Markup, escape
 from psycopg.types.json import Jsonb
 
+from app.calls import enqueue
 from app.db import connect
 from app.quotes import check_quote
 from app.transcript import Utterance, format_ts
@@ -180,6 +181,51 @@ def reject(draft_id: int, reviewer: str = Form(""), demo_key: str = Form(""),
         raise HTTPException(status_code=401, detail="missing or wrong demo key")
     call_id = _decide(draft_id, "rejected", reviewer, None)
     return RedirectResponse(f"/calls/{call_id}/review#draft-{draft_id}", status_code=303)
+
+
+@router.post("/calls/{call_id}/reprocess")
+def reprocess(call_id: int, demo_key: str = Form(""), x_demo_key: str | None = Header(default=None)):
+    """Only a DEAD job is reprocessed, with the same prompt and model: a new job, attempts back to 0. A done job is not
+    rerun here (it would spend again and its drafts would hide the reviewed ones). A double click is absorbed by the
+    one-active-job index."""
+    if not key_ok(demo_key, x_demo_key):
+        raise HTTPException(status_code=401, detail="missing or wrong demo key")
+    with connect() as conn, conn.transaction():
+        call = conn.execute("SELECT read_only FROM calls WHERE id = %s FOR UPDATE", (call_id,)).fetchone()
+        if call is None:
+            raise HTTPException(status_code=404, detail="call not found")
+        if call[0]:
+            raise HTTPException(status_code=403, detail="this call is read-only")
+        last = conn.execute("SELECT state, model FROM jobs WHERE call_id = %s ORDER BY id DESC LIMIT 1",
+                            (call_id,)).fetchone()
+        if last is None or last[0] != "dead":
+            raise HTTPException(status_code=409, detail="only a dead job can be reprocessed")
+        enqueue(conn, call_id, last[1])
+    return RedirectResponse("/jobs", status_code=303)
+
+
+@router.get("/jobs", response_class=HTMLResponse)
+def jobs_screen(request: Request):
+    """Every job with every attempt (runs): what failed, how many times, what it cost. No call text is shown."""
+    with connect() as conn:
+        jobs = conn.execute(
+            """SELECT j.id, j.call_id, c.title, c.read_only, j.state, j.attempts, j.max_attempts, j.prompt_version,
+                      j.model, j.last_error, j.run_at, j.updated_at,
+                      j.id = (SELECT max(id) FROM jobs WHERE call_id = j.call_id)
+               FROM jobs j JOIN calls c ON c.id = j.call_id ORDER BY j.id DESC LIMIT 100""").fetchall()
+        runs = conn.execute(
+            """SELECT job_id, attempt, status, error, stop_reason, cost_usd, latency_ms, created_at FROM runs
+               WHERE job_id = ANY(%s) ORDER BY id""", ([j[0] for j in jobs],)).fetchall()
+    by_job: dict[int, list] = {}
+    for r in runs:
+        by_job.setdefault(r[0], []).append({
+            "attempt": r[1], "status": r[2], "error": r[3] or r[4] or "", "cost": r[5], "latency_ms": r[6],
+            "at": r[7].strftime("%d %b %H:%M:%S")})
+    return templates.TemplateResponse(request, "jobs.html", {"jobs": [{
+        "id": j[0], "call_id": j[1], "title": j[2], "read_only": j[3], "state": j[4], "attempts": j[5],
+        "max_attempts": j[6], "prompt": j[7], "model": j[8], "last_error": j[9],
+        "run_at": j[10].strftime("%d %b %H:%M:%S"), "updated": j[11].strftime("%d %b %H:%M:%S"),
+        "can_reprocess": j[4] == "dead" and j[12] and not j[3], "runs": by_job.get(j[0], [])} for j in jobs]})
 
 
 @router.get("/commitments", response_class=HTMLResponse)

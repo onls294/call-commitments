@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Jobs{% endblock %}
+{% block content %}
+<h1>Jobs</h1>
+<p class="muted">Every job and every attempt. A retryable error (timeout, 429, 5xx) waits 2, 4, 8 s… and tries again, up to
+  the job's max attempts; then the job is <strong>dead</strong> and stays here until someone reprocesses it. A 400 or a
+  refusal is not retried. Each attempt is a row in <code>runs</code>, so failed attempts count in the cost.</p>
+{% if not jobs %}<p class="muted">No jobs yet.</p>{% endif %}
+{% for j in jobs %}
+<div class="card" id="job-{{ j.id }}">
+  <p><strong>Job {{ j.id }}</strong> · <a href="/calls/{{ j.call_id }}/review">{{ j.title }}</a>
+    · <span class="badge {{ 'ok' if j.state == 'done' else ('no' if j.state == 'dead' else '') }}">{{ j.state }}</span>
+    · attempt {{ j.attempts }} of {{ j.max_attempts }} · {{ j.model }} · prompt {{ j.prompt }}
+    {% if j.state == 'ready' and j.attempts %} · next try {{ j.run_at }} UTC{% endif %}</p>
+  {% if j.last_error %}<p class="muted">Last error: {{ j.last_error }}</p>{% endif %}
+  {% if j.runs %}
+  <table>
+    <tr><th>Attempt</th><th>Result</th><th>Error</th><th>Cost (USD)</th><th>Latency</th><th>At (UTC)</th></tr>
+    {% for r in j.runs %}
+    <tr><td>{{ r.attempt }}</td><td>{{ r.status }}</td><td>{{ r.error }}</td>
+        <td>{{ r.cost if r.cost is not none else '—' }}</td>
+        <td>{{ (r.latency_ms ~ ' ms') if r.latency_ms is not none else '—' }}</td><td>{{ r.at }}</td></tr>
+    {% endfor %}
+  </table>
+  {% endif %}
+  {% if j.can_reprocess %}
+  <form method="post" action="/calls/{{ j.call_id }}/reprocess">
+    <input name="demo_key" type="password" required placeholder="demo key">
+    <button type="submit">Reprocess</button>
+  </form>
+  {% endif %}
+</div>
+{% endfor %}
+{% endblock %}

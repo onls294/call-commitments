@@ -5,6 +5,13 @@
 <p class="muted">{{ call.date }} · {{ call.timezone }}{% if model %} · {{ model }}{% endif %}
   {% if job %} · job {{ job[0] }} (attempt {{ job[1] }}){% endif %}{% if call.read_only %} · <span class="badge">read-only</span>{% endif %}</p>
 {% if job and job[2] and job[0] != 'done' %}<p class="badge no">Last error: {{ job[2] }}</p>{% endif %}
+{% if job and job[0] == 'dead' and not call.read_only %}
+<form method="post" action="/calls/{{ call.id }}/reprocess">
+  <span class="muted">The job ran out of attempts ({{ job[1] }}). <a href="/jobs">See every attempt</a>.</span>
+  <input name="demo_key" type="password" required placeholder="demo key">
+  <button type="submit">Reprocess</button>
+</form>
+{% endif %}
 
 <h2>Proposed commitments ({{ commitments|length }})</h2>
 {% if not commitments %}<p class="muted">No proposals yet{% if job %} (job is {{ job[0] }}){% endif %}.</p>{% endif %}

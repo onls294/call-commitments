@@ -131,6 +131,22 @@ class ClaudeExtractor:
                          response.parsed_output.model_dump())
 
 
+class InjectedTimeout:
+    """FAULT_INJECTION=timeout: every model call times out at once, WITHOUT calling the API (no cost). It shows the
+    retries with backoff, the job going dead after max_attempts, and the Reprocess button (step 6)."""
+    def __call__(self, call_date, timezone, speakers, utterances) -> LLMResult:
+        raise RetryableError("APITimeoutError (injected: FAULT_INJECTION=timeout)")
+
+
+def make_extractor():
+    fault = os.environ.get("FAULT_INJECTION", "")
+    if fault == "timeout":
+        return InjectedTimeout()
+    if fault:
+        raise ValueError(f"unknown FAULT_INJECTION={fault!r} (known: timeout)")   # a typo must not hit the real API
+    return ClaudeExtractor()
+
+
 def _retry_after(e: anthropic.APIStatusError) -> float | None:
     try:
         value = e.response.headers.get("retry-after")
