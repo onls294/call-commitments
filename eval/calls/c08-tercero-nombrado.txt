@@ -1,0 +1,11 @@
+# Fictional call drafted by Claude for the evaluation set (step 7). No real customer data. NOT labelled.
+# external_id: eval-c08-tercero-nombrado
+# date: 2026-11-30
+# timezone: America/Bogota
+# title: Reclamo de garantía con Muebles Nogal
+00:06 · Carolina: Señor Pineda, recibimos su reclamo por la silla dañada.
+00:14 · Pineda: Sí, llegó con una pata rota.
+00:30 · Carolina: Lo lamento. Carlos, el de bodega, le lleva una silla nueva el jueves.
+00:45 · Pineda: ¿Y la dañada?
+00:52 · Carolina: Él mismo la recoge ese día.
+01:05 · Pineda: Bueno, quedo atento.

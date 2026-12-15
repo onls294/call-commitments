@@ -1,0 +1,11 @@
+# Fictional call drafted by Claude for the evaluation set (step 7). No real customer data. NOT labelled.
+# external_id: eval-c13-promesa-condicional
+# date: 2026-12-10
+# timezone: America/Bogota
+# title: Propuesta a Colegio Los Andes
+00:06 · Tomás: Rectora, ¿qué pensó de la propuesta de tabletas?
+00:15 · Rectora: Me gusta, pero depende del presupuesto del consejo.
+00:35 · Tomás: Si el consejo la aprueba, le envío el contrato el mismo día.
+00:48 · Rectora: El consejo se reúne el 16.
+01:00 · Tomás: Entonces quedo atento. Mientras tanto le mando hoy los testimonios de otros colegios.
+01:12 · Rectora: Bueno, gracias.

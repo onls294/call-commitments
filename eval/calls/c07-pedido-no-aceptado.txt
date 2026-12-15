@@ -1,0 +1,11 @@
+# Fictional call drafted by Claude for the evaluation set (step 7). No real customer data. NOT labelled.
+# external_id: eval-c07-pedido-no-aceptado
+# date: 2026-12-03
+# timezone: America/Bogota
+# title: Negociación con Panadería Trigo Dorado
+00:04 · Felipe: Doña Rosa, ¿me podría mandar el pedido de enero esta semana?
+00:12 · Rosa: Uy, Felipe, déjeme ver, todavía no sé cuánto voy a vender.
+00:30 · Felipe: Es que la fábrica cierra pedidos el 15.
+00:44 · Rosa: Entiendo, pero no le prometo nada. Depende de cómo nos vaya en Navidad.
+01:05 · Felipe: Está bien. Yo le envío hoy la lista de precios nueva para que la tenga.
+01:15 · Rosa: Bueno, mándemela.

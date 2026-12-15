@@ -1,0 +1,11 @@
+# Fictional call drafted by Claude for the evaluation set (step 7). No real customer data. NOT labelled.
+# external_id: eval-c09-fecha-corregida
+# date: 2026-12-07
+# timezone: America/Bogota
+# title: Entrega de cotización con Agro Llanos
+00:05 · Jorge: Mariana, la cotización de los fertilizantes te la mando el martes.
+00:15 · Mariana: ¿El martes? Necesito llevarla a una reunión el miércoles temprano.
+00:28 · Jorge: Entonces mejor el lunes, para que tengas tiempo de revisarla.
+00:36 · Mariana: Mucho mejor, gracias.
+01:00 · Jorge: Y si hay cambios en el precio del dólar, te aviso.
+01:10 · Mariana: Perfecto.

@@ -1,0 +1,11 @@
+# Fictional call drafted by Claude for the evaluation set (step 7). No real customer data. NOT labelled.
+# external_id: eval-c05-sin-acuerdos
+# date: 2026-12-02
+# timezone: America/Bogota
+# title: Llamada de cortesía con Textiles Ramírez
+00:04 · Natalia: Hola, don Ernesto, ¿cómo le fue con la feria?
+00:10 · Ernesto: Muy bien, mucha gente visitó el stand.
+00:35 · Natalia: Qué bueno. ¿Y la nueva línea de algodón?
+00:50 · Ernesto: Se vendió casi toda el primer día.
+01:15 · Natalia: Me alegra mucho. Bueno, solo quería saludarlo.
+01:22 · Ernesto: Gracias por llamar, Natalia. Saludos al equipo.

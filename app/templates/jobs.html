@@ -29,6 +29,13 @@
     <button type="submit">Reprocess</button>
   </form>
   {% endif %}
+  {% if j.can_rerun %}
+  <form method="post" action="/calls/{{ j.call_id }}/reprocess">
+    <span class="muted">Done under an older prompt; the current one is {{ current_prompt }}.</span>
+    <input name="demo_key" type="password" required placeholder="demo key">
+    <button type="submit">Run again with prompt {{ current_prompt }}</button>
+  </form>
+  {% endif %}
 </div>
 {% endfor %}
 {% endblock %}

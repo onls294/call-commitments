@@ -1,0 +1,10 @@
+# Fictional call drafted by Claude for the evaluation set (step 7). No real customer data. NOT labelled.
+# external_id: eval-c12-ya-hecho
+# date: 2026-12-09
+# timezone: America/Bogota
+# title: Revisión de pendientes con Hotel Mirador
+00:04 · Andrea: Señora Gómez, ¿le llegó la factura de noviembre?
+00:10 · Gómez: Sí, ya la pagamos ayer.
+00:20 · Andrea: Perfecto. Y el contrato renovado ya se lo envié el lunes.
+00:32 · Gómez: Sí, lo tengo. Lo firmo y se lo devuelvo el viernes.
+00:45 · Andrea: Muchas gracias.

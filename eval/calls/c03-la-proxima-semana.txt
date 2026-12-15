@@ -1,0 +1,12 @@
+# Fictional call drafted by Claude for the evaluation set (step 7). No real customer data. NOT labelled.
+# external_id: eval-c03-la-proxima-semana
+# date: 2026-12-01
+# timezone: America/Bogota
+# title: Llamada con Transportes Cóndor
+00:05 · Sofía: Andrés, te llamo por la tarifa de los envíos a la costa.
+00:12 · Andrés: Sí, quedé pendiente de eso.
+00:40 · Sofía: El cliente pregunta si se puede bajar un poco.
+01:02 · Andrés: Lo consulto con mi jefe y te doy una respuesta la próxima semana.
+01:15 · Sofía: Vale. ¿Y lo del seguro de carga?
+01:30 · Andrés: Eso ya está incluido, no hay que hacer nada.
+01:42 · Sofía: Perfecto, gracias.

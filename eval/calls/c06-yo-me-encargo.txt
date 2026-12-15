@@ -1,0 +1,12 @@
+# Fictional call drafted by Claude for the evaluation set (step 7). No real customer data. NOT labelled.
+# external_id: eval-c06-yo-me-encargo
+# date: 2026-11-26
+# timezone: America/Bogota
+# title: Coordinación de instalación con Clínica San Rafael
+00:05 · Valentina: Doctor Herrera, para la instalación del equipo necesitamos el plano de la sala.
+00:18 · Herrera: Ah, sí. ¿Quién lo tiene que pedir?
+00:30 · Valentina: Alguien de la clínica tiene que pedírselo a mantenimiento y enviárnoslo.
+00:41 · Herrera: Yo me encargo.
+00:50 · Valentina: Gracias. ¿Para cuándo lo tendríamos?
+01:02 · Herrera: Para el martes.
+01:10 · Valentina: Perfecto, con eso agendamos.

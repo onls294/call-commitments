@@ -14,6 +14,7 @@ from fastapi.templating import Jinja2Templates
 from markupsafe import Markup, escape
 from psycopg.types.json import Jsonb
 
+from app import extract, matching
 from app.calls import enqueue
 from app.db import connect
 from app.quotes import check_quote
@@ -60,8 +61,9 @@ def review_screen(request: Request, call_id: int):
         utterances = [Utterance(*r) for r in conn.execute(
             "SELECT line_no, start_seconds, speaker, text FROM utterances WHERE call_id = %s ORDER BY line_no",
             (call_id,)).fetchall()]
-        job = conn.execute("SELECT state, attempts, last_error FROM jobs WHERE call_id = %s ORDER BY id DESC LIMIT 1",
-                           (call_id,)).fetchone()
+        job = conn.execute(
+            "SELECT state, attempts, last_error, prompt_hash, model FROM jobs WHERE call_id = %s ORDER BY id DESC LIMIT 1",
+            (call_id,)).fetchone()
         # Drafts of the latest committed run only: an older run's drafts belong to an older prompt version.
         rows = conn.execute(
             """SELECT d.id, d.kind, d.description, d.owner_kind, d.owner_name, d.due_phrase, d.due_kind,
@@ -73,6 +75,7 @@ def review_screen(request: Request, call_id: int):
                WHERE d.call_id = %s
                  AND d.run_id = (SELECT max(run_id) FROM drafts WHERE call_id = %s)
                ORDER BY d.start_line, d.id""", (call_id, call_id)).fetchall()
+        approved = _approved_before(conn, call_id)
     by_line = {u.line_no: u for u in utterances}
     drafts = []
     for r in rows:
@@ -88,17 +91,34 @@ def review_screen(request: Request, call_id: int):
             "minute": format_ts(line.start_seconds) if line else None,
             "speaker": line.speaker if line else None,
             "line_html": highlight(line.text, r[9]) if line else escape(r[9]),
+            "match": matching.match(r[10], r[11], r[4], approved) if r[1] == "commitment" and not r[15] else None,
         })
     model = f"{rows[0][18]} · prompt {rows[0][19]}" if rows else None
     return templates.TemplateResponse(request, "review.html", {
         "call": {"id": call[0], "title": call[1], "date": call[2].strftime("%a %d %b %Y"), "timezone": call[3],
                  "read_only": call[4]},
-        "job": job, "model": model,
+        "job": job, "model": model, "can_rerun": _can_rerun(job) and not call[4],
+        "current_prompt": extract.PROMPT_VERSION,
         "commitments": [d for d in drafts if d["kind"] == "commitment"],
         "discarded": [d for d in drafts if d["kind"] == "discarded"],
         "transcript": [{"line_no": u.line_no, "minute": format_ts(u.start_seconds), "speaker": u.speaker,
                         "text": u.text} for u in utterances],
     })
+
+
+def _approved_before(conn, call_id: int) -> list[matching.Approved]:
+    """Tasks approved from an EARLIER run of this call (another prompt version): what new drafts are matched against."""
+    return [matching.Approved(*r) for r in conn.execute(
+        """SELECT c.id, d.start_line, d.end_line, c.owner_name, c.description
+           FROM commitments c JOIN drafts d ON d.id = c.draft_id
+           WHERE c.call_id = %s AND d.run_id <> (SELECT max(run_id) FROM drafts WHERE call_id = %s)
+           ORDER BY c.id""", (call_id, call_id)).fetchall()]
+
+
+def _can_rerun(job) -> bool:
+    """A done job can be run again only when the current prompt is a different one: same prompt = same answer, paid
+    twice. job = (state, attempts, last_error, prompt_hash, model)."""
+    return bool(job) and job[0] == "done" and job[3] != extract.prompt_hash(job[4], extract.PROMPT_VERSION)
 
 
 def _decide(draft_id: int, decision: str, reviewer: str, edits: dict | None) -> int:
@@ -117,6 +137,11 @@ def _decide(draft_id: int, decision: str, reviewer: str, edits: dict | None) -> 
             raise HTTPException(status_code=403, detail="this call is read-only")
         if kind != "commitment":
             raise HTTPException(status_code=422, detail="only commitment drafts can be approved or rejected")
+        if decision == "approved":
+            start, end = conn.execute("SELECT start_line, end_line FROM drafts WHERE id = %s", (draft_id,)).fetchone()
+            m = matching.match(start, end, owner, _approved_before(conn, call_id))
+            if m and m.kind == "already_approved":
+                raise HTTPException(status_code=409, detail=f"already approved as task {m.tasks[0].commitment_id}")
         after = {"description": description, "owner_name": owner, "due_kind": due_kind,
                  "due_start": due_start, "due_end": due_end}
         changes = {}
@@ -185,9 +210,10 @@ def reject(draft_id: int, reviewer: str = Form(""), demo_key: str = Form(""),
 
 @router.post("/calls/{call_id}/reprocess")
 def reprocess(call_id: int, demo_key: str = Form(""), x_demo_key: str | None = Header(default=None)):
-    """Only a DEAD job is reprocessed, with the same prompt and model: a new job, attempts back to 0. A done job is not
-    rerun here (it would spend again and its drafts would hide the reviewed ones). A double click is absorbed by the
-    one-active-job index."""
+    """A DEAD job is reprocessed: a new job, attempts back to 0. A DONE job is run again only when the current prompt
+    is another version (the prompt-change case): its new drafts are matched against what was already approved. A done
+    job with the same prompt is not rerun (same answer, paid twice). A double click is absorbed by the one-active-job
+    index."""
     if not key_ok(demo_key, x_demo_key):
         raise HTTPException(status_code=401, detail="missing or wrong demo key")
     with connect() as conn, conn.transaction():
@@ -196,11 +222,13 @@ def reprocess(call_id: int, demo_key: str = Form(""), x_demo_key: str | None = H
             raise HTTPException(status_code=404, detail="call not found")
         if call[0]:
             raise HTTPException(status_code=403, detail="this call is read-only")
-        last = conn.execute("SELECT state, model FROM jobs WHERE call_id = %s ORDER BY id DESC LIMIT 1",
-                            (call_id,)).fetchone()
-        if last is None or last[0] != "dead":
-            raise HTTPException(status_code=409, detail="only a dead job can be reprocessed")
-        enqueue(conn, call_id, last[1])
+        last = conn.execute(
+            "SELECT state, attempts, last_error, prompt_hash, model FROM jobs WHERE call_id = %s ORDER BY id DESC LIMIT 1",
+            (call_id,)).fetchone()
+        if last is None or not (last[0] == "dead" or _can_rerun(last)):
+            raise HTTPException(status_code=409, detail="only a dead job, or a done one under an older prompt, "
+                                                        "can be reprocessed")
+        enqueue(conn, call_id, last[4])
     return RedirectResponse("/jobs", status_code=303)
 
 
@@ -211,7 +239,7 @@ def jobs_screen(request: Request):
         jobs = conn.execute(
             """SELECT j.id, j.call_id, c.title, c.read_only, j.state, j.attempts, j.max_attempts, j.prompt_version,
                       j.model, j.last_error, j.run_at, j.updated_at,
-                      j.id = (SELECT max(id) FROM jobs WHERE call_id = j.call_id)
+                      j.id = (SELECT max(id) FROM jobs WHERE call_id = j.call_id), j.prompt_hash
                FROM jobs j JOIN calls c ON c.id = j.call_id ORDER BY j.id DESC LIMIT 100""").fetchall()
         runs = conn.execute(
             """SELECT job_id, attempt, status, error, stop_reason, cost_usd, latency_ms, created_at FROM runs
@@ -225,7 +253,9 @@ def jobs_screen(request: Request):
         "id": j[0], "call_id": j[1], "title": j[2], "read_only": j[3], "state": j[4], "attempts": j[5],
         "max_attempts": j[6], "prompt": j[7], "model": j[8], "last_error": j[9],
         "run_at": j[10].strftime("%d %b %H:%M:%S"), "updated": j[11].strftime("%d %b %H:%M:%S"),
-        "can_reprocess": j[4] == "dead" and j[12] and not j[3], "runs": by_job.get(j[0], [])} for j in jobs]})
+        "can_reprocess": j[4] == "dead" and j[12] and not j[3],
+        "can_rerun": j[12] and not j[3] and _can_rerun((j[4], j[5], j[9], j[13], j[8])),
+        "runs": by_job.get(j[0], [])} for j in jobs], "current_prompt": extract.PROMPT_VERSION})
 
 
 @router.get("/commitments", response_class=HTMLResponse)

@@ -27,12 +27,17 @@ appears in `/commitments`. The model's draft is never edited: the correction is 
 | The model times out or returns 429/5xx | Retried with growing backoff (and `retry-after`), up to 4 attempts; then `dead`, shown in `/jobs` with every attempt and a **Reprocess** button. 400s and refusals are not retried |
 | The worker dies after the model answered | The lease expires, another worker takes the job, the old write is rejected by `lease_id`; its cost stays in `runs` |
 | Two approvals at the same time | `UNIQUE(draft_id)` on reviews and commitments: one task, the second request gets 409 |
+| The prompt changes (v1 → v2) | A job runs with the prompt it was queued with. Under a new prompt a done call can be run again: a new job and run, approved tasks untouched. New drafts are matched against them (line ranges that share a line + same owner): a clear match shows as **already approved**, an unclear one as **possible duplicate** and the person decides. Nothing is hidden |
 
 Every attempt is a row in `runs` (tokens, cost, latency, error), so cost per approved commitment counts the failures too.
 
 To see the timeout path without spending anything, start the worker with `FAULT_INJECTION=timeout`: every model call
 times out at once and the API is never called. Upload a call, watch it retry and go dead in `/jobs`, restart without
 the variable and press Reprocess. An unknown value stops the worker instead of falling back to the real API.
+
+To see the prompt change, start the app with `PROMPT_VERSION=v2` (default `v1`): a call done under v1 offers
+**Run again with prompt v2** in `/jobs` and on its review screen. This one calls the API (one run per call). An
+unknown version stops the app.
 
 ## Run it
 
@@ -74,9 +79,10 @@ So the rules of this demo are:
 ## Status
 
 Steps 1-5 of the plan are done (schema, idempotent upload, hand-written Postgres queue with its tests against a real
-database, the two screens, the live demo). Step 6 is under way: the timeout failure is visible (`/jobs`, Reprocess);
-the prompt-change case ("possible duplicate") comes next. Then the evaluation set, hand-labelled before any prompt
-tuning.
+database, the two screens, the live demo). Step 6 is under way: the timeout and the prompt change are
+built and tested; each failure still has to be reproduced live. Then the evaluation set, hand-labelled before any
+prompt tuning: the [labelling guide](docs/labelling-guide.md) and the first [drafted calls](eval/calls/README.md) are
+drafts.
 
 Before building more, one discovery conversation: [what I heard](docs/lo-que-oi.md). The pain it found is finding
 commitments again, not forgetting them.

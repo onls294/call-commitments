@@ -1,0 +1,12 @@
+# Fictional call drafted by Claude for the evaluation set (step 7). No real customer data. NOT labelled.
+# external_id: eval-c04-solo-ideas
+# date: 2026-11-25
+# timezone: America/Bogota
+# title: Lluvia de ideas con Café Altamira
+00:06 · Lucía: Camilo, quería pensar contigo cómo vender más en diciembre.
+00:15 · Camilo: Sí, he estado pensando en eso.
+00:40 · Lucía: Podríamos hacer un combo de regalo con taza y café.
+00:55 · Camilo: Puede ser. También se podría ofrecer envío gratis.
+01:20 · Lucía: A lo mejor, aunque habría que ver los costos.
+01:41 · Camilo: Lo vemos más adelante, cuando tengamos las ventas de noviembre.
+02:00 · Lucía: Listo, lo pensamos con calma.

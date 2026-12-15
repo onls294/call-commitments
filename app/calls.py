@@ -58,14 +58,16 @@ def create_call(conn: psycopg.Connection, *, source: str, external_id: str, tran
 
 
 def enqueue(conn: psycopg.Connection, call_id: int, model: str | None = None) -> int | None:
-    """Create a job unless one is already active for the same call + prompt hash + model (double click)."""
+    """Create a job with the current prompt version, unless one is already active for the same call + prompt hash +
+    model (double click)."""
     model = model or extract.MODEL
+    version = extract.PROMPT_VERSION
     row = conn.execute(
         """INSERT INTO jobs (call_id, prompt_version, prompt_hash, model)
            VALUES (%s, %s, %s, %s)
            ON CONFLICT (call_id, prompt_hash, model) WHERE state IN ('ready', 'running') DO NOTHING
            RETURNING id""",
-        (call_id, extract.PROMPT_VERSION, extract.prompt_hash(model), model)).fetchone()
+        (call_id, version, extract.prompt_hash(model, version), model)).fetchone()
     return row[0] if row else None
 
 

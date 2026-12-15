@@ -1,0 +1,10 @@
+# Fictional call drafted by Claude for the evaluation set (step 7). No real customer data. NOT labelled.
+# external_id: eval-c14-fecha-de-calendario
+# date: 2026-12-11
+# timezone: America/Bogota
+# title: Cierre de año con Laboratorio Bioandes
+00:05 · Juliana: Doctor Salas, para el cierre contable necesito el acta de entrega.
+00:14 · Salas: Se la firmo y se la envío antes del 15 de enero, que es cuando vuelve mi asistente.
+00:30 · Juliana: Me sirve. ¿Y el informe de consumo?
+00:42 · Salas: Ese se lo mando a fin de mes.
+00:55 · Juliana: Perfecto, gracias.

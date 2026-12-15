@@ -1,0 +1,13 @@
+# Fictional call drafted by Claude for the evaluation set (step 7). No real customer data. NOT labelled.
+# external_id: eval-c10-promesa-repetida
+# date: 2026-11-23
+# timezone: America/Bogota
+# title: Seguimiento con Óptica Visión Clara
+00:04 · Daniela: Hola, Esteban. ¿Recibiste las monturas de muestra?
+00:10 · Esteban: Sí, pero faltó el catálogo.
+00:22 · Daniela: Qué pena. Te envío el catálogo mañana por correo.
+00:40 · Esteban: Gracias. También quería preguntar por los descuentos de volumen.
+01:20 · Daniela: Eso depende de la cantidad; lo hablamos cuando tengas el pedido.
+01:45 · Esteban: Listo. Entonces, ¿el catálogo?
+01:50 · Daniela: Sí, te envío el catálogo mañana por correo, sin falta.
+02:00 · Esteban: Gracias, Daniela.

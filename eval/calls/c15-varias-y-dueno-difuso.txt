@@ -1,0 +1,14 @@
+# Fictional call drafted by Claude for the evaluation set (step 7). No real customer data. NOT labelled.
+# external_id: eval-c15-varias-y-dueno-difuso
+# date: 2026-12-14
+# timezone: America/Bogota
+# title: Comité de seguimiento con Constructora Vértice
+00:05 · Gabriel: Ingeniera Rojas, repasemos los pendientes de la obra.
+00:12 · Rojas: Dale.
+00:20 · Gabriel: Primero, los planos eléctricos: los mando corregidos el miércoles.
+00:35 · Rojas: Bien. Lo de los permisos de la alcaldía lo revisamos y te contamos.
+00:50 · Gabriel: ¿Quién lo revisa?
+00:56 · Rojas: Alguien de mi equipo, todavía no sé quién.
+01:10 · Gabriel: Ok. Y la visita de obra la agendo yo para la próxima semana.
+01:25 · Rojas: Perfecto. Yo llevo las muestras de pintura ese día.
+01:40 · Gabriel: Listo, gracias.

@@ -91,7 +91,7 @@ def process_one(conn: psycopg.Connection, extractor) -> str | None:
     call_date, tz, speakers, utterances = load_call(conn, job.call_id)
     # The transaction of claim() is already committed: nothing is held open while the model thinks.
     try:
-        result = extractor(call_date, tz, speakers, utterances)
+        result = extractor(call_date, tz, speakers, utterances, prompt_version=job.prompt_version)
     except extract.RetryableError as e:
         meta = {"error": str(e), "input_tokens": e.usage[0], "output_tokens": e.usage[1],
                 "cost_usd": extract.cost_usd(job.model, *e.usage)}

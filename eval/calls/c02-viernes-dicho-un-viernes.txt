@@ -1,0 +1,13 @@
+# Fictional call drafted by Claude for the evaluation set (step 7). No real customer data. NOT labelled.
+# external_id: eval-c02-viernes-dicho-un-viernes
+# date: 2026-11-27
+# timezone: America/Bogota
+# title: Seguimiento semanal con Lácteos La Pradera
+00:03 · Diego: Hola, Paula, buen viernes.
+00:07 · Paula: Hola, Diego. ¿Cómo vamos con la propuesta de refrigeración?
+00:35 · Diego: Ya casi. Me faltan las fichas técnicas del proveedor.
+00:58 · Paula: Necesito presentarla al comité.
+01:12 · Diego: Te la envío completa el viernes, sin falta.
+01:20 · Paula: ¿Este viernes, o sea hoy, o el de la otra semana?
+01:28 · Diego: El de la otra semana; hoy no alcanzo.
+01:45 · Paula: Entendido. Gracias.

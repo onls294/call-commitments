@@ -12,6 +12,14 @@
   <button type="submit">Reprocess</button>
 </form>
 {% endif %}
+{% if can_rerun %}
+<form method="post" action="/calls/{{ call.id }}/reprocess">
+  <span class="muted">These drafts come from an older prompt; the current one is {{ current_prompt }}. Running it again
+    keeps every approved task as it is and marks new drafts that match one.</span>
+  <input name="demo_key" type="password" required placeholder="demo key">
+  <button type="submit">Run again with prompt {{ current_prompt }}</button>
+</form>
+{% endif %}
 
 <h2>Proposed commitments ({{ commitments|length }})</h2>
 {% if not commitments %}<p class="muted">No proposals yet{% if job %} (job is {{ job[0] }}){% endif %}.</p>{% endif %}
@@ -24,13 +32,18 @@
   <p class="muted">Lines {{ d.start_line }}–{{ d.end_line }} · quote check: {{ d.quote_check }}
     {% if d.due_phrase %} · said: “{{ d.due_phrase }}”{% endif %}
     {% if d.flags %}<span class="flags">{% for f in d.flags %} <span>{{ f }}</span>{% endfor %}</span>{% endif %}</p>
+  {% if d.match %}
+    <p><span class="badge {{ 'ok' if d.match.kind == 'already_approved' else '' }}">{{ 'already approved' if d.match.kind == 'already_approved' else 'possible duplicate' }}</span>
+      {% for t in d.match.tasks %} task {{ t.commitment_id }}: <strong>{{ t.description }}</strong> · {{ t.owner_name or '—' }} · lines {{ t.start_line }}–{{ t.end_line }}{% if not loop.last %};{% endif %}{% endfor %}
+      <span class="muted">{{ '(same lines, same owner: nothing to approve)' if d.match.kind == 'already_approved' else '(lines overlap but the owner differs or is unclear: you decide)' }}</span></p>
+  {% endif %}
   {% if d.decision %}
     <p><span class="badge {{ 'ok' if d.decision == 'approved' else 'no' }}">{{ d.decision }}</span>
        by {{ d.reviewer }} · <strong>{{ d.description }}</strong> · {{ d.owner_name or '—' }} · {{ d.due_label }} (model's proposal)</p>
     {% if d.changes %}<p class="muted">Corrected by the reviewer:</p><ul>
       {% for field, c in d.changes.items() %}<li>{{ field }}: {{ c.before if c.before is not none else '—' }} → <strong>{{ c.after if c.after is not none else '—' }}</strong></li>{% endfor %}
     </ul>{% endif %}
-  {% elif call.read_only %}
+  {% elif call.read_only or (d.match and d.match.kind == 'already_approved') %}
     <p><strong>{{ d.description }}</strong> · {{ d.owner_name or '—' }} · {{ d.due_label }}</p>
   {% else %}
   <form class="review" method="post" action="/drafts/{{ d.id }}/approve">

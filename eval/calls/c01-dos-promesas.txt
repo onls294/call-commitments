@@ -1,0 +1,13 @@
+# Fictional call drafted by Claude for the evaluation set (step 7). No real customer data. NOT labelled.
+# external_id: eval-c01-dos-promesas
+# date: 2026-11-24
+# timezone: America/Bogota
+# title: Reunión de cierre con Ferretería El Roble
+00:04 · Marta: Buenos días, Óscar. ¿Tienes unos minutos?
+00:08 · Óscar: Claro, Marta, dime.
+00:30 · Marta: Revisé el pedido de tornillería y hay dos referencias agotadas.
+00:52 · Óscar: ¿Y cuándo llegan?
+01:10 · Marta: Te mando el listado de reemplazos el jueves, con precios.
+01:25 · Óscar: Perfecto. Yo, por mi parte, te confirmo las cantidades finales mañana antes del mediodía.
+01:40 · Marta: Me sirve. Con eso cierro la orden.
+02:05 · Óscar: Listo, quedamos así.

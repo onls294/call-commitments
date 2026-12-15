@@ -22,9 +22,11 @@ class FakeModel:
         self.errors = list(errors)      # raised in order, one per call, before answering
         self.calls = 0
         self.before_return = None       # hook: runs after "the model answered", before the worker saves
+        self.prompt_versions = []       # which prompt each call was asked with
 
-    def __call__(self, call_date, tz, speakers, utterances):
+    def __call__(self, call_date, tz, speakers, utterances, prompt_version="v1"):
         self.calls += 1
+        self.prompt_versions.append(prompt_version)
         if self.errors:
             raise self.errors.pop(0)
         if self.before_return:
