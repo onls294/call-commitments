@@ -85,8 +85,9 @@ Where an uploaded transcript goes in this app:
 
 So the rules of this demo are:
 - **only fictional calls**: no real customer call is uploaded, not even "just to test";
-- calls recorded for the evaluation are **role-plays** with an invented customer and product, and **written
-  authorization from both people** (their voices are personal data too);
+- the evaluation calls are **all written by Claude**, fictional, with mess on purpose (interruptions, transcription
+  errors, promises taken back). There are no role-plays and no rewritten real calls (Luis, 16 Dec). If role-plays are
+  added later, they need **written authorization from both people** (their voices are personal data too);
 - using real calls would need, before any upload, the customer's authorization (that the call is recorded, transcribed
   and processed by an AI provider abroad), a data-transfer agreement with each provider, and a retention and deletion
   rule. None of that exists here, which is why there are no real calls.
@@ -127,9 +128,13 @@ duplicate delivery has no live switch and is shown by its tests.
 
 Not done yet, and not claimed:
 - **How well it finds commitments.** There is no accuracy number yet. The [labelling guide](docs/labelling-guide.md)
-  is written and its open questions are decided; the [15 drafted calls](eval/calls/README.md) are not labelled.
-  The evaluation set (about 30 calls, hand-labelled, 20 for tuning and 10 held out) is labelled in the week of
-  21 Dec, with a first baseline on 23 Dec; tuning, and a single run on the held-out set, in the week of 28 Dec.
+  is written and its open questions are decided. The [30 evaluation calls](eval/calls/README.md) are written. Their
+  labels were **proposed by a separate model run** (Claude Sonnet 5.5, given only the guide and the call: not the case
+  table, not the file name, nothing from the session that wrote the calls), and Luis **reviews and corrects every one by
+  hand** before it is a label; then he splits them, 20 for tuning and 10 held out. The scoring code
+  (`eval/scoring.py`, `eval/run_eval.py`, `eval/judge.py`) is written and tested; it has not run on labels yet.
+  **What the number will and will not say:** every call was written by Claude, so it will measure the app on calls
+  written by Claude, not on real calls.
 - **Whether it saves anyone time.** A one-week pilot with two sales reps, on role-played calls, is planned for
   4-8 Jan 2027: time to log commitments by hand against reviewing them in the app, and drafts approved unchanged.
 

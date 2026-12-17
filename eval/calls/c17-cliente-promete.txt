@@ -1,0 +1,16 @@
+# Fictional call drafted by Claude for the evaluation set (step 7). No real customer data. NOT labelled.
+# external_id: eval-c17-cliente-promete
+# date: 2026-12-02
+# timezone: America/Bogota
+# title: Seguimiento de propuesta con Panadería Trigal
+00:03 · Andrés: Doña Gloria, buenas tardes, ¿cómo va todo?
+00:07 · Gloria: Bien, mijo, aquí con el horno lleno.
+00:14 · Andrés: Le llamaba por la propuesta de las vitrinas refrigeradas.
+00:21 · Gloria: Sí, la leí. Mire, le soy sincera, me falta mostrársela a mi hijo, que es el que maneja la plata.
+00:35 · Andrés: Claro.
+00:37 · Gloria: Yo se la muestro este fin de semana y el lunes lo llamo para decirle sí o no.
+00:48 · Andrés: Perfecto, quedo pendiente de su llamada.
+00:53 · Gloria: Y le mando también las medidas del local, que usted me las pidió.
+01:01 · Andrés: Eso sí me sirve mucho, para no equivocarnos con el tamaño.
+01:08 · Gloria: Mañana se las mando por WhatsApp, que hoy no tengo el metro.
+01:15 · Andrés: Listo, doña Gloria. Gracias.

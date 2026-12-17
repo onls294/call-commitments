@@ -1,0 +1,16 @@
+# Fictional call drafted by Claude for the evaluation set (step 7). No real customer data. NOT labelled.
+# external_id: eval-c21-pedido-aceptado-tarde
+# date: 2026-12-08
+# timezone: America/Bogota
+# title: Soporte con Droguería Santa Lucía
+00:05 · Hernán: Doctora, necesito que alguien venga a revisar el lector de códigos, que no lee nada.
+00:15 · Daniela: Ay, qué pena. ¿Ya probó reiniciarlo?
+00:19 · Hernán: Tres veces.
+00:22 · Daniela: Bueno, y ¿el cable está bien conectado?
+00:27 · Hernán: Sí, todo. Necesito un técnico.
+00:31 · Daniela: Déjeme miro la agenda de los técnicos.
+00:45 · Daniela: Listo, hecho. El técnico pasa el miércoles en la mañana.
+00:52 · Hernán: Gracias. ¿Y me pueden dejar uno de reemplazo mientras tanto?
+00:58 · Daniela: Eso no sé si haya, hay muy pocos.
+01:03 · Hernán: Bueno, si se puede.
+01:06 · Daniela: Vamos a ver.

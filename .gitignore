@@ -5,3 +5,5 @@ __pycache__/
 .venv/
 .neon
 node_modules/
+# Model proposals for all 30 calls, the future held-out ones included: local only, Luis reviews them (16 Dec)
+eval/proposed/

@@ -1,0 +1,15 @@
+# Fictional call drafted by Claude for the evaluation set (step 7). No real customer data. NOT labelled.
+# external_id: eval-c20-promesa-retirada
+# date: 2026-12-07
+# timezone: America/Bogota
+# title: Negociación con Hotel Mirador del Lago
+00:06 · Camila: Señor Prieto, sobre el descuento por volumen que me pidió.
+00:13 · Prieto: Sí, el quince por ciento.
+00:18 · Camila: Mire, le envío la propuesta con el quince mañana.
+00:25 · Prieto: Excelente.
+00:28 · Camila: Bueno, espere, déjeme corregir: el quince lo tiene que aprobar mi jefe, no se lo quiero prometer.
+00:40 · Prieto: ¿Y entonces?
+00:43 · Camila: Lo que sí le mando mañana es la propuesta con el diez, que ese sí lo puedo dar yo.
+00:52 · Prieto: Bueno, mándeme esa y yo veo.
+00:58 · Camila: Y le pregunto a mi jefe por el quince, pero no le prometo nada.
+01:06 · Prieto: Entendido.

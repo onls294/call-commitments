@@ -29,6 +29,9 @@ def run(tool, **args):
     ("Write", {"file_path": "data/gold/tune/call-01.json", "content": "{}"}),
     ("Bash", {"command": "echo '{}' > data/gold/tune/call-01.json"}),
     ("PowerShell", {"command": "Set-Content data/gold/tune/call-01.json '{}'"}),
+    ("Read", {"file_path": f"{ROOT}\\eval\\proposed\\c16-llamada-larga-con-ruido.json"}),   # future held-out answers
+    ("Grep", {"pattern": "owner", "path": "eval/proposed"}),
+    ("Bash", {"command": "cat eval/proposed/*.json"}),
 ])
 def test_blocked(tool, args):
     result = run(tool, **args)
@@ -42,6 +45,8 @@ def test_blocked(tool, args):
     ("Edit", {"file_path": f"{ROOT}\\app\\ui.py", "old_string": "a", "new_string": "b"}),
     ("Bash", {"command": ".venv/Scripts/python -m pytest -q"}),
     ("Grep", {"pattern": "SKIP LOCKED", "path": f"{ROOT}\\app"}),
+    ("Bash", {"command": ".venv/Scripts/python -m scripts.propose_labels"}),     # running the script is fine
+    ("Read", {"file_path": f"{ROOT}\\eval\\calls\\c16-llamada-larga-con-ruido.txt"}),
 ])
 def test_allowed(tool, args):
     assert run(tool, **args).returncode == 0

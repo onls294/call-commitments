@@ -1,0 +1,21 @@
+# Fictional call drafted by Claude for the evaluation set (step 7). No real customer data. NOT labelled.
+# external_id: eval-c19-interrupciones
+# date: 2026-12-04
+# timezone: America/Bogota
+# title: Implementación con Colegio Montebello
+00:04 · Lorena: Coordinador, para la capacitación de profesores necesitamos—
+00:07 · Ramiro: Perdón, perdón, antes de eso, ¿ya les llegaron los usuarios?
+00:12 · Lorena: Sí, ayer los—
+00:13 · Ramiro: Porque a mí no me llegó nada.
+00:16 · Lorena: Los mandamos al correo de rectoría. Yo se los reenvío a usted ahora apenas colguemos.
+00:24 · Ramiro: Ah, bueno, gracias. Sigue, sigue.
+00:27 · Lorena: Le decía, para la capacitación necesitamos la sala de informática un día completo.
+00:35 · Ramiro: Uf, la sala está—
+00:37 · Lorena: Puede ser medio día si es más fácil.
+00:40 · Ramiro: Medio día sí. Yo hablo con la profesora Inés y le confirmo qué día, pero eso ya sería en enero.
+00:52 · Lorena: Perfecto. Y nosotros llevamos el material impreso.
+00:58 · Ramiro: ¿Para cuántos?
+01:00 · Lorena: Para los veinticinco que nos dijo.
+01:04 · Ramiro: Veintiocho, que entraron tres nuevos.
+01:08 · Lorena: Veintiocho entonces.
+01:11 · Ramiro: Listo, hablamos.

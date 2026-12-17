@@ -72,9 +72,12 @@ The one difference is `also_lines`, which only exists in labels. "Ranges that to
 
 ## Protocol
 
-- **Second labeller:** another person labels 5 calls with this guide, without seeing Luis's labels. The agreement
-  between the two (with the matching rule above) is the ceiling: no model is asked for more. Who does it: **Luis
-  decides before Mon 21 Dec**.
+- **Who proposes and who decides (Luis, 16 Dec):** a separate model run (Claude Sonnet 5.5, not the extractor's
+  Opus 5.5), given only this guide and one call, proposes the labels (`scripts/propose_labels.py`, into
+  `eval/proposed/`). Luis reviews and corrects every one; only what he saves in `data/gold/` is a label.
+- **Second labeller:** the same kind of model run, not another person (decided 8 Dec, confirmed 16 Dec). Its
+  agreement with Luis's labels is read as an upper bound with a caveat: Luis corrected from the first run's
+  proposals, so the two are not fully independent.
 - **Counts, not percentages:** "21 of 24 detected", with an interval, and how many commitments the held-out set has.
 - **Noise, measured once:** the baseline prompt runs 3 times on the tuning set. Comparisons are repeated only if that
   noise is about the size of the differences being looked for.
@@ -97,5 +100,6 @@ call that does not exist, so they do not hint at any real label:
 ## Changes
 
 - 2026-12-14: first draft (Claude).
+- 2026-12-16: labels proposed by a separate model run and corrected by Luis; the second labeller is a model run too.
 - 2026-12-16: Luis decided the two open questions: conditional promises are commitments (`conditional: true`); "yo me
   encargo" with no date is a commitment with no due date.

@@ -1,0 +1,15 @@
+# Fictional call drafted by Claude for the evaluation set (step 7). No real customer data. NOT labelled.
+# external_id: eval-c30-ya-hecho-y-repetido
+# date: 2026-12-16
+# timezone: America/Bogota
+# title: Seguimiento de cobranza con Ferretería Los Pinos
+00:05 · Adriana: Don Jaime, le llamo por la factura vencida de octubre.
+00:12 · Jaime: Sí, mija, esa ya la pagamos el lunes, le mando el soporte.
+00:20 · Adriana: Ah, no me ha llegado el soporte.
+00:24 · Jaime: Ahorita mismo se lo mando, déjeme lo busco.
+00:35 · Adriana: Gracias. ¿Y la de noviembre?
+00:39 · Jaime: Esa la pagamos el 30, cuando entra la plata de los clientes.
+00:47 · Adriana: Bueno. Entonces el 30 la de noviembre.
+00:52 · Jaime: El 30, sí, sin falta.
+00:57 · Adriana: Y no se le olvide el soporte de la de octubre.
+01:01 · Jaime: No, ya se lo mando.

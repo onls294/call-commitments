@@ -1,0 +1,14 @@
+# Fictional call drafted by Claude for the evaluation set (step 7). No real customer data. NOT labelled.
+# external_id: eval-c23-fechas-relativas
+# date: 2026-12-10
+# timezone: America/Bogota
+# title: Seguimiento con Inmobiliaria Puerto Real
+00:05 · Ricardo: Carolina, ¿cómo van los avalúos?
+00:10 · Carolina: Van. El del apartamento de Chapinero te lo entrego pasado mañana.
+00:20 · Ricardo: ¿Y el local del centro?
+00:23 · Carolina: Ese es más demorado, en dos semanas.
+00:30 · Ricardo: Bueno. Y el contrato de arrendamiento de la casa, ¿ya lo revisó el abogado?
+00:38 · Carolina: Ya lo revisó, te lo mandé ayer al correo.
+00:43 · Ricardo: Ah, no lo vi. Lo busco.
+00:47 · Carolina: Y la visita con los compradores la cuadro yo para dentro de ocho días.
+00:56 · Ricardo: Dale, perfecto.

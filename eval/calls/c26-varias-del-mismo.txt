@@ -1,0 +1,16 @@
+# Fictional call drafted by Claude for the evaluation set (step 7). No real customer data. NOT labelled.
+# external_id: eval-c26-varias-del-mismo
+# date: 2026-12-14
+# timezone: America/Bogota
+# title: Cierre de año con Ópticas Visión Clara
+00:05 · Esteban: Doctora Salas, cerremos los pendientes antes de vacaciones.
+00:11 · Salas: Sí, por favor, que me voy el 20.
+00:16 · Esteban: Uno: le mando el estado de cuenta actualizado hoy.
+00:22 · Salas: Bueno.
+00:24 · Esteban: Dos: la garantía de la máquina de lentes, la tramito yo con el fabricante esta semana.
+00:34 · Salas: Ojalá, que lleva un mes.
+00:37 · Esteban: Tres: le agendo la visita del técnico para la segunda semana de enero.
+00:46 · Salas: ¿Y lo del descuento de fin de año?
+00:50 · Esteban: Eso lo estoy mirando, no sé si alcance.
+00:55 · Salas: Bueno. Yo le dejo firmada la orden de enero antes de irme.
+01:03 · Esteban: Perfecto. Gracias, doctora.

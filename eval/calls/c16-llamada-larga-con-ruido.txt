@@ -1,0 +1,32 @@
+# Fictional call drafted by Claude for the evaluation set (step 7). No real customer data. NOT labelled.
+# external_id: eval-c16-llamada-larga-con-ruido
+# date: 2026-12-01
+# timezone: America/Bogota
+# title: Revisión trimestral con Transportes Cordillera
+00:04 · Natalia: Hola, Felipe, ¿me escuchas bien? Se me está cortando un poquito.
+00:09 · Felipe: Sí, sí, ahora sí. Perdón, estaba en la bodega.
+00:15 · Natalia: Tranquilo. Bueno, la idea hoy es repasar cómo nos fue en el trimestre y lo que viene para enero.
+00:31 · Felipe: Dale. Mira, en general bien, eh, el tema de los rastreadores funcionó, los conductores ya se acostumbraron.
+00:48 · Natalia: Qué bueno. ¿Y lo de las alertas de exceso de velocidad?
+00:55 · Felipe: Eso sí ha dado lata. Llegan muchas alertas falsas en la vía a Villavicencio, por los túneles.
+01:12 · Natalia: Ah, sí, eso es la señal. Eso lo podemos ajustar con un umbral distinto por tramo.
+01:24 · Felipe: ¿Y eso cuesta?
+01:27 · Natalia: No, eso va dentro del plan. Yo le paso el caso a soporte hoy mismo para que lo configuren.
+01:40 · Felipe: Perfecto. Otra cosa: el informe mensual llega en un formato que nadie entiende acá.
+01:52 · Natalia: Jaja, sí, me lo han dicho. ¿Qué te serviría?
+01:58 · Felipe: Pues algo más simple, kilómetros por vehículo, paradas, y ya.
+02:10 · Natalia: Podríamos armarte una plantilla más corta. Déjame ver qué se puede hacer con el equipo de datos.
+02:22 · Felipe: Bueno.
+02:25 · Natalia: Y en enero, ¿van a sumar los camiones nuevos?
+02:31 · Felipe: Eso depende de gerencia, todavía no está aprobado. Puede que sean seis, puede que sean diez.
+02:45 · Natalia: Ok. Cuando sepas me avisas y te armo la cotización.
+02:52 · Felipe: Listo. Ah, y una cosa, el contrato vence en febrero, ¿no?
+03:00 · Natalia: El 28 de febrero, sí.
+03:04 · Felipe: Bueno, para ir pensando en la renovación.
+03:09 · Natalia: Claro. Lo hablamos en enero con calma.
+03:15 · Felipe: Oye, y lo de la factura de noviembre, que salió con el valor del plan viejo.
+03:24 · Natalia: Uy, cierto. Esa la corrijo yo y te mando la nota crédito antes del viernes.
+03:33 · Felipe: Gracias, porque contabilidad me está preguntando.
+03:38 · Natalia: Sin falta. ¿Algo más?
+03:41 · Felipe: No, creo que es todo. Bueno, sí, saludos a Camilo.
+03:46 · Natalia: Se los doy. Chao, Felipe.

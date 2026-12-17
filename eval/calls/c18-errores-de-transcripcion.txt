@@ -1,0 +1,18 @@
+# Fictional call drafted by Claude for the evaluation set (step 7). No real customer data. NOT labelled.
+# external_id: eval-c18-errores-de-transcripcion
+# date: 2026-12-03
+# timezone: America/Bogota
+# title: Pedido de repuestos con Taller Hermanos Gil
+00:05 · Sebastián: Aló, ¿hablo con el señor Gil?
+00:08 · Gil: Con él, ¿quién habla?
+00:11 · Sebastián: Sebastián, de Repuestos Andina. Le llamo por el pedido de pastillas de freno.
+00:19 · Gil: Ah, sí. Necesito treinta y dos juegos, o sea tres dos, no veintitrés como salió en la orden.
+00:30 · Sebastián: Ok, treinta y dos. Le corrijo la orden y se la reenvío esta tarde.
+00:38 · Gil: Bueno. ¿Y el despacho?
+00:41 · Sebastián: El despacho sale el jueves y le llega el viernes a Sogamoso.
+00:49 · Gil: A So ga moso no, a Duitama, que el taller nuevo está allá.
+00:56 · Sebastián: Ah, perdón. A Duitama entonces.
+01:00 · Gil: Eso. Y que lo reciba Yesid, ahí va a estar él.
+01:06 · Sebastián: ¿Yesid con ye?
+01:09 · Gil: Con ye. Yesid Parra.
+01:13 · Sebastián: Anotado. Cualquier cosa me escribe.

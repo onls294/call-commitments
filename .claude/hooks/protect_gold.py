@@ -7,6 +7,10 @@ stdin; exit code 2 blocks it and stderr is shown to Claude as the reason.
 
 A guard rail, not a sandbox: a shell command that never names the folder (e.g. `grep -r . .` from the root) is not
 caught here. The `.ignore` file at the root keeps ripgrep-based search (Grep, Glob) out of the held-out folder.
+
+eval/proposed/ (added 16 Dec) holds the labels a separate model proposed for all 30 calls, before Luis reviews them and
+picks the 10 he holds out: so it holds the future held-out answers too. Claude does not open, list or search it. The
+script that writes it (scripts/propose_labels.py) is run by naming the script, which does not name the folder.
 """
 import json
 import re
@@ -14,6 +18,7 @@ import sys
 
 GOLD = "data/gold"
 HOLDOUT = "holdout"
+PROPOSED = "eval/proposed"
 WRITE = re.compile(r">|\bsed\s+-i|\brm\b|\bmv\b|\btee\b|\bcp\b|Set-Content|Out-File|Remove-Item|Move-Item|Add-Content"
                    r"|Copy-Item|New-Item|\bopen\(|write_text|\bgit\s+(checkout|restore|reset|rm|mv)\b", re.IGNORECASE)
 # Case-insensitive: the command is lowercased before matching, so "-R" is "-r" here.
@@ -24,6 +29,9 @@ def reason(tool: str, args: dict) -> str | None:
     text = json.dumps(args, ensure_ascii=False).replace("\\\\", "/").lower()
     if HOLDOUT in text:
         return "data/gold/holdout/ is the held-out set: Claude does not open it, list it or search it."
+    if PROPOSED in text:
+        return ("eval/proposed/ holds the model's proposals for all 30 calls, the future held-out ones included: "
+                "Claude does not open, list, search or change it. Luis reviews it.")
     if tool in ("Edit", "Write", "MultiEdit", "NotebookEdit"):
         path = (args.get("file_path") or args.get("notebook_path") or "").replace("\\", "/").lower()
         if f"{GOLD}/" in path:

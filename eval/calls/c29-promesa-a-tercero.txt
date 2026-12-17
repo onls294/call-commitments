@@ -1,0 +1,13 @@
+# Fictional call drafted by Claude for the evaluation set (step 7). No real customer data. NOT labelled.
+# external_id: eval-c29-promesa-a-tercero
+# date: 2026-12-16
+# timezone: America/Bogota
+# title: Entrega de equipos con Laboratorio Biomédica
+00:04 · Fernando: Doctora Ruiz, los equipos ya están listos para entregar.
+00:10 · Ruiz: Qué bien. ¿Quién los trae?
+00:13 · Fernando: Los lleva nuestro conductor, Wilmer, el viernes antes de las diez.
+00:22 · Ruiz: Perfecto. Acá los recibe la jefe de compras, la señora Beltrán.
+00:30 · Fernando: Ok. ¿Ella firma el acta?
+00:33 · Ruiz: Sí, ella firma el acta y se la devuelve con Wilmer.
+00:40 · Fernando: Listo. Y yo le mando a usted los manuales en PDF hoy.
+00:47 · Ruiz: Gracias.

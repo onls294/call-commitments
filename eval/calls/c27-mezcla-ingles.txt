@@ -1,0 +1,14 @@
+# Fictional call drafted by Claude for the evaluation set (step 7). No real customer data. NOT labelled.
+# external_id: eval-c27-mezcla-ingles
+# date: 2026-12-15
+# timezone: America/Bogota
+# title: Kickoff con StartUp Cacao Labs
+00:05 · Valeria: Hi, Tom, ¿prefieres en español?
+00:09 · Tom: Español está bien, pero a veces se me sale el inglés, sorry.
+00:15 · Valeria: No hay problema. Entonces, ¿qué necesitan para arrancar?
+00:21 · Tom: Necesitamos el acceso al dashboard para el equipo, unas cinco personas.
+00:29 · Valeria: Ok, I'll set that up. Te creo los cinco usuarios mañana.
+00:36 · Tom: Great. Y yo te mando los correos de cada uno today.
+00:42 · Valeria: Perfecto. Y la sesión de onboarding la hacemos el jueves 17, ¿te parece?
+00:50 · Tom: Sounds good, el jueves 17.
+00:55 · Valeria: Listo, mando la invitación.

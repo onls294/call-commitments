@@ -1,0 +1,21 @@
+# Fictional call drafted by Claude for the evaluation set (step 7). No real customer data. NOT labelled.
+# external_id: eval-c24-sin-compromisos-larga
+# date: 2026-12-11
+# timezone: America/Bogota
+# title: Llamada de exploración con Textiles del Valle
+00:05 · Manuel: Señora Ortiz, gracias por recibir la llamada.
+00:09 · Ortiz: Con gusto. Cuénteme.
+00:12 · Manuel: Quería entender un poco cómo manejan hoy los inventarios en la planta.
+00:20 · Ortiz: Pues todavía con hojas de cálculo, la verdad. Cada jefe de turno lleva la suya.
+00:31 · Manuel: ¿Y eso les ha dado problemas?
+00:34 · Ortiz: Uf, muchos. El mes pasado nos quedamos sin hilo azul y nadie se dio cuenta hasta el lunes.
+00:46 · Manuel: Ya. Eso es lo típico. Nosotros trabajamos con varias textileras con ese mismo problema.
+00:57 · Ortiz: ¿Y qué hacen ustedes exactamente?
+01:01 · Manuel: Un sistema que avisa cuando un insumo baja de cierto nivel, conectado a las compras.
+01:12 · Ortiz: Suena bien. Aunque ahorita no tenemos presupuesto, ese es el tema.
+01:20 · Manuel: Entiendo. A lo mejor para el próximo año.
+01:25 · Ortiz: A lo mejor. Lo tendríamos que ver con el gerente.
+01:31 · Manuel: Claro. Podríamos hacer una demostración en algún momento, sin compromiso.
+01:39 · Ortiz: Puede ser. Lo pensamos.
+01:43 · Manuel: Perfecto. Pues nada, fue un gusto.
+01:47 · Ortiz: Igualmente, gracias.

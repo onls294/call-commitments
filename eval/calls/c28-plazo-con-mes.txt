@@ -1,0 +1,12 @@
+# Fictional call drafted by Claude for the evaluation set (step 7). No real customer data. NOT labelled.
+# external_id: eval-c28-plazo-con-mes
+# date: 2026-12-15
+# timezone: America/Bogota
+# title: Contrato de mantenimiento con Edificio Torre Norte
+00:05 · Gustavo: Administradora, para el contrato de ascensores le cuento los tiempos.
+00:12 · Mónica: Dígame.
+00:14 · Gustavo: La propuesta formal se la envío a más tardar el 22.
+00:21 · Mónica: Bien. ¿Y la inspección inicial?
+00:25 · Gustavo: Esa la hacemos la primera semana de enero, ya la tengo en el calendario.
+00:34 · Mónica: Perfecto. Yo le paso el acta de la asamblea a finales de esta semana, para que vea lo que aprobaron.
+00:46 · Gustavo: Gracias. Con eso ajusto el valor.

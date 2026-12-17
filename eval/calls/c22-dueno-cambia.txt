@@ -1,0 +1,13 @@
+# Fictional call drafted by Claude for the evaluation set (step 7). No real customer data. NOT labelled.
+# external_id: eval-c22-dueno-cambia
+# date: 2026-12-09
+# timezone: America/Bogota
+# title: Coordinación de evento con Café Altamira
+00:04 · Juliana: Mauricio, para la feria necesitamos el stand armado el sábado temprano.
+00:12 · Mauricio: Sí. Yo me encargo del montaje.
+00:17 · Juliana: ¿Tú mismo?
+00:20 · Mauricio: Bueno, no, mejor que lo haga Esteban, que tiene la camioneta. Él lo monta el sábado a las seis.
+00:32 · Juliana: Perfecto. ¿Y las muestras de café?
+00:36 · Mauricio: Esas las llevo yo el sábado.
+00:40 · Juliana: Y yo me encargo de los volantes, los recojo en la imprenta el viernes.
+00:48 · Mauricio: Listo. Nos vemos allá.
