@@ -42,6 +42,8 @@ def test_fault_injection_is_off_unless_asked_and_a_typo_fails_loud(monkeypatch):
     assert isinstance(extract.make_extractor(), extract.ClaudeExtractor)
     monkeypatch.setenv("FAULT_INJECTION", "timeout")
     assert isinstance(extract.make_extractor(), extract.InjectedTimeout)
+    monkeypatch.setenv("FAULT_INJECTION", "crash_after_model")
+    assert isinstance(extract.make_extractor(), extract.ClaudeExtractor)    # the real model: the crash comes after it
     monkeypatch.setenv("FAULT_INJECTION", "timeuot")
     with pytest.raises(ValueError):
         extract.make_extractor()
@@ -105,3 +107,26 @@ def test_a_read_only_call_is_not_reprocessed(client, conn):
     kill_with_timeouts(conn)
     assert client.post(f"/calls/{call_id}/reprocess", data={"demo_key": KEY}).status_code == 403
     assert 'action="/calls/' not in client.get("/jobs").text
+
+
+class Died(Exception):
+    """Stands in for os._exit in tests: the process would end here."""
+
+
+def test_crash_after_model_dies_before_saving_then_attempt_2_saves_once(conn, monkeypatch):
+    monkeypatch.setenv("FAULT_INJECTION", "crash_after_model")
+    monkeypatch.setattr(worker, "_die", lambda code: (_ for _ in ()).throw(Died(code)))
+    add_call(conn)
+    model = FakeModel()
+    with pytest.raises(Died):
+        worker.process_one(conn, model)                       # attempt 1: the model answered, then the process died
+    assert model.calls == 1
+    assert conn.execute("SELECT state, attempts FROM jobs").fetchone() == ("running", 1)
+    assert conn.execute("SELECT count(*) FROM runs").fetchone()[0] == 0   # it died before writing: no run, no cost row
+    assert conn.execute("SELECT count(*) FROM drafts").fetchone()[0] == 0
+    assert worker.process_one(conn, model) is None            # its lease still holds: nobody can take it yet
+    conn.execute("UPDATE jobs SET locked_until = now() - interval '1 second'")   # 4 minutes later
+    assert worker.process_one(conn, model) == "done"          # attempt 2, same variable still set: it saves
+    assert conn.execute("SELECT state, attempts FROM jobs").fetchone() == ("done", 2)
+    assert conn.execute("SELECT status, attempt FROM runs").fetchall() == [("committed", 2)]
+    assert conn.execute("SELECT count(*) FROM drafts").fetchone()[0] == 3     # one result, nothing duplicated

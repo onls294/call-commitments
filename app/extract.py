@@ -156,8 +156,8 @@ def make_extractor():
     fault = os.environ.get("FAULT_INJECTION", "")
     if fault == "timeout":
         return InjectedTimeout()
-    if fault:
-        raise ValueError(f"unknown FAULT_INJECTION={fault!r} (known: timeout)")   # a typo must not hit the real API
+    if fault and fault != "crash_after_model":       # crash_after_model calls the real model; the worker dies after
+        raise ValueError(f"unknown FAULT_INJECTION={fault!r} (known: timeout, crash_after_model)")   # a typo must not hit the real API
     return ClaudeExtractor()
 
 

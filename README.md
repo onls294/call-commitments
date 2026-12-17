@@ -6,6 +6,13 @@ to a follow-up list. Tentative ideas ("we could review the budget") are shown as
 
 It is a **workflow, not an agent**: code controls the order, the states and every write. The model only proposes.
 
+**Live demo:** https://call-commitments.onrender.com (free plan: if it has been idle, the first page takes about a
+minute to wake up). Without the demo key you can look at everything and change nothing:
+- `/calls/2/review`: a fictional call (Ana, Mon 23 Nov), what the model proposed, the quote highlighted in the
+  transcript, and what it left out and why;
+- `/commitments`: the follow-up list of approved tasks;
+- `/jobs`: every job and every attempt, with its cost, latency and error, including the failures below.
+
 ```
 Browser ──► FastAPI (API + 2 screens) ──► PostgreSQL (Neon)
                                             calls · utterances · jobs · runs · drafts · reviews · commitments
@@ -21,19 +28,27 @@ appears in `/commitments`. The model's draft is never edited: the correction is 
 
 ## What can go wrong, and what the code does
 
-| Failure | Answer |
-|---|---|
-| The same call arrives twice | `UNIQUE(source, external_id)` + content hash: same text = same id; different text = 409 |
-| The model times out or returns 429/5xx | Retried with growing backoff (and `retry-after`), up to 4 attempts; then `dead`, shown in `/jobs` with every attempt and a **Reprocess** button. 400s and refusals are not retried |
-| The worker dies after the model answered | The lease expires, another worker takes the job, the old write is rejected by `lease_id`; its cost stays in `runs` |
-| Two approvals at the same time | `UNIQUE(draft_id)` on reviews and commitments: one task, the second request gets 409 |
-| The prompt changes (v1 → v2) | A job runs with the prompt it was queued with. Under a new prompt a done call can be run again: a new job and run, approved tasks untouched. New drafts are matched against them (line ranges that share a line + same owner): a clear match shows as **already approved**, an unclear one as **possible duplicate** and the person decides. Nothing is hidden |
+| Failure | Answer | How it shows |
+|---|---|---|
+| The same call arrives twice | `UNIQUE(source, external_id)` + content hash: same text = same id; different text = 409 | In the tests (`test_api_upload.py`, `test_same_job_delivered_twice_gives_one_committed_run`); there is no live switch for it |
+| The model times out or returns 429/5xx | Retried with growing backoff (and `retry-after`), up to 4 attempts; then `dead`, shown in `/jobs` with every attempt and a **Reprocess** button. 400s and refusals are not retried | Live, with `FAULT_INJECTION=timeout` |
+| The worker dies after the model answered | The lease (4 min) expires, another attempt takes the job and saves once. If the old worker comes back late (a zombie), its write is rejected by `lease_id` and its cost stays in `runs` as `rejected`. A worker that **dies and never comes back** writes nothing, so its cost is **not** in `runs` | Live, with `FAULT_INJECTION=crash_after_model` |
+| Two approvals at the same time | `UNIQUE(draft_id)` on reviews and commitments: one task, the second request gets 409 | In the tests |
+| The prompt changes (v1 → v2) | A job runs with the prompt it was queued with. Under a new prompt a done call can be run again: a new job and run, approved tasks untouched. New drafts are matched against them (line ranges that share a line + same owner): a clear match shows as **already approved**, an unclear one as **possible duplicate** and the person decides. Nothing is hidden | Live, with `PROMPT_VERSION=v2` |
 
-Every attempt is a row in `runs` (tokens, cost, latency, error), so cost per approved commitment counts the failures too.
+Every attempt that gets an answer or an error back is a row in `runs` (tokens, cost, latency, error), so cost per
+approved commitment counts the failures too. The one exception is the process that dies mid-call (row 3): Anthropic
+bills that call and the app never sees it.
 
 To see the timeout path without spending anything, start the worker with `FAULT_INJECTION=timeout`: every model call
 times out at once and the API is never called. Upload a call, watch it retry and go dead in `/jobs`, restart without
 the variable and press Reprocess. An unknown value stops the worker instead of falling back to the real API.
+
+To see the worker die, start it with `FAULT_INJECTION=crash_after_model`: on a job's **first** attempt it calls the
+real model and, as soon as the answer arrives, ends the process with `os._exit(1)` before saving. On the live demo the
+worker runs inside the web process, so the whole service restarts. When the 4-minute lease expires, attempt 2 takes
+the job and saves (later attempts are not crashed, so the variable can stay set). In `/jobs` the job reads
+"attempt 2 of 4" with **one** committed run and one set of drafts. It costs two model calls.
 
 To see the prompt change, start the app with `PROMPT_VERSION=v2` (default `v1`): a call done under v1 offers
 **Run again with prompt v2** in `/jobs` and on its review screen. This one calls the API (one run per call). An
@@ -76,13 +91,41 @@ So the rules of this demo are:
   and processed by an AI provider abroad), a data-transfer agreement with each provider, and a retention and deletion
   rule. None of that exists here, which is why there are no real calls.
 
-## Status
+## Reproduced live (16 Dec 2026)
 
-Steps 1-5 of the plan are done (schema, idempotent upload, hand-written Postgres queue with its tests against a real
-database, the two screens, the live demo). Step 6 is under way: the timeout and the prompt change are
-built and tested; each failure still has to be reproduced live. Then the evaluation set, hand-labelled before any
-prompt tuning: the [labelling guide](docs/labelling-guide.md) and the first [drafted calls](eval/calls/README.md) are
-drafts.
+Each step was then checked by a separate read-only agent that only opened the pages (GET) and reported what it saw,
+without being told what to expect.
+
+- **Timeout.** With `FAULT_INJECTION=timeout` and `PROMPT_VERSION=v2`, "Run again with prompt v2" on call 3 made job 4:
+  four attempts, each "APITimeoutError (injected)", USD 0, then `dead` with a Reprocess button. The waits between
+  attempts were about 4, 7 and 11 s: the queue's backoff (2, 4, 8 s) plus the worker's idle polling.
+  **Found live:** Reprocess was pressed three more times while the fault was still on, and each press made another
+  job that died the same way (jobs 5-7, USD 0). Reprocess does not warn that a fault is still injected.
+- **Prompt change.** With the fault removed, Reprocess made job 8 under v2: done in one attempt, USD 0.0157. Both tasks
+  approved under v1 (Ana, and Julián with no date) came back as **already approved** (same lines, same owner), with
+  nothing to approve, even though v2 worded Ana's task differently. `/commitments` still has two tasks.
+- **Known issue:** after a call is run again, the links in `/commitments` point at the v1 drafts, which the review
+  screen no longer shows. The page opens, but not at the card.
+
+## Cost
+
+One call through the model (Claude Opus 5.5, effort `low`, Ana's call) cost **USD 0.0155** (jobs 2 and 3, 12 Dec 2026,
+from the `runs` table shown in `/jobs`). A daily cap (`DAILY_RUN_CAP`, 40 model calls, every attempt counted) stops a
+loop from spending: past it, jobs wait in `ready` until the next day. The web service is on Render's free plan.
+
+## Status (16 Dec 2026)
+
+Done: steps 1-6 of the plan. Schema, idempotent upload, a hand-written Postgres queue tested against a real database,
+the two screens, the live demo, and the failures above, built and tested; the timeout and the prompt change
+reproduced live (below), the dying worker next.
+
+Not done yet, and not claimed:
+- **How well it finds commitments.** There is no accuracy number yet. The [labelling guide](docs/labelling-guide.md)
+  is written and its open questions are decided; the [15 drafted calls](eval/calls/README.md) are not labelled.
+  The evaluation set (about 30 calls, hand-labelled, 20 for tuning and 10 held out) is labelled in the week of
+  21 Dec, with a first baseline on 23 Dec; tuning, and a single run on the held-out set, in the week of 28 Dec.
+- **Whether it saves anyone time.** A one-week pilot with two sales reps, on role-played calls, is planned for
+  4-8 Jan 2027: time to log commitments by hand against reviewing them in the app, and drafts approved unchanged.
 
 Before building more, one discovery conversation: [what I heard](docs/lo-que-oi.md). The pain it found is finding
 commitments again, not forgetting them.

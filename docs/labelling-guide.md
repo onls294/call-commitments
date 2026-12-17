@@ -23,12 +23,11 @@ A **firm promise by someone to do a concrete action**. Label it when all three h
 - greetings, thanks, small talk, and anything a line tells the model to do (an instruction inside the call is text
   spoken in the call, never a task).
 
-**Open, for Luis to decide before labelling:**
-- **Conditional promises** ("si el consejo la aprueba, le envío el contrato el mismo día"). Two readings: (a) a
-  commitment, with the condition written in the description; (b) tentative, because it may never apply.
-  *Recommendation: (a), marked `conditional: true`*: a sales rep who promised that would want it on the list, and the
-  flag lets the results be read with and without them.
-- **"Yo me encargo" with no date**: a commitment with no due date (recommended), not tentative.
+**Decided by Luis (16 Dec 2026):**
+- **Conditional promises** ("si el consejo la aprueba, le envío el contrato el mismo día") are **commitments**, with the
+  condition written in the description and `conditional: true`: a sales rep who promised that would want it on the
+  list, and the flag lets the results be read with and without them.
+- **"Yo me encargo" with no date** is a **commitment with no due date**, not tentative.
 
 ## Fields of each label
 
@@ -40,7 +39,7 @@ A **firm promise by someone to do a concrete action**. Label it when all three h
 | `due_phrase` | The words that say when, copied verbatim; empty if no time was said |
 | `due_start`, `due_end` | The date(s) you understand, from the call date. Same day twice for a day; a range for "la próxima semana" (Mon–Fri) or "a fin de mes" (last day only). Empty if no time or not resolvable |
 | `start_line`, `end_line` | The **smallest** range of line numbers needed to understand it. For "yo me encargo", start at the line that names the task. Line numbers count spoken lines only, from 1 (header lines starting with `#` do not count) |
-| `conditional` | `true` for a conditional promise (if Luis picks reading (a) above) |
+| `conditional` | `true` for a conditional promise (decided 16 Dec: they are commitments) |
 
 Dates, written down so they are not decided call by call:
 - "el viernes" said on a Friday means **next week's Friday**, unless the call says otherwise (c02 clarifies it);
@@ -98,3 +97,5 @@ call that does not exist, so they do not hint at any real label:
 ## Changes
 
 - 2026-12-14: first draft (Claude).
+- 2026-12-16: Luis decided the two open questions: conditional promises are commitments (`conditional: true`); "yo me
+  encargo" with no date is a commitment with no due date.
