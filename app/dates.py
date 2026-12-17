@@ -66,9 +66,21 @@ def resolve(phrase: str | None, call_date: date) -> Due:
     for name, wd in WEEKDAYS.items():
         if re.search(rf"\b{name}\b", p):
             return _day(_next_weekday(call_date, wd))
+    # A bare day of the month ("el 20", "antes del 20"): the next one on or after the call date (17 Dec, from c26)
+    m = re.search(r"\b(?:el|del) (\d{1,2})\b(?! (?:de|por))", p)
+    if m and 1 <= int(m.group(1)) <= 31:
+        day, year, month = int(m.group(1)), call_date.year, call_date.month
+        for _ in range(3):
+            try:
+                if (d := date(year, month, day)) >= call_date:
+                    return _day(d)
+            except ValueError:
+                pass
+            year, month = (year + 1, 1) if month == 12 else (year, month + 1)
+        return Due("none", vague=True)
     if re.search(r"\bpasado manana\b", p):
         return _day(call_date + timedelta(days=2))
-    if re.search(r"\b(hoy|ahorita|ahora mismo|esta tarde|esta noche)\b", p):
+    if re.search(r"\b(hoy|today|ahorita|ahora|apenas colguemos|esta tarde|esta noche)\b", p):
         return _day(call_date)
     if re.search(r"\bmanana\b", p) and not re.search(r"\b(la|en la|por la) manana\b", p):
         return _day(call_date + timedelta(days=1))
@@ -77,14 +89,27 @@ def resolve(phrase: str | None, call_date: date) -> Due:
     count = _count(m.group(1)) if m else None
     if m and count:
         return _day(call_date + timedelta(days=count * (7 if m.group(2).startswith("semana") else 1)))
+    # Weeks are working weeks, Monday to Friday (labelling guide, 14 Dec): before 17 Dec they ran to Sunday.
+    if re.search(r"\bfin de semana\b", p):
+        saturday = call_date + timedelta(days=(5 - call_date.weekday()) % 7)
+        return Due("range", saturday, saturday + timedelta(days=1))
     if re.search(r"\b(esta semana|en la semana)\b", p):
-        return Due("range", call_date, call_date + timedelta(days=6 - call_date.weekday()))
+        friday = call_date + timedelta(days=4 - call_date.weekday())
+        return Due("range", call_date, max(friday, call_date))
     if re.search(r"\b(proxima semana|semana que viene|otra semana|siguiente semana)\b", p):
         monday = call_date + timedelta(days=7 - call_date.weekday())
-        return Due("range", monday, monday + timedelta(days=6))
+        return Due("range", monday, monday + timedelta(days=4))
+    # "la segunda semana de enero": the week of that month's 2nd Monday, Monday to Friday
+    m = re.search(r"\b(primera|segunda|tercera|cuarta) semana de (\w+)", p)
+    if m and m.group(2) in MONTHS:
+        month = MONTHS[m.group(2)]
+        year = call_date.year if month >= call_date.month else call_date.year + 1
+        first_monday = date(year, month, 1) + timedelta(days=(7 - date(year, month, 1).weekday()) % 7)
+        monday = first_monday + timedelta(weeks=["primera", "segunda", "tercera", "cuarta"].index(m.group(1)))
+        return Due("range", monday, monday + timedelta(days=4))
+    # "a fin de mes" is the last day only (labelling guide); before 17 Dec it was a range from the call date
     if re.search(r"\b(fin|final|finales|cierre) de(l)? mes\b", p):
-        last = date(call_date.year, call_date.month, calendar.monthrange(call_date.year, call_date.month)[1])
-        return Due("range", call_date, last)
+        return _day(date(call_date.year, call_date.month, calendar.monthrange(call_date.year, call_date.month)[1]))
     # "en enero", "para diciembre": the whole month, next occurrence
     for name, month in MONTHS.items():
         if re.search(rf"\b{name}\b", p):

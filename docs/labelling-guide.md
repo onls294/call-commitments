@@ -74,7 +74,7 @@ The one difference is `also_lines`, which only exists in labels. "Ranges that to
 
 - **Who proposes and who decides (Luis, 16 Dec):** a separate model run (Claude Sonnet 5.5, not the extractor's
   Opus 5.5), given only this guide and one call, proposes the labels (`scripts/propose_labels.py`, into
-  `eval/proposed/`). Luis reviews and corrects every one; only what he saves in `data/gold/` is a label.
+  `eval/proposed/`). Luis reviews them; only what he saves in `data/gold/` is a label. On 17 Dec he read most calls and accepted the proposals as they were.
 - **Second labeller:** the same kind of model run, not another person (decided 8 Dec, confirmed 16 Dec). Its
   agreement with Luis's labels is read as an upper bound with a caveat: Luis corrected from the first run's
   proposals, so the two are not fully independent.

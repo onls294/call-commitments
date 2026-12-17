@@ -4,7 +4,7 @@ Status (16 Dec 2026): **30 calls, all written by Claude, all fictional.** `c01`â
 `c16`â€¦`c30` (16 Dec) add what the first ones lacked: a long call with small talk, interruptions, transcription errors
 in names and numbers, promises made by the customer, a promise taken back, an owner that changes, relative dates and
 a subtler prompt injection. Labels are **proposed** by a separate model run (`scripts/propose_labels.py`, into
-`eval/proposed/`) and **reviewed and corrected by Luis**.
+`eval/proposed/`) and **reviewed by Luis** (17 Dec: most calls read, accepted as proposed).
 
 The plan of 7 Dec had three sources (15 drafted, 5 semi-real, 10 role-plays). **Luis decided on 16 Dec: only calls
 drafted by Claude**, no semi-real and no role-plays. The cost: the result measures the app on calls Claude wrote, not

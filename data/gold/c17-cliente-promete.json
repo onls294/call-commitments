@@ -1,7 +1,7 @@
 {
   "call": "c17-cliente-promete",
-  "status": "PROPOSED, not reviewed: Luis corrects it before it is a label",
-  "labeller": "claude-sonnet-5-5 (effort high), no context: guide + call only",
+  "status": "REVIEWED by Luis on 17 Dec 2026 (most calls read): accepted as proposed",
+  "labeller": "proposed by claude-sonnet-5-5 (no context); reviewed by Luis",
   "proposed_on": "2026-12-16",
   "guide_version": "draft-2026-12-16",
   "usage": {

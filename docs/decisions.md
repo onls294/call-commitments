@@ -1,0 +1,72 @@
+# Decisions
+
+Why the app is the way it is, in the order the decisions were made. Each one says what was chosen, what it costs, and
+what would change it.
+
+## A workflow, not an agent (8 Dec)
+
+Code controls the order, the states and every write; the model only proposes. A wrong proposal costs a reviewer a click,
+never a task nobody approved. It would change if the input stopped being one call at a time.
+
+## Code checks the quote and computes the date (8 Dec)
+
+The model copies a quote and the words that say when ("el viernes"). Code checks the quote is really in the transcript
+and turns the words into a date from the call date. A model that computes dates is wrong in ways nobody sees; a rule in
+code is wrong the same way every time, and a test can pin it.
+
+## A hand-written Postgres queue (9 Dec)
+
+`SKIP LOCKED` + a lease + `lease_id` on every write, instead of a queue service: one database to run, and the duplicate
+delivery and the zombie worker are tested against the real database. It would change with more than one worker host.
+
+## The evaluation set (14-17 Dec)
+
+- **30 calls, all written by Claude, all fictional** (Luis, 16 Dec). The plan had 5 rewritten real calls and 10
+  role-plays; they were dropped. **The cost: the number measures the app on calls Claude wrote, not on real ones.**
+- **Labels proposed by a separate model run** (Claude Sonnet 5.5, given only the labelling guide and one call: not the
+  case table, not the file name, nothing from the session that wrote the calls), **reviewed by Luis** (most calls read)
+  and accepted as proposed. The extractor is Opus 5.5, so the labeller does not share exactly its mistakes.
+- **20 for tuning, 10 held out**, split by Luis (10 short and 10 messy calls for tuning, 5 and 5 held out). The held-out labels are not in
+  the public repo until the final run, and a hook stops Claude from opening them.
+- **The matching rule was written before any label existed**: ranges that share a line and the same owner; an unclear
+  owner never matches.
+
+## Tuning: what changed from v1 to v3 (17 Dec)
+
+Measured on the 20 tuning calls only (`eval/results/`):
+
+| | v1 (×3) | v1 + date fix | v3 (×3) |
+|---|---|---|---|
+| Detected | 33 of 37, every run | 33 of 37 | 35, 35, 36 of 37 |
+| Invented (all on a line labelled tentative) | 3 | 3 | 1 |
+| Date right, of detected | 23-24 of 33 | 29 of 33 | 34 of 35, 34 of 35, 35 of 36 |
+| Cost per run | USD 0.297 | USD 0.297 | USD 0.323 |
+
+Two kinds of change:
+1. **Code (`app/dates.py`)**: weeks are working weeks (Mon-Fri), "a fin de mes" is the last day, "la segunda semana de
+   enero" is the week of the 2nd Monday, "este fin de semana", "today", "ahora" and a bare "el 20" are understood.
+2. **Prompt v3** adds four rules **the labelling guide already declared** and v1 did not say: conditional promises are
+   commitments; "no le prometo nada" takes a promise back; `other` needs a name; a time said by reference ("ese día",
+   "el de la otra semana") is copied from where the day is named.
+
+Tuning stopped there on purpose: the remaining misses are label questions (below), and more changes against 20 calls
+would fit those 20.
+
+**Said plainly, because it is a leak:** Claude wrote all 30 calls, so it knows what the held-out calls say, though not
+their labels. Every code change came from a tuning call or from the guide, and the "fin de mes" fix came from the guide
+alone (no tuning label uses it), knowing that held-out calls use phrases like it. The held-out run is the check on that.
+
+## The error I found (17 Dec)
+
+**The date code disagreed with the guide, and the tests agreed with the code.** The guide (14 Dec, before any label)
+says "la próxima semana" is Monday to Friday and "a fin de mes" is the last day. The code ran weeks to Sunday and made
+"fin de mes" a range from the call date, and `tests/test_dates.py` asserted exactly that, so every test was green. The
+evaluation found it: 9-10 of 33 dates wrong on the first baseline; fixing the code alone (no prompt change) took them to 29 of 33. The tests now follow the
+guide. **Lesson: a test written from the code checks the code against itself; the check has to come from the rule.**
+
+## Label questions for Luis (17 Dec, not tuned against)
+
+- **c01:** "Con eso cierro la orden" is labelled tentative; by the guide it may be a conditional promise (a commitment).
+- **c16:** "Cuando sepas me avisas…" / "Listo": two commitments in the label; the model finds Natalia's, not Felipe's.
+- **c19:** "eso ya sería en enero" has no date in the label; the model reads "en enero".
+- **c27:** the onboarding session has owner `none`; by the matching rule `none` never matches, so no model can find it.

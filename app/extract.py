@@ -53,7 +53,22 @@ PROMPTS = {
     "v1": SYSTEM_PROMPT,
     "v2": SYSTEM_PROMPT.replace(_DESCRIPTION_V1, _DESCRIPTION_V1[:-1] + ", at most 8 words."),
 }
-assert PROMPTS["v2"] != PROMPTS["v1"]
+# v3 (step 8, 17 Dec): tuned on the 20 tuning calls only. Each added line is a rule the labelling guide already declares
+# (written before any label) and v1 did not say: conditional promises are commitments, "no le prometo nada" takes a
+# promise back, `other` needs a name, and a time said by reference is copied from where the day is named.
+_V3_RULES = """
+- A conditional promise ("si el consejo la aprueba, le envío el contrato", "cuando sepas me avisas y te armo la
+  cotización") IS a commitment: write the condition in the description. A request the other person clearly accepts
+  ("Listo", "Dale", "Hecho") is a commitment of the person who accepted it.
+- A promise taken back or left open in the call ("no se lo quiero prometer", "pero no le prometo nada") is NOT a
+  commitment: discard it.
+- `owner_kind`="other" only for a person named by name. When a speaker promises that someone unnamed on their side
+  will do it ("el técnico pasa el miércoles"), the owner is that speaker.
+- When the time is said by reference to a moment named elsewhere in the call ("ese día", "el de la otra semana",
+  "antes de irme" after "me voy el 20"), copy into `due_phrase` the words that name that day ("el jueves",
+  "el viernes", "el 20"), not the reference."""
+PROMPTS["v3"] = SYSTEM_PROMPT.replace(_DESCRIPTION_V1, _DESCRIPTION_V1 + _V3_RULES)
+assert PROMPTS["v2"] != PROMPTS["v1"] and PROMPTS["v3"] != PROMPTS["v1"]
 if PROMPT_VERSION not in PROMPTS:       # a typo must stop the app, not queue jobs nobody can run
     raise ValueError(f"unknown PROMPT_VERSION={PROMPT_VERSION!r} (known: {', '.join(PROMPTS)})")
 

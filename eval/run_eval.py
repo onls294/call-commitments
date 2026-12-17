@@ -70,7 +70,12 @@ def run_once(extractor, labels: list[dict], prompt: str) -> dict:
         cost += c
         per_call.append({"call": label["call"], "labels": s.labels, "detected": s.detected, "missed": s.missed,
                          "invented": s.invented, "tentative_as_firm": s.tentative_as_firm,
-                         "wrong_owner": s.wrong_owner, "date_right": s.date_right, "cost_usd": c})
+                         "wrong_owner": s.wrong_owner, "date_right": s.date_right, "cost_usd": c,
+                         # what the model proposed, to read the misses while tuning (dropped on the held-out run)
+                         "predicted": [{k: str(d[k]) if d[k] is not None else None for k in
+                                        ("start_line", "end_line", "owner_kind", "owner_name", "due_phrase",
+                                         "due_start", "due_end", "description")}
+                                       for d in drafts if d["kind"] == "commitment"]})
     t = total(scores)
     lo, hi = wilson(t.detected, t.labels)
     summary = {"calls": len(labels), "labels": t.labels, "detected": t.detected,

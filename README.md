@@ -114,25 +114,39 @@ without being told what to expect.
 - **Known issue:** after a call is run again, the links in `/commitments` point at the v1 drafts, which the review
   screen no longer shows. The page opens, but not at the card.
 
+## How well it finds commitments
+
+On **30 fictional calls written by Claude** (see [decisions](docs/decisions.md): this measures the app on calls Claude
+wrote, not on real calls). Labels proposed by a separate model run (Sonnet 5.5, no context), reviewed by Luis and
+accepted as proposed. Matching rule written before any label: line ranges that share a line, and the same owner.
+
+**Tuning set (20 calls, 37 commitments), prompt v3, Opus 5.5:** 35, 35 and 36 of 37 detected in three runs; 1 invented
+(a tentative taken as firm); the date right in 34-35 of the detected; USD 0.32 per run of 20 calls. The baseline v1 found
+33 of 37, invented 3 and got 23-24 dates right. How it got there, and the error the evaluation found in the date code:
+[decisions](docs/decisions.md).
+
+**Held-out set (10 calls), one run:** pending (17 Dec 2026). It is run once, by Luis, with the prompt frozen.
+
 ## Cost
 
 One call through the model (Claude Opus 5.5, effort `low`, Ana's call) cost **USD 0.0155** (jobs 2 and 3, 12 Dec 2026,
 from the `runs` table shown in `/jobs`). A daily cap (`DAILY_RUN_CAP`, 40 model calls, every attempt counted) stops a
 loop from spending: past it, jobs wait in `ready` until the next day. The web service is on Render's free plan.
 
-## Status (16 Dec 2026)
+## Status (17 Dec 2026)
 
-Done: steps 1-6 of the plan. Schema, idempotent upload, a hand-written Postgres queue tested against a real database,
+Done: steps 1-6 of the plan, the evaluation set and the tuning (step 8). Schema, idempotent upload, a hand-written Postgres queue tested against a real database,
 the two screens, the live demo, and the failures above, built and tested; three of them reproduced live (below). The
 duplicate delivery has no live switch and is shown by its tests.
 
 Not done yet, and not claimed:
-- **How well it finds commitments.** There is no accuracy number yet. The [labelling guide](docs/labelling-guide.md)
+- **How well it finds commitments on unseen calls.** The tuning number is above; the held-out number is not in yet. The [labelling guide](docs/labelling-guide.md)
   is written and its open questions are decided. The [30 evaluation calls](eval/calls/README.md) are written. Their
   labels were **proposed by a separate model run** (Claude Sonnet 5.5, given only the guide and the call: not the case
-  table, not the file name, nothing from the session that wrote the calls), and Luis **reviews and corrects every one by
-  hand** before it is a label; then he splits them, 20 for tuning and 10 held out. The scoring code
-  (`eval/scoring.py`, `eval/run_eval.py`, `eval/judge.py`) is written and tested; it has not run on labels yet.
+  table, not the file name, nothing from the session that wrote the calls), and Luis **reviewed them (most calls read) and
+  accepted them as proposed**; then he split them, 20 for tuning and 10 held out. The scoring code
+  (`eval/scoring.py`, `eval/run_eval.py`, `eval/judge.py`) is written and tested, and has run on the tuning set (above).
+  The judge is written but not calibrated yet, so no result here depends on it.
   **What the number will and will not say:** every call was written by Claude, so it will measure the app on calls
   written by Claude, not on real calls.
 - **Whether it saves anyone time.** A one-week pilot with two sales reps, on role-played calls, is planned for

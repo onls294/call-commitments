@@ -26,9 +26,16 @@ def test_el_viernes(said_on, expected):
     ("dentro de 2 semanas", date(2026, 12, 7), date(2026, 12, 7)),
     ("el 27 de noviembre", date(2026, 11, 27), date(2026, 11, 27)),
     ("el 5 de enero", date(2027, 1, 5), date(2027, 1, 5)),
-    ("esta semana", MON, date(2026, 11, 29)),
-    ("la próxima semana", date(2026, 11, 30), date(2026, 12, 6)),
-    ("a fin de mes", MON, date(2026, 11, 30)),
+    ("esta semana", MON, FRI),                                    # working week (guide): Mon-Fri, not to Sunday
+    ("la próxima semana", date(2026, 11, 30), date(2026, 12, 4)),
+    ("a fin de mes", date(2026, 11, 30), date(2026, 11, 30)),     # the guide: last day only
+    ("este fin de semana", date(2026, 11, 28), SUN),
+    ("la segunda semana de enero", date(2027, 1, 11), date(2027, 1, 15)),   # 2nd Monday of Jan 2027 is the 11th
+    ("today", MON, MON),
+    ("ahora apenas colguemos", MON, MON),
+    ("el 20", date(2026, 12, 20), date(2026, 12, 20)),           # said on the 23rd: next month's 20th
+    ("antes del 25", date(2026, 11, 25), date(2026, 11, 25)),
+    ("el 30 de noviembre", date(2026, 11, 30), date(2026, 11, 30)),
     ("en enero", date(2027, 1, 1), date(2027, 1, 31)),
 ])
 def test_phrases(phrase, start, end):
