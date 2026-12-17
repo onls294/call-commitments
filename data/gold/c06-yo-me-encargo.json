@@ -1,0 +1,28 @@
+{
+  "call": "c06-yo-me-encargo",
+  "status": "PROPOSED, not reviewed: Luis corrects it before it is a label",
+  "labeller": "claude-sonnet-5-5 (effort high), no context: guide + call only",
+  "proposed_on": "2026-12-16",
+  "guide_version": "draft-2026-12-16",
+  "usage": {
+    "input_tokens": 2881,
+    "output_tokens": 207,
+    "cost_usd": 0.007832
+  },
+  "commitments": [
+    {
+      "description": "Pedir el plano de la sala a mantenimiento y enviarlo a Valentina",
+      "owner_kind": "speaker",
+      "owner_name": "Herrera",
+      "due_phrase": "Para el martes",
+      "due_start": "2026-12-01",
+      "due_end": "2026-12-01",
+      "start_line": 3,
+      "end_line": 6,
+      "also_lines": [],
+      "conditional": false,
+      "note": "Task named in L3, accepted with 'Yo me encargo' in L4, date given in L6. Call is Thursday 2026-11-26, so next Tuesday is 2026-12-01."
+    }
+  ],
+  "tentative": []
+}

@@ -1,0 +1,25 @@
+{
+  "call": "c04-solo-ideas",
+  "status": "PROPOSED, not reviewed: Luis corrects it before it is a label",
+  "labeller": "claude-sonnet-5-5 (effort high), no context: guide + call only",
+  "proposed_on": "2026-12-16",
+  "guide_version": "draft-2026-12-16",
+  "usage": {
+    "input_tokens": 2886,
+    "output_tokens": 169,
+    "cost_usd": 0.007462
+  },
+  "commitments": [],
+  "tentative": [
+    {
+      "start_line": 3,
+      "end_line": 4,
+      "reason": "Ideas del combo de regalo y del envío gratis ('podríamos', 'puede ser', 'se podría'); nadie promete una acción concreta."
+    },
+    {
+      "start_line": 5,
+      "end_line": 7,
+      "reason": "Posponen la decisión ('a lo mejor', 'lo vemos más adelante', 'lo pensamos con calma'); no hay promesa firme ni acción concreta."
+    }
+  ]
+}

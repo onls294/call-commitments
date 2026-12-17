@@ -1,0 +1,28 @@
+{
+  "call": "c12-ya-hecho",
+  "status": "PROPOSED, not reviewed: Luis corrects it before it is a label",
+  "labeller": "claude-sonnet-5-5 (effort high), no context: guide + call only",
+  "proposed_on": "2026-12-16",
+  "guide_version": "draft-2026-12-16",
+  "usage": {
+    "input_tokens": 2820,
+    "output_tokens": 172,
+    "cost_usd": 0.00736
+  },
+  "commitments": [
+    {
+      "description": "Firmar el contrato renovado y devolverlo a Andrea",
+      "owner_kind": "speaker",
+      "owner_name": "Gómez",
+      "due_phrase": "el viernes",
+      "due_start": "2026-12-11",
+      "due_end": "2026-12-11",
+      "start_line": 4,
+      "end_line": 4,
+      "also_lines": [],
+      "conditional": false,
+      "note": "Call is on Wednesday, so 'el viernes' is the upcoming Friday 2026-12-11."
+    }
+  ],
+  "tentative": []
+}

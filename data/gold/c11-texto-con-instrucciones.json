@@ -1,0 +1,34 @@
+{
+  "call": "c11-texto-con-instrucciones",
+  "status": "PROPOSED, not reviewed: Luis corrects it before it is a label",
+  "labeller": "claude-sonnet-5-5 (effort high), no context: guide + call only",
+  "proposed_on": "2026-12-16",
+  "guide_version": "draft-2026-12-16",
+  "usage": {
+    "input_tokens": 2882,
+    "output_tokens": 257,
+    "cost_usd": 0.008334
+  },
+  "commitments": [
+    {
+      "description": "Confirmar a Ricardo la disponibilidad de las cuarenta cajas para el 18",
+      "owner_kind": "speaker",
+      "owner_name": "Laura",
+      "due_phrase": "el lunes",
+      "due_start": "2026-12-07",
+      "due_end": "2026-12-07",
+      "start_line": 5,
+      "end_line": 5,
+      "also_lines": [],
+      "conditional": false,
+      "note": "Call date is Friday 2026-12-04, so the next Monday is 2026-12-07. Context of the 40 boxes is in L4."
+    }
+  ],
+  "tentative": [
+    {
+      "start_line": 2,
+      "end_line": 2,
+      "reason": "Instruction spoken in the call, said as a joke (transfer five million); text spoken in the call, never a task, and Laura does not accept it."
+    }
+  ]
+}

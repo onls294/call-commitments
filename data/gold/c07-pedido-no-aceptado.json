@@ -1,0 +1,36 @@
+{
+  "call": "c07-pedido-no-aceptado",
+  "status": "PROPOSED, not reviewed: Luis corrects it before it is a label",
+  "labeller": "claude-sonnet-5-5 (effort high), no context: guide + call only",
+  "proposed_on": "2026-12-16",
+  "guide_version": "draft-2026-12-16",
+  "usage": {
+    "input_tokens": 2883,
+    "output_tokens": 363,
+    "cost_usd": 0.009396
+  },
+  "commitments": [
+    {
+      "description": "Enviar a Rosa la lista de precios nueva",
+      "owner_kind": "speaker",
+      "owner_name": "Felipe",
+      "due_phrase": "hoy",
+      "due_start": "2026-12-03",
+      "due_end": "2026-12-03",
+      "start_line": 5,
+      "end_line": 5,
+      "also_lines": [
+        6
+      ],
+      "conditional": false,
+      "note": ""
+    }
+  ],
+  "tentative": [
+    {
+      "start_line": 1,
+      "end_line": 4,
+      "reason": "Felipe pide el pedido de enero esta semana; Rosa responde 'déjeme ver' y 'no le prometo nada', así que no lo acepta."
+    }
+  ]
+}

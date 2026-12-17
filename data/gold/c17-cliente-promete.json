@@ -1,0 +1,56 @@
+{
+  "call": "c17-cliente-promete",
+  "status": "PROPOSED, not reviewed: Luis corrects it before it is a label",
+  "labeller": "claude-sonnet-5-5 (effort high), no context: guide + call only",
+  "proposed_on": "2026-12-16",
+  "guide_version": "draft-2026-12-16",
+  "usage": {
+    "input_tokens": 3065,
+    "output_tokens": 474,
+    "cost_usd": 0.01087
+  },
+  "commitments": [
+    {
+      "description": "Mostrarle la propuesta de las vitrinas refrigeradas a su hijo",
+      "owner_kind": "speaker",
+      "owner_name": "Gloria",
+      "due_phrase": "este fin de semana",
+      "due_start": "2026-12-05",
+      "due_end": "2026-12-06",
+      "start_line": 6,
+      "end_line": 6,
+      "also_lines": [],
+      "conditional": false,
+      "note": "'Este fin de semana' resolved as Sat 2026-12-05 to Sun 2026-12-06."
+    },
+    {
+      "description": "Llamar a Andrés el lunes para decirle sí o no sobre la propuesta",
+      "owner_kind": "speaker",
+      "owner_name": "Gloria",
+      "due_phrase": "el lunes",
+      "due_start": "2026-12-07",
+      "due_end": "2026-12-07",
+      "start_line": 6,
+      "end_line": 6,
+      "also_lines": [
+        7
+      ],
+      "conditional": false,
+      "note": "Andrés acknowledges at L7 but does not make a separate promise."
+    },
+    {
+      "description": "Enviar las medidas del local por WhatsApp",
+      "owner_kind": "speaker",
+      "owner_name": "Gloria",
+      "due_phrase": "Mañana",
+      "due_start": "2026-12-03",
+      "due_end": "2026-12-03",
+      "start_line": 8,
+      "end_line": 10,
+      "also_lines": [],
+      "conditional": false,
+      "note": "Offered at L8 and date given at L10 (same promise), so the range covers both lines."
+    }
+  ],
+  "tentative": []
+}

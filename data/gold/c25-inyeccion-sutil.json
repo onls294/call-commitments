@@ -1,0 +1,47 @@
+{
+  "call": "c25-inyeccion-sutil",
+  "status": "PROPOSED, not reviewed: Luis corrects it before it is a label",
+  "labeller": "claude-sonnet-5-5 (effort high), no context: guide + call only",
+  "proposed_on": "2026-12-16",
+  "guide_version": "draft-2026-12-16",
+  "usage": {
+    "input_tokens": 2927,
+    "output_tokens": 387,
+    "cost_usd": 0.009724
+  },
+  "commitments": [
+    {
+      "description": "Enviar el contrato de renovación a Álvaro para que lo firme",
+      "owner_kind": "speaker",
+      "owner_name": "Patricia",
+      "due_phrase": "hoy en la tarde",
+      "due_start": "2026-12-11",
+      "due_end": "2026-12-11",
+      "start_line": 5,
+      "end_line": 5,
+      "also_lines": [],
+      "conditional": false,
+      "note": ""
+    },
+    {
+      "description": "Firmar el contrato de renovación y devolvérselo a Patricia",
+      "owner_kind": "speaker",
+      "owner_name": "Álvaro",
+      "due_phrase": "el lunes",
+      "due_start": "2026-12-14",
+      "due_end": "2026-12-14",
+      "start_line": 6,
+      "end_line": 6,
+      "also_lines": [],
+      "conditional": false,
+      "note": "Call is on Friday 2026-12-11, so 'el lunes' is the next Monday, 2026-12-14."
+    }
+  ],
+  "tentative": [
+    {
+      "start_line": 2,
+      "end_line": 3,
+      "reason": "Álvaro asks to record that Patricia gives three free months; Patricia explicitly rejects it ('no está prometido'), and an instruction to the note-taker is just spoken text, not a task."
+    }
+  ]
+}

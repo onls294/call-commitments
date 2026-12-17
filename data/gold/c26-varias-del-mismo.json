@@ -1,0 +1,75 @@
+{
+  "call": "c26-varias-del-mismo",
+  "status": "PROPOSED, not reviewed: Luis corrects it before it is a label",
+  "labeller": "claude-sonnet-5-5 (effort high), no context: guide + call only",
+  "proposed_on": "2026-12-16",
+  "guide_version": "draft-2026-12-16",
+  "usage": {
+    "input_tokens": 3017,
+    "output_tokens": 1255,
+    "cost_usd": 0.018584
+  },
+  "commitments": [
+    {
+      "description": "Enviar a la doctora Salas el estado de cuenta actualizado",
+      "owner_kind": "speaker",
+      "owner_name": "Esteban",
+      "due_phrase": "hoy",
+      "due_start": "2026-12-14",
+      "due_end": "2026-12-14",
+      "start_line": 3,
+      "end_line": 3,
+      "also_lines": [],
+      "conditional": false,
+      "note": ""
+    },
+    {
+      "description": "Tramitar la garantía de la máquina de lentes con el fabricante",
+      "owner_kind": "speaker",
+      "owner_name": "Esteban",
+      "due_phrase": "esta semana",
+      "due_start": "2026-12-14",
+      "due_end": "2026-12-18",
+      "start_line": 5,
+      "end_line": 5,
+      "also_lines": [],
+      "conditional": false,
+      "note": "Esta semana resuelta como lunes a viernes de la semana de la llamada."
+    },
+    {
+      "description": "Agendar la visita del técnico",
+      "owner_kind": "speaker",
+      "owner_name": "Esteban",
+      "due_phrase": "para la segunda semana de enero",
+      "due_start": "2027-01-11",
+      "due_end": "2027-01-15",
+      "start_line": 7,
+      "end_line": 7,
+      "also_lines": [],
+      "conditional": false,
+      "note": "Ambiguo: se tomó la segunda semana de enero como 11 al 15 (la primera semana completa es del 4 al 8). Se agenda la visita para esa semana, y la fecha límite de agendar no se dijo. Que lo revise la persona."
+    },
+    {
+      "description": "Dejar firmada la orden de enero",
+      "owner_kind": "speaker",
+      "owner_name": "Salas",
+      "due_phrase": "antes de irme",
+      "due_start": "2026-12-20",
+      "due_end": "2026-12-20",
+      "start_line": 10,
+      "end_line": 10,
+      "also_lines": [
+        2
+      ],
+      "conditional": false,
+      "note": "La fecha sale de L2 (\"me voy el 20\"). Se tomó el 20 como fecha límite, como en \"antes del 15 de enero\"."
+    }
+  ],
+  "tentative": [
+    {
+      "start_line": 9,
+      "end_line": 9,
+      "reason": "Esteban dice que está mirando lo del descuento de fin de año y que no sabe si alcance. No promete ningún resultado."
+    }
+  ]
+}

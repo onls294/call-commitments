@@ -7,3 +7,5 @@ __pycache__/
 node_modules/
 # Model proposals for all 30 calls, the future held-out ones included: local only, Luis reviews them (16 Dec)
 eval/proposed/
+# Luis's held-out labels stay out of the public repo until the single final run (17 Dec)
+data/gold/holdout/

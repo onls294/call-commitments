@@ -1,0 +1,80 @@
+{
+  "call": "c16-llamada-larga-con-ruido",
+  "status": "PROPOSED, not reviewed: Luis corrects it before it is a label",
+  "labeller": "claude-sonnet-5-5 (effort high), no context: guide + call only",
+  "proposed_on": "2026-12-16",
+  "guide_version": "draft-2026-12-16",
+  "usage": {
+    "input_tokens": 3770,
+    "output_tokens": 1499,
+    "cost_usd": 0.02253
+  },
+  "commitments": [
+    {
+      "description": "Pasar el caso de las alertas falsas de exceso de velocidad a soporte para que configuren un umbral distinto por tramo",
+      "owner_kind": "speaker",
+      "owner_name": "Natalia",
+      "due_phrase": "hoy mismo",
+      "due_start": "2026-12-01",
+      "due_end": "2026-12-01",
+      "start_line": 9,
+      "end_line": 9,
+      "also_lines": [],
+      "conditional": false,
+      "note": ""
+    },
+    {
+      "description": "Armar la cotización de los camiones nuevos cuando Felipe avise que gerencia aprobó",
+      "owner_kind": "speaker",
+      "owner_name": "Natalia",
+      "due_phrase": "Cuando sepas me avisas",
+      "due_start": "",
+      "due_end": "",
+      "start_line": 17,
+      "end_line": 18,
+      "also_lines": [],
+      "conditional": true,
+      "note": "Condicional a que Felipe avise. Sin fecha resoluble."
+    },
+    {
+      "description": "Avisar a Natalia cuando gerencia defina cuántos camiones nuevos se suman en enero",
+      "owner_kind": "speaker",
+      "owner_name": "Felipe",
+      "due_phrase": "",
+      "due_start": "",
+      "due_end": "",
+      "start_line": 17,
+      "end_line": 18,
+      "also_lines": [],
+      "conditional": true,
+      "note": "Natalia lo pide y Felipe lo acepta con 'Listo'; depende de que gerencia decida."
+    },
+    {
+      "description": "Corregir la factura de noviembre y enviar la nota crédito",
+      "owner_kind": "speaker",
+      "owner_name": "Natalia",
+      "due_phrase": "antes del viernes",
+      "due_start": "2026-12-04",
+      "due_end": "2026-12-04",
+      "start_line": 22,
+      "end_line": 23,
+      "also_lines": [
+        25
+      ],
+      "conditional": false,
+      "note": "Dos acciones agrupadas en un solo compromiso. 'Antes del viernes' se toma como el día del viernes 4 dic, como el límite, según la guía. Natalia lo repite en L25 ('Sin falta')."
+    }
+  ],
+  "tentative": [
+    {
+      "start_line": 13,
+      "end_line": 14,
+      "reason": "'Podríamos armarte una plantilla' y 'déjame ver' no prometen un resultado."
+    },
+    {
+      "start_line": 21,
+      "end_line": 21,
+      "reason": "'Lo hablamos en enero con calma' es vago, sin acción concreta ni dueño claro."
+    }
+  ]
+}

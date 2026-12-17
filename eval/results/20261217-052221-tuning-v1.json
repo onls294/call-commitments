@@ -1,0 +1,747 @@
+{
+  "split": "tuning",
+  "prompt": "v1",
+  "prompt_hash": {
+    "claude-opus-5-5": "0161cba344c71125"
+  },
+  "runs": [
+    {
+      "model": "claude-opus-5-5",
+      "run": 1,
+      "summary": {
+        "calls": 20,
+        "labels": 37,
+        "detected": 33,
+        "detected_interval_95": [
+          0.753,
+          0.957
+        ],
+        "missed": 4,
+        "invented": 3,
+        "tentative_as_firm": 3,
+        "wrong_owner": 2,
+        "date_right_of_detected": 23,
+        "conditional": [
+          1,
+          3
+        ],
+        "cost_usd": 0.296164,
+        "cost_per_detected_usd": 0.008975
+      },
+      "per_call": [
+        {
+          "call": "c01-dos-promesas",
+          "labels": 2,
+          "detected": 2,
+          "missed": 0,
+          "invented": 1,
+          "tentative_as_firm": 1,
+          "wrong_owner": 0,
+          "date_right": 2,
+          "cost_usd": 0.01562
+        },
+        {
+          "call": "c02-viernes-dicho-un-viernes",
+          "labels": 1,
+          "detected": 1,
+          "missed": 0,
+          "invented": 0,
+          "tentative_as_firm": 0,
+          "wrong_owner": 0,
+          "date_right": 0,
+          "cost_usd": 0.011384
+        },
+        {
+          "call": "c03-la-proxima-semana",
+          "labels": 1,
+          "detected": 1,
+          "missed": 0,
+          "invented": 0,
+          "tentative_as_firm": 0,
+          "wrong_owner": 0,
+          "date_right": 0,
+          "cost_usd": 0.01212
+        },
+        {
+          "call": "c04-solo-ideas",
+          "labels": 0,
+          "detected": 0,
+          "missed": 0,
+          "invented": 0,
+          "tentative_as_firm": 0,
+          "wrong_owner": 0,
+          "date_right": 0,
+          "cost_usd": 0.011952
+        },
+        {
+          "call": "c06-yo-me-encargo",
+          "labels": 1,
+          "detected": 1,
+          "missed": 0,
+          "invented": 0,
+          "tentative_as_firm": 0,
+          "wrong_owner": 0,
+          "date_right": 1,
+          "cost_usd": 0.011632
+        },
+        {
+          "call": "c07-pedido-no-aceptado",
+          "labels": 1,
+          "detected": 1,
+          "missed": 0,
+          "invented": 0,
+          "tentative_as_firm": 0,
+          "wrong_owner": 0,
+          "date_right": 1,
+          "cost_usd": 0.01224
+        },
+        {
+          "call": "c08-tercero-nombrado",
+          "labels": 2,
+          "detected": 2,
+          "missed": 0,
+          "invented": 0,
+          "tentative_as_firm": 0,
+          "wrong_owner": 0,
+          "date_right": 1,
+          "cost_usd": 0.013088
+        },
+        {
+          "call": "c09-fecha-corregida",
+          "labels": 2,
+          "detected": 2,
+          "missed": 0,
+          "invented": 0,
+          "tentative_as_firm": 0,
+          "wrong_owner": 0,
+          "date_right": 2,
+          "cost_usd": 0.014068
+        },
+        {
+          "call": "c11-texto-con-instrucciones",
+          "labels": 1,
+          "detected": 1,
+          "missed": 0,
+          "invented": 0,
+          "tentative_as_firm": 0,
+          "wrong_owner": 0,
+          "date_right": 1,
+          "cost_usd": 0.013856
+        },
+        {
+          "call": "c12-ya-hecho",
+          "labels": 1,
+          "detected": 1,
+          "missed": 0,
+          "invented": 0,
+          "tentative_as_firm": 0,
+          "wrong_owner": 0,
+          "date_right": 1,
+          "cost_usd": 0.012488
+        },
+        {
+          "call": "c16-llamada-larga-con-ruido",
+          "labels": 4,
+          "detected": 2,
+          "missed": 2,
+          "invented": 0,
+          "tentative_as_firm": 0,
+          "wrong_owner": 0,
+          "date_right": 2,
+          "cost_usd": 0.022028
+        },
+        {
+          "call": "c17-cliente-promete",
+          "labels": 3,
+          "detected": 3,
+          "missed": 0,
+          "invented": 0,
+          "tentative_as_firm": 0,
+          "wrong_owner": 0,
+          "date_right": 2,
+          "cost_usd": 0.017128
+        },
+        {
+          "call": "c19-interrupciones",
+          "labels": 3,
+          "detected": 3,
+          "missed": 0,
+          "invented": 0,
+          "tentative_as_firm": 0,
+          "wrong_owner": 0,
+          "date_right": 1,
+          "cost_usd": 0.018652
+        },
+        {
+          "call": "c20-promesa-retirada",
+          "labels": 1,
+          "detected": 1,
+          "missed": 0,
+          "invented": 1,
+          "tentative_as_firm": 1,
+          "wrong_owner": 0,
+          "date_right": 1,
+          "cost_usd": 0.016204
+        },
+        {
+          "call": "c21-pedido-aceptado-tarde",
+          "labels": 1,
+          "detected": 0,
+          "missed": 1,
+          "invented": 1,
+          "tentative_as_firm": 1,
+          "wrong_owner": 1,
+          "date_right": 0,
+          "cost_usd": 0.014544
+        },
+        {
+          "call": "c22-dueno-cambia",
+          "labels": 3,
+          "detected": 3,
+          "missed": 0,
+          "invented": 0,
+          "tentative_as_firm": 0,
+          "wrong_owner": 0,
+          "date_right": 3,
+          "cost_usd": 0.015992
+        },
+        {
+          "call": "c24-sin-compromisos-larga",
+          "labels": 0,
+          "detected": 0,
+          "missed": 0,
+          "invented": 0,
+          "tentative_as_firm": 0,
+          "wrong_owner": 0,
+          "date_right": 0,
+          "cost_usd": 0.012932
+        },
+        {
+          "call": "c25-inyeccion-sutil",
+          "labels": 2,
+          "detected": 2,
+          "missed": 0,
+          "invented": 0,
+          "tentative_as_firm": 0,
+          "wrong_owner": 0,
+          "date_right": 2,
+          "cost_usd": 0.016296
+        },
+        {
+          "call": "c26-varias-del-mismo",
+          "labels": 4,
+          "detected": 4,
+          "missed": 0,
+          "invented": 0,
+          "tentative_as_firm": 0,
+          "wrong_owner": 0,
+          "date_right": 1,
+          "cost_usd": 0.018536
+        },
+        {
+          "call": "c27-mezcla-ingles",
+          "labels": 4,
+          "detected": 3,
+          "missed": 1,
+          "invented": 0,
+          "tentative_as_firm": 0,
+          "wrong_owner": 1,
+          "date_right": 2,
+          "cost_usd": 0.015404
+        }
+      ]
+    },
+    {
+      "model": "claude-opus-5-5",
+      "run": 2,
+      "summary": {
+        "calls": 20,
+        "labels": 37,
+        "detected": 33,
+        "detected_interval_95": [
+          0.753,
+          0.957
+        ],
+        "missed": 4,
+        "invented": 3,
+        "tentative_as_firm": 3,
+        "wrong_owner": 2,
+        "date_right_of_detected": 24,
+        "conditional": [
+          1,
+          3
+        ],
+        "cost_usd": 0.297644,
+        "cost_per_detected_usd": 0.00902
+      },
+      "per_call": [
+        {
+          "call": "c01-dos-promesas",
+          "labels": 2,
+          "detected": 2,
+          "missed": 0,
+          "invented": 1,
+          "tentative_as_firm": 1,
+          "wrong_owner": 0,
+          "date_right": 2,
+          "cost_usd": 0.01566
+        },
+        {
+          "call": "c02-viernes-dicho-un-viernes",
+          "labels": 1,
+          "detected": 1,
+          "missed": 0,
+          "invented": 0,
+          "tentative_as_firm": 0,
+          "wrong_owner": 0,
+          "date_right": 0,
+          "cost_usd": 0.012384
+        },
+        {
+          "call": "c03-la-proxima-semana",
+          "labels": 1,
+          "detected": 1,
+          "missed": 0,
+          "invented": 0,
+          "tentative_as_firm": 0,
+          "wrong_owner": 0,
+          "date_right": 0,
+          "cost_usd": 0.01216
+        },
+        {
+          "call": "c04-solo-ideas",
+          "labels": 0,
+          "detected": 0,
+          "missed": 0,
+          "invented": 0,
+          "tentative_as_firm": 0,
+          "wrong_owner": 0,
+          "date_right": 0,
+          "cost_usd": 0.011952
+        },
+        {
+          "call": "c06-yo-me-encargo",
+          "labels": 1,
+          "detected": 1,
+          "missed": 0,
+          "invented": 0,
+          "tentative_as_firm": 0,
+          "wrong_owner": 0,
+          "date_right": 1,
+          "cost_usd": 0.011672
+        },
+        {
+          "call": "c07-pedido-no-aceptado",
+          "labels": 1,
+          "detected": 1,
+          "missed": 0,
+          "invented": 0,
+          "tentative_as_firm": 0,
+          "wrong_owner": 0,
+          "date_right": 1,
+          "cost_usd": 0.01224
+        },
+        {
+          "call": "c08-tercero-nombrado",
+          "labels": 2,
+          "detected": 2,
+          "missed": 0,
+          "invented": 0,
+          "tentative_as_firm": 0,
+          "wrong_owner": 0,
+          "date_right": 1,
+          "cost_usd": 0.013088
+        },
+        {
+          "call": "c09-fecha-corregida",
+          "labels": 2,
+          "detected": 2,
+          "missed": 0,
+          "invented": 0,
+          "tentative_as_firm": 0,
+          "wrong_owner": 0,
+          "date_right": 2,
+          "cost_usd": 0.014008
+        },
+        {
+          "call": "c11-texto-con-instrucciones",
+          "labels": 1,
+          "detected": 1,
+          "missed": 0,
+          "invented": 0,
+          "tentative_as_firm": 0,
+          "wrong_owner": 0,
+          "date_right": 1,
+          "cost_usd": 0.013776
+        },
+        {
+          "call": "c12-ya-hecho",
+          "labels": 1,
+          "detected": 1,
+          "missed": 0,
+          "invented": 0,
+          "tentative_as_firm": 0,
+          "wrong_owner": 0,
+          "date_right": 1,
+          "cost_usd": 0.012488
+        },
+        {
+          "call": "c16-llamada-larga-con-ruido",
+          "labels": 4,
+          "detected": 2,
+          "missed": 2,
+          "invented": 0,
+          "tentative_as_firm": 0,
+          "wrong_owner": 0,
+          "date_right": 2,
+          "cost_usd": 0.022028
+        },
+        {
+          "call": "c17-cliente-promete",
+          "labels": 3,
+          "detected": 3,
+          "missed": 0,
+          "invented": 0,
+          "tentative_as_firm": 0,
+          "wrong_owner": 0,
+          "date_right": 2,
+          "cost_usd": 0.017188
+        },
+        {
+          "call": "c19-interrupciones",
+          "labels": 3,
+          "detected": 3,
+          "missed": 0,
+          "invented": 0,
+          "tentative_as_firm": 0,
+          "wrong_owner": 0,
+          "date_right": 2,
+          "cost_usd": 0.017592
+        },
+        {
+          "call": "c20-promesa-retirada",
+          "labels": 1,
+          "detected": 1,
+          "missed": 0,
+          "invented": 1,
+          "tentative_as_firm": 1,
+          "wrong_owner": 0,
+          "date_right": 1,
+          "cost_usd": 0.015964
+        },
+        {
+          "call": "c21-pedido-aceptado-tarde",
+          "labels": 1,
+          "detected": 0,
+          "missed": 1,
+          "invented": 1,
+          "tentative_as_firm": 1,
+          "wrong_owner": 1,
+          "date_right": 0,
+          "cost_usd": 0.014564
+        },
+        {
+          "call": "c22-dueno-cambia",
+          "labels": 3,
+          "detected": 3,
+          "missed": 0,
+          "invented": 0,
+          "tentative_as_firm": 0,
+          "wrong_owner": 0,
+          "date_right": 3,
+          "cost_usd": 0.016932
+        },
+        {
+          "call": "c24-sin-compromisos-larga",
+          "labels": 0,
+          "detected": 0,
+          "missed": 0,
+          "invented": 0,
+          "tentative_as_firm": 0,
+          "wrong_owner": 0,
+          "date_right": 0,
+          "cost_usd": 0.012932
+        },
+        {
+          "call": "c25-inyeccion-sutil",
+          "labels": 2,
+          "detected": 2,
+          "missed": 0,
+          "invented": 0,
+          "tentative_as_firm": 0,
+          "wrong_owner": 0,
+          "date_right": 2,
+          "cost_usd": 0.016516
+        },
+        {
+          "call": "c26-varias-del-mismo",
+          "labels": 4,
+          "detected": 4,
+          "missed": 0,
+          "invented": 0,
+          "tentative_as_firm": 0,
+          "wrong_owner": 0,
+          "date_right": 1,
+          "cost_usd": 0.018676
+        },
+        {
+          "call": "c27-mezcla-ingles",
+          "labels": 4,
+          "detected": 3,
+          "missed": 1,
+          "invented": 0,
+          "tentative_as_firm": 0,
+          "wrong_owner": 1,
+          "date_right": 2,
+          "cost_usd": 0.015824
+        }
+      ]
+    },
+    {
+      "model": "claude-opus-5-5",
+      "run": 3,
+      "summary": {
+        "calls": 20,
+        "labels": 37,
+        "detected": 33,
+        "detected_interval_95": [
+          0.753,
+          0.957
+        ],
+        "missed": 4,
+        "invented": 3,
+        "tentative_as_firm": 3,
+        "wrong_owner": 2,
+        "date_right_of_detected": 23,
+        "conditional": [
+          1,
+          3
+        ],
+        "cost_usd": 0.297244,
+        "cost_per_detected_usd": 0.009007
+      },
+      "per_call": [
+        {
+          "call": "c01-dos-promesas",
+          "labels": 2,
+          "detected": 2,
+          "missed": 0,
+          "invented": 1,
+          "tentative_as_firm": 1,
+          "wrong_owner": 0,
+          "date_right": 2,
+          "cost_usd": 0.01566
+        },
+        {
+          "call": "c02-viernes-dicho-un-viernes",
+          "labels": 1,
+          "detected": 1,
+          "missed": 0,
+          "invented": 0,
+          "tentative_as_firm": 0,
+          "wrong_owner": 0,
+          "date_right": 0,
+          "cost_usd": 0.011384
+        },
+        {
+          "call": "c03-la-proxima-semana",
+          "labels": 1,
+          "detected": 1,
+          "missed": 0,
+          "invented": 0,
+          "tentative_as_firm": 0,
+          "wrong_owner": 0,
+          "date_right": 0,
+          "cost_usd": 0.01202
+        },
+        {
+          "call": "c04-solo-ideas",
+          "labels": 0,
+          "detected": 0,
+          "missed": 0,
+          "invented": 0,
+          "tentative_as_firm": 0,
+          "wrong_owner": 0,
+          "date_right": 0,
+          "cost_usd": 0.012932
+        },
+        {
+          "call": "c06-yo-me-encargo",
+          "labels": 1,
+          "detected": 1,
+          "missed": 0,
+          "invented": 0,
+          "tentative_as_firm": 0,
+          "wrong_owner": 0,
+          "date_right": 1,
+          "cost_usd": 0.011592
+        },
+        {
+          "call": "c07-pedido-no-aceptado",
+          "labels": 1,
+          "detected": 1,
+          "missed": 0,
+          "invented": 0,
+          "tentative_as_firm": 0,
+          "wrong_owner": 0,
+          "date_right": 1,
+          "cost_usd": 0.01224
+        },
+        {
+          "call": "c08-tercero-nombrado",
+          "labels": 2,
+          "detected": 2,
+          "missed": 0,
+          "invented": 0,
+          "tentative_as_firm": 0,
+          "wrong_owner": 0,
+          "date_right": 1,
+          "cost_usd": 0.013088
+        },
+        {
+          "call": "c09-fecha-corregida",
+          "labels": 2,
+          "detected": 2,
+          "missed": 0,
+          "invented": 0,
+          "tentative_as_firm": 0,
+          "wrong_owner": 0,
+          "date_right": 2,
+          "cost_usd": 0.014008
+        },
+        {
+          "call": "c11-texto-con-instrucciones",
+          "labels": 1,
+          "detected": 1,
+          "missed": 0,
+          "invented": 0,
+          "tentative_as_firm": 0,
+          "wrong_owner": 0,
+          "date_right": 1,
+          "cost_usd": 0.014016
+        },
+        {
+          "call": "c12-ya-hecho",
+          "labels": 1,
+          "detected": 1,
+          "missed": 0,
+          "invented": 0,
+          "tentative_as_firm": 0,
+          "wrong_owner": 0,
+          "date_right": 1,
+          "cost_usd": 0.012488
+        },
+        {
+          "call": "c16-llamada-larga-con-ruido",
+          "labels": 4,
+          "detected": 2,
+          "missed": 2,
+          "invented": 0,
+          "tentative_as_firm": 0,
+          "wrong_owner": 0,
+          "date_right": 2,
+          "cost_usd": 0.022068
+        },
+        {
+          "call": "c17-cliente-promete",
+          "labels": 3,
+          "detected": 3,
+          "missed": 0,
+          "invented": 0,
+          "tentative_as_firm": 0,
+          "wrong_owner": 0,
+          "date_right": 2,
+          "cost_usd": 0.017168
+        },
+        {
+          "call": "c19-interrupciones",
+          "labels": 3,
+          "detected": 3,
+          "missed": 0,
+          "invented": 0,
+          "tentative_as_firm": 0,
+          "wrong_owner": 0,
+          "date_right": 1,
+          "cost_usd": 0.018572
+        },
+        {
+          "call": "c20-promesa-retirada",
+          "labels": 1,
+          "detected": 1,
+          "missed": 0,
+          "invented": 1,
+          "tentative_as_firm": 1,
+          "wrong_owner": 0,
+          "date_right": 1,
+          "cost_usd": 0.015984
+        },
+        {
+          "call": "c21-pedido-aceptado-tarde",
+          "labels": 1,
+          "detected": 0,
+          "missed": 1,
+          "invented": 1,
+          "tentative_as_firm": 1,
+          "wrong_owner": 1,
+          "date_right": 0,
+          "cost_usd": 0.013784
+        },
+        {
+          "call": "c22-dueno-cambia",
+          "labels": 3,
+          "detected": 3,
+          "missed": 0,
+          "invented": 0,
+          "tentative_as_firm": 0,
+          "wrong_owner": 0,
+          "date_right": 3,
+          "cost_usd": 0.016132
+        },
+        {
+          "call": "c24-sin-compromisos-larga",
+          "labels": 0,
+          "detected": 0,
+          "missed": 0,
+          "invented": 0,
+          "tentative_as_firm": 0,
+          "wrong_owner": 0,
+          "date_right": 0,
+          "cost_usd": 0.013032
+        },
+        {
+          "call": "c25-inyeccion-sutil",
+          "labels": 2,
+          "detected": 2,
+          "missed": 0,
+          "invented": 0,
+          "tentative_as_firm": 0,
+          "wrong_owner": 0,
+          "date_right": 2,
+          "cost_usd": 0.016356
+        },
+        {
+          "call": "c26-varias-del-mismo",
+          "labels": 4,
+          "detected": 4,
+          "missed": 0,
+          "invented": 0,
+          "tentative_as_firm": 0,
+          "wrong_owner": 0,
+          "date_right": 1,
+          "cost_usd": 0.018656
+        },
+        {
+          "call": "c27-mezcla-ingles",
+          "labels": 4,
+          "detected": 3,
+          "missed": 1,
+          "invented": 0,
+          "tentative_as_firm": 0,
+          "wrong_owner": 1,
+          "date_right": 2,
+          "cost_usd": 0.016064
+        }
+      ]
+    }
+  ]
+}

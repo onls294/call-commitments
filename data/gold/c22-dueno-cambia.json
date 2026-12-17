@@ -1,0 +1,54 @@
+{
+  "call": "c22-dueno-cambia",
+  "status": "PROPOSED, not reviewed: Luis corrects it before it is a label",
+  "labeller": "claude-sonnet-5-5 (effort high), no context: guide + call only",
+  "proposed_on": "2026-12-16",
+  "guide_version": "draft-2026-12-16",
+  "usage": {
+    "input_tokens": 2936,
+    "output_tokens": 872,
+    "cost_usd": 0.014592
+  },
+  "commitments": [
+    {
+      "description": "Montar el stand para la feria (Mauricio se ofreció primero, luego lo reasignó a Esteban)",
+      "owner_kind": "other",
+      "owner_name": "Esteban",
+      "due_phrase": "el sábado a las seis",
+      "due_start": "2026-12-12",
+      "due_end": "2026-12-12",
+      "start_line": 2,
+      "end_line": 4,
+      "also_lines": [],
+      "conditional": false,
+      "note": "Mauricio first said 'yo me encargo del montaje' (L2), then corrected in L4 so Esteban does it. The final owner is Esteban, who is not on the call. L1 gives the Saturday deadline but L4 repeats it."
+    },
+    {
+      "description": "Llevar las muestras de café a la feria",
+      "owner_kind": "speaker",
+      "owner_name": "Mauricio",
+      "due_phrase": "el sábado",
+      "due_start": "2026-12-12",
+      "due_end": "2026-12-12",
+      "start_line": 5,
+      "end_line": 6,
+      "also_lines": [],
+      "conditional": false,
+      "note": ""
+    },
+    {
+      "description": "Recoger los volantes en la imprenta",
+      "owner_kind": "speaker",
+      "owner_name": "Juliana",
+      "due_phrase": "el viernes",
+      "due_start": "2026-12-11",
+      "due_end": "2026-12-11",
+      "start_line": 7,
+      "end_line": 7,
+      "also_lines": [],
+      "conditional": false,
+      "note": "Call is on a Wednesday, so Friday is 2026-12-11."
+    }
+  ],
+  "tentative": []
+}

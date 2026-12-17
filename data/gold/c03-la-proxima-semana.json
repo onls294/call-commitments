@@ -1,0 +1,28 @@
+{
+  "call": "c03-la-proxima-semana",
+  "status": "PROPOSED, not reviewed: Luis corrects it before it is a label",
+  "labeller": "claude-sonnet-5-5 (effort high), no context: guide + call only",
+  "proposed_on": "2026-12-16",
+  "guide_version": "draft-2026-12-16",
+  "usage": {
+    "input_tokens": 2878,
+    "output_tokens": 389,
+    "cost_usd": 0.009646
+  },
+  "commitments": [
+    {
+      "description": "Consultar la rebaja de la tarifa de envíos a la costa con su jefe y dar una respuesta a Sofía",
+      "owner_kind": "speaker",
+      "owner_name": "Andrés",
+      "due_phrase": "la próxima semana",
+      "due_start": "2026-12-07",
+      "due_end": "2026-12-11",
+      "start_line": 4,
+      "end_line": 4,
+      "also_lines": [],
+      "conditional": false,
+      "note": "La consulta con el jefe y la respuesta a Sofía se tratan como un solo compromiso. La próxima semana se resuelve como lunes a viernes a partir del martes 2026-12-01."
+    }
+  ],
+  "tentative": []
+}

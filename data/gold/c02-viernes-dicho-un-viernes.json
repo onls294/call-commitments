@@ -1,0 +1,28 @@
+{
+  "call": "c02-viernes-dicho-un-viernes",
+  "status": "PROPOSED, not reviewed: Luis corrects it before it is a label",
+  "labeller": "claude-sonnet-5-5 (effort high), no context: guide + call only",
+  "proposed_on": "2026-12-16",
+  "guide_version": "draft-2026-12-16",
+  "usage": {
+    "input_tokens": 2899,
+    "output_tokens": 184,
+    "cost_usd": 0.007638
+  },
+  "commitments": [
+    {
+      "description": "Enviar a Paula la propuesta de refrigeración completa",
+      "owner_kind": "speaker",
+      "owner_name": "Diego",
+      "due_phrase": "el viernes, sin falta",
+      "due_start": "2026-12-04",
+      "due_end": "2026-12-04",
+      "start_line": 5,
+      "end_line": 7,
+      "also_lines": [],
+      "conditional": false,
+      "note": "Due date clarified in L6-L7: the Friday of next week (call was on Friday 2026-11-27), so 2026-12-04."
+    }
+  ],
+  "tentative": []
+}

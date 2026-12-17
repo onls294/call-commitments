@@ -1,0 +1,54 @@
+{
+  "call": "c19-interrupciones",
+  "status": "PROPOSED, not reviewed: Luis corrects it before it is a label",
+  "labeller": "claude-sonnet-5-5 (effort high), no context: guide + call only",
+  "proposed_on": "2026-12-16",
+  "guide_version": "draft-2026-12-16",
+  "usage": {
+    "input_tokens": 3191,
+    "output_tokens": 1040,
+    "cost_usd": 0.016782
+  },
+  "commitments": [
+    {
+      "description": "Reenviar a Ramiro los usuarios enviados al correo de rectoría",
+      "owner_kind": "speaker",
+      "owner_name": "Lorena",
+      "due_phrase": "ahora apenas colguemos",
+      "due_start": "2026-12-04",
+      "due_end": "2026-12-04",
+      "start_line": 5,
+      "end_line": 5,
+      "also_lines": [],
+      "conditional": false,
+      "note": "Due date is read as the call date, since the forward happens right after the call ends."
+    },
+    {
+      "description": "Hablar con la profesora Inés y confirmar a Lorena qué día de enero puede usarse la sala de informática (medio día)",
+      "owner_kind": "speaker",
+      "owner_name": "Ramiro",
+      "due_phrase": "",
+      "due_start": "",
+      "due_end": "",
+      "start_line": 10,
+      "end_line": 10,
+      "also_lines": [],
+      "conditional": false,
+      "note": "\"eso ya sería en enero\" refers to when the training would take place, not to when Ramiro will confirm, so no due date is set."
+    },
+    {
+      "description": "Llevar el material impreso para la capacitación para 28 personas",
+      "owner_kind": "speaker",
+      "owner_name": "Lorena",
+      "due_phrase": "",
+      "due_start": "",
+      "due_end": "",
+      "start_line": 11,
+      "end_line": 15,
+      "also_lines": [],
+      "conditional": false,
+      "note": "Range covers the headcount correction from 25 to 28 in L12-15. No date was given; the training day is still to be set (January)."
+    }
+  ],
+  "tentative": []
+}

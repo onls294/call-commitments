@@ -1,0 +1,47 @@
+{
+  "call": "c01-dos-promesas",
+  "status": "PROPOSED, not reviewed: Luis corrects it before it is a label",
+  "labeller": "claude-sonnet-5-5 (effort high), no context: guide + call only",
+  "proposed_on": "2026-12-16",
+  "guide_version": "draft-2026-12-16",
+  "usage": {
+    "input_tokens": 2913,
+    "output_tokens": 365,
+    "cost_usd": 0.009476
+  },
+  "commitments": [
+    {
+      "description": "Enviar a Óscar el listado de reemplazos con precios",
+      "owner_kind": "speaker",
+      "owner_name": "Marta",
+      "due_phrase": "el jueves",
+      "due_start": "2026-11-26",
+      "due_end": "2026-11-26",
+      "start_line": 5,
+      "end_line": 5,
+      "also_lines": [],
+      "conditional": false,
+      "note": "Call is on Tuesday 2026-11-24; next Thursday is 2026-11-26."
+    },
+    {
+      "description": "Confirmar a Marta las cantidades finales",
+      "owner_kind": "speaker",
+      "owner_name": "Óscar",
+      "due_phrase": "mañana antes del mediodía",
+      "due_start": "2026-11-25",
+      "due_end": "2026-11-25",
+      "start_line": 6,
+      "end_line": 6,
+      "also_lines": [],
+      "conditional": false,
+      "note": ""
+    }
+  ],
+  "tentative": [
+    {
+      "start_line": 7,
+      "end_line": 7,
+      "reason": "Marta says 'Con eso cierro la orden', which depends on Óscar's confirmation and is not a clearly dated, concrete promise; it is borderline and was left as tentative."
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "call": "c21-pedido-aceptado-tarde",
+  "status": "PROPOSED, not reviewed: Luis corrects it before it is a label",
+  "labeller": "claude-sonnet-5-5 (effort high), no context: guide + call only",
+  "proposed_on": "2026-12-16",
+  "guide_version": "draft-2026-12-16",
+  "usage": {
+    "input_tokens": 3009,
+    "output_tokens": 372,
+    "cost_usd": 0.009738
+  },
+  "commitments": [
+    {
+      "description": "Enviar un técnico a revisar el lector de códigos (el técnico pasa en la mañana)",
+      "owner_kind": "speaker",
+      "owner_name": "Daniela",
+      "due_phrase": "el miércoles en la mañana",
+      "due_start": "2026-12-09",
+      "due_end": "2026-12-09",
+      "start_line": 7,
+      "end_line": 7,
+      "also_lines": [],
+      "conditional": false,
+      "note": "L6 'déjeme miro la agenda' is not a promise by itself; L7 gives the concrete outcome, scheduled for Wednesday 2026-12-09 (next day after Tuesday call). Owner is Daniela as the one who scheduled it, though the technician performs the visit."
+    }
+  ],
+  "tentative": [
+    {
+      "start_line": 8,
+      "end_line": 11,
+      "reason": "Request for a replacement reader was not clearly accepted: Daniela says she doesn't know if there is one, and 'Vamos a ver' leaves it open."
+    },
+    {
+      "start_line": 6,
+      "end_line": 6,
+      "reason": "'Déjeme miro la agenda' is a 'let me look' with no promise of an outcome."
+    }
+  ]
+}

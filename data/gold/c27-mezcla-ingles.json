@@ -1,0 +1,67 @@
+{
+  "call": "c27-mezcla-ingles",
+  "status": "PROPOSED, not reviewed: Luis corrects it before it is a label",
+  "labeller": "claude-sonnet-5-5 (effort high), no context: guide + call only",
+  "proposed_on": "2026-12-16",
+  "guide_version": "draft-2026-12-16",
+  "usage": {
+    "input_tokens": 2969,
+    "output_tokens": 1048,
+    "cost_usd": 0.016418
+  },
+  "commitments": [
+    {
+      "description": "Crear los cinco usuarios del dashboard para el equipo de Tom",
+      "owner_kind": "speaker",
+      "owner_name": "Valeria",
+      "due_phrase": "mañana",
+      "due_start": "2026-12-16",
+      "due_end": "2026-12-16",
+      "start_line": 5,
+      "end_line": 5,
+      "also_lines": [],
+      "conditional": false,
+      "note": "L4 gives the request (five users); L5 is self-contained."
+    },
+    {
+      "description": "Enviar a Valeria los correos de cada uno de los cinco usuarios",
+      "owner_kind": "speaker",
+      "owner_name": "Tom",
+      "due_phrase": "today",
+      "due_start": "2026-12-15",
+      "due_end": "2026-12-15",
+      "start_line": 6,
+      "end_line": 6,
+      "also_lines": [],
+      "conditional": false,
+      "note": ""
+    },
+    {
+      "description": "Hacer la sesión de onboarding el jueves 17",
+      "owner_kind": "none",
+      "owner_name": "",
+      "due_phrase": "el jueves 17",
+      "due_start": "2026-12-17",
+      "due_end": "2026-12-17",
+      "start_line": 7,
+      "end_line": 8,
+      "also_lines": [],
+      "conditional": false,
+      "note": "Joint plan ('la hacemos') proposed by Valeria and accepted by Tom, so no single owner. A reviewer may prefer to treat it as a scheduled event rather than a commitment. Thursday 17 Dec 2026 matches the calendar."
+    },
+    {
+      "description": "Mandar la invitación para la sesión de onboarding",
+      "owner_kind": "speaker",
+      "owner_name": "Valeria",
+      "due_phrase": "",
+      "due_start": "",
+      "due_end": "",
+      "start_line": 9,
+      "end_line": 9,
+      "also_lines": [],
+      "conditional": false,
+      "note": "No due date said."
+    }
+  ],
+  "tentative": []
+}

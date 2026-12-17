@@ -1,0 +1,39 @@
+{
+  "call": "c20-promesa-retirada",
+  "status": "PROPOSED, not reviewed: Luis corrects it before it is a label",
+  "labeller": "claude-sonnet-5-5 (effort high), no context: guide + call only",
+  "proposed_on": "2026-12-16",
+  "guide_version": "draft-2026-12-16",
+  "usage": {
+    "input_tokens": 2984,
+    "output_tokens": 331,
+    "cost_usd": 0.009278
+  },
+  "commitments": [
+    {
+      "description": "Enviar a Prieto la propuesta con el descuento del diez por ciento",
+      "owner_kind": "speaker",
+      "owner_name": "Camila",
+      "due_phrase": "mañana",
+      "due_start": "2026-12-08",
+      "due_end": "2026-12-08",
+      "start_line": 7,
+      "end_line": 8,
+      "also_lines": [],
+      "conditional": false,
+      "note": "Camila retracts the 15% proposal in L3 and L5, then promises the 10% proposal for tomorrow in L7. Prieto accepts in L8. Range starts at L7 because the 15% offer was withdrawn."
+    }
+  ],
+  "tentative": [
+    {
+      "start_line": 3,
+      "end_line": 5,
+      "reason": "Camila promised to send the proposal with 15% tomorrow, then withdrew it in L5 because her boss has to approve it."
+    },
+    {
+      "start_line": 9,
+      "end_line": 9,
+      "reason": "Camila will ask her boss about the 15%, but says 'no le prometo nada', so she leaves it open."
+    }
+  ]
+}

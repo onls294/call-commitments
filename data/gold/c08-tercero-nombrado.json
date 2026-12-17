@@ -1,0 +1,41 @@
+{
+  "call": "c08-tercero-nombrado",
+  "status": "PROPOSED, not reviewed: Luis corrects it before it is a label",
+  "labeller": "claude-sonnet-5-5 (effort high), no context: guide + call only",
+  "proposed_on": "2026-12-16",
+  "guide_version": "draft-2026-12-16",
+  "usage": {
+    "input_tokens": 2835,
+    "output_tokens": 360,
+    "cost_usd": 0.00927
+  },
+  "commitments": [
+    {
+      "description": "Llevar una silla nueva al señor Pineda",
+      "owner_kind": "other",
+      "owner_name": "Carlos",
+      "due_phrase": "el jueves",
+      "due_start": "2026-12-03",
+      "due_end": "2026-12-03",
+      "start_line": 3,
+      "end_line": 3,
+      "also_lines": [],
+      "conditional": false,
+      "note": "Carolina names Carlos (de bodega, not on the call) as the one who delivers. Call date is Monday 2026-11-30, so the next Thursday is 2026-12-03."
+    },
+    {
+      "description": "Recoger la silla dañada al entregar la nueva",
+      "owner_kind": "other",
+      "owner_name": "Carlos",
+      "due_phrase": "ese día",
+      "due_start": "2026-12-03",
+      "due_end": "2026-12-03",
+      "start_line": 5,
+      "end_line": 5,
+      "also_lines": [],
+      "conditional": false,
+      "note": "'Él mismo' refers to Carlos; 'ese día' refers to the Thursday in L3. Pineda's question at L4 gives the context, but the promise itself is at L5."
+    }
+  ],
+  "tentative": []
+}

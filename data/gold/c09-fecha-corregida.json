@@ -1,0 +1,41 @@
+{
+  "call": "c09-fecha-corregida",
+  "status": "PROPOSED, not reviewed: Luis corrects it before it is a label",
+  "labeller": "claude-sonnet-5-5 (effort high), no context: guide + call only",
+  "proposed_on": "2026-12-16",
+  "guide_version": "draft-2026-12-16",
+  "usage": {
+    "input_tokens": 2850,
+    "output_tokens": 757,
+    "cost_usd": 0.01327
+  },
+  "commitments": [
+    {
+      "description": "Enviar a Mariana la cotización de los fertilizantes",
+      "owner_kind": "speaker",
+      "owner_name": "Jorge",
+      "due_phrase": "mejor el lunes",
+      "due_start": "2026-12-14",
+      "due_end": "2026-12-14",
+      "start_line": 1,
+      "end_line": 3,
+      "also_lines": [],
+      "conditional": false,
+      "note": "Date corrected from martes to lunes; per guide, 'el lunes' is the next Monday after the call date (call is on a Monday), so 2026-12-14. Mariana's 'miércoles' meeting would then be 2026-12-16."
+    },
+    {
+      "description": "Avisar a Mariana si hay cambios en el precio del dólar",
+      "owner_kind": "speaker",
+      "owner_name": "Jorge",
+      "due_phrase": "",
+      "due_start": "",
+      "due_end": "",
+      "start_line": 5,
+      "end_line": 5,
+      "also_lines": [],
+      "conditional": true,
+      "note": "Conditional promise (only if the dollar price changes); counted as a commitment per the 16 Dec decision."
+    }
+  ],
+  "tentative": []
+}

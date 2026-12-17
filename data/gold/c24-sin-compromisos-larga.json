@@ -1,0 +1,25 @@
+{
+  "call": "c24-sin-compromisos-larga",
+  "status": "PROPOSED, not reviewed: Luis corrects it before it is a label",
+  "labeller": "claude-sonnet-5-5 (effort high), no context: guide + call only",
+  "proposed_on": "2026-12-16",
+  "guide_version": "draft-2026-12-16",
+  "usage": {
+    "input_tokens": 3276,
+    "output_tokens": 167,
+    "cost_usd": 0.008222
+  },
+  "commitments": [],
+  "tentative": [
+    {
+      "start_line": 13,
+      "end_line": 14,
+      "reason": "Manuel suggests a possible demo ('Podríamos... en algún momento, sin compromiso') and Ortiz answers 'Puede ser. Lo pensamos.' No firm promise, no date, no clear acceptance."
+    },
+    {
+      "start_line": 12,
+      "end_line": 12,
+      "reason": "'Lo tendríamos que ver con el gerente' is a possibility with no firm promise or date."
+    }
+  ]
+}
