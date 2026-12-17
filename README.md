@@ -104,6 +104,12 @@ without being told what to expect.
 - **Prompt change.** With the fault removed, Reprocess made job 8 under v2: done in one attempt, USD 0.0157. Both tasks
   approved under v1 (Ana, and Julián with no date) came back as **already approved** (same lines, same owner), with
   nothing to approve, even though v2 worded Ana's task differently. `/commitments` still has two tasks.
+- **The worker dies.** With `PROMPT_VERSION=v1` and `FAULT_INJECTION=crash_after_model`, "Run again with prompt v1"
+  made job 9. Render's log shows the model call (200 OK), then "job 9 attempt 1: model answered;
+  FAULT_INJECTION=crash_after_model kills the process before saving", then the instance restarting. About four minutes
+  later attempt 2 saved: `/jobs` shows job 9 **done, attempt 2 of 4, with one committed run** (USD 0.0155) and no row
+  for attempt 1, which Anthropic billed but the app never saw. Both tasks came back as already approved; nothing was
+  duplicated.
 - **Known issue:** after a call is run again, the links in `/commitments` point at the v1 drafts, which the review
   screen no longer shows. The page opens, but not at the card.
 
@@ -116,8 +122,8 @@ loop from spending: past it, jobs wait in `ready` until the next day. The web se
 ## Status (16 Dec 2026)
 
 Done: steps 1-6 of the plan. Schema, idempotent upload, a hand-written Postgres queue tested against a real database,
-the two screens, the live demo, and the failures above, built and tested; the timeout and the prompt change
-reproduced live (below), the dying worker next.
+the two screens, the live demo, and the failures above, built and tested; three of them reproduced live (below). The
+duplicate delivery has no live switch and is shown by its tests.
 
 Not done yet, and not claimed:
 - **How well it finds commitments.** There is no accuracy number yet. The [labelling guide](docs/labelling-guide.md)
