@@ -84,7 +84,7 @@ So, fixed **before** any of it exists:
 As registered above, one run, this set alone: Opus 5.5 150 of 162, Haiku 5.5 129 of 162; only Opus 22, only Haiku 1;
 exact McNemar p ≈ 0.000006. **The difference is shown.** Secondary, pooled with the first held-out set (24 against 1):
 p ≈ 0.0000015. Not hidden: on these new calls Opus gets the date right in 124 of 150 (83%), well under the tuning
-calls' 34-35 of 35, so the date fixes fit the 20 tuning calls better than new ones; and 17 invented tasks in 60 calls.
+calls' 34 of 35 and 35 of 36 (97%), so the date fixes fit the 20 tuning calls better than new ones; and 17 invented tasks in 60 calls.
 **Decision:** Opus 5.5 stays the extractor. Haiku would cut the cost by about 31 times and lose one commitment in five,
 and a missed commitment is the failure a sales rep notices.
 

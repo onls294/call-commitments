@@ -150,7 +150,7 @@ Paired: both found 128, **only Opus 22, only Haiku 1**, neither 11. **Exact McNe
 (on AI-written calls). Haiku costs about 31 times less but misses about one commitment in five; Opus misses about one in
 thirteen. Totals only: `eval/results/20261217-065923-holdout2-v3.json`.
 
-**What the second set also showed:** dates. Opus got the date right in 124 of 150 here, against 34-35 of 35 on the
+**What the second set also showed:** dates. Opus got the date right in 124 of 150 here, against 34 of 35 and 35 of 36 (97%) on the
 tuning calls: the date work done on 20 calls did not carry over fully, and it is the first thing to look at next.
 And 17 invented tasks in 60 calls (10 of them a tentative taken as firm) means a reviewer still rejects about one
 proposal in ten.
