@@ -150,7 +150,7 @@ def test_rerun_is_offered_only_under_another_prompt_and_once(client, conn, monke
 
 
 def test_a_typo_in_prompt_version_stops_the_app():
-    env = dict(os.environ, PROMPT_VERSION="v3")
+    env = dict(os.environ, PROMPT_VERSION="v9")
     r = subprocess.run([sys.executable, "-c", "import app.extract"], env=env, capture_output=True, text=True,
                        cwd=Path(__file__).resolve().parent.parent)
-    assert r.returncode != 0 and "unknown PROMPT_VERSION='v3'" in r.stderr
+    assert r.returncode != 0 and "unknown PROMPT_VERSION='v9'" in r.stderr
