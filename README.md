@@ -120,7 +120,8 @@ On **30 fictional calls written by Claude** (see [decisions](docs/decisions.md):
 wrote, not on real calls). Labels proposed by a separate model run (Sonnet 5.5, no context), reviewed by Luis and
 accepted as proposed. Matching rule written before any label: line ranges that share a line, and the same owner.
 
-**Tuning set (20 calls, 37 commitments), prompt v3, Opus 5.5:** 35, 35 and 36 of 37 detected in three runs; 1 invented
+**Tuning set (20 calls, 36 commitments after c27 L7-8 became tentative on 17 Dec), prompt v3, Opus 5.5:** 35, 35 and 36 of 36
+detected in three runs (35-36 of 37 before that change); 1 invented
 (a tentative taken as firm); the date right in 34-35 of the detected; USD 0.32 per run of 20 calls. The baseline v1 found
 33 of 37, invented 3 and got 23-24 dates right. How it got there, and the error the evaluation found in the date code:
 [decisions](docs/decisions.md).
@@ -132,9 +133,27 @@ accepted as proposed. Matching rule written before any label: line ranges that s
 | Claude Opus 5.5 (effort low) | **21 of 22** (0.78-0.99) | 1 | 2 (1 a tentative taken as firm) | 19 of 21 | USD 0.1606 | USD 0.0076 |
 | Claude Haiku 5.5 (effort low) | **19 of 22** (0.67-0.95) | 3 | 2 (0 tentative) | 17 of 19 | USD 0.0048 | USD 0.0003 |
 
-Paired, on the same 22 commitments: both found 19, only Opus 2, only Haiku 0, neither 1 (exact McNemar p = 0.5). **With 10
-calls the difference between the two models is not established**: Haiku costs about 33 times less and the data do not
-rule out that it is as good. The held-out run keeps only totals (`eval/results/20261217-061057-holdout-v3.json`).
+Paired, on the same 22 commitments: both found 19, only Opus 2, only Haiku 0, neither 1 (exact McNemar p = 0.5): with 10
+calls the difference was not established. So a second held-out set was written and its test fixed in advance
+([decisions](docs/decisions.md)).
+
+**Second held-out set (60 new calls, 162 commitments), one run on 17 Dec 2026, prompt v3 frozen, launched by Luis.** The
+calls were written by three separate agents with no context; the session that tuned the prompt never read them. Labels
+proposed by the same no-context model run and reviewed by Luis (all 60 read).
+
+| Model | Detected (95% interval) | Missed | Invented | Date right, of detected | Cost of the 60 calls | Per commitment found |
+|---|---|---|---|---|---|---|
+| Claude Opus 5.5 (effort low) | **150 of 162** (0.88-0.96) | 12 | 17 (10 tentatives taken as firm) | 124 of 150 | USD 1.2557 | USD 0.0084 |
+| Claude Haiku 5.5 (effort low) | **129 of 162** (0.73-0.85) | 33 | 22 (8 tentatives) | 99 of 129 | USD 0.0402 | USD 0.0003 |
+
+Paired: both found 128, **only Opus 22, only Haiku 1**, neither 11. **Exact McNemar p ≈ 0.000006: the difference is shown**
+(on AI-written calls). Haiku costs about 31 times less but misses about one commitment in five; Opus misses about one in
+thirteen. Totals only: `eval/results/20261217-065923-holdout2-v3.json`.
+
+**What the second set also showed:** dates. Opus got the date right in 124 of 150 here, against 34-35 of 35 on the
+tuning calls: the date work done on 20 calls did not carry over fully, and it is the first thing to look at next.
+And 17 invented tasks in 60 calls (10 of them a tentative taken as firm) means a reviewer still rejects about one
+proposal in ten.
 
 ## Cost
 

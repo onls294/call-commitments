@@ -37,19 +37,6 @@
       "note": ""
     },
     {
-      "description": "Hacer la sesión de onboarding el jueves 17",
-      "owner_kind": "none",
-      "owner_name": "",
-      "due_phrase": "el jueves 17",
-      "due_start": "2026-12-17",
-      "due_end": "2026-12-17",
-      "start_line": 7,
-      "end_line": 8,
-      "also_lines": [],
-      "conditional": false,
-      "note": "Joint plan ('la hacemos') proposed by Valeria and accepted by Tom, so no single owner. A reviewer may prefer to treat it as a scheduled event rather than a commitment. Thursday 17 Dec 2026 matches the calendar."
-    },
-    {
       "description": "Mandar la invitación para la sesión de onboarding",
       "owner_kind": "speaker",
       "owner_name": "Valeria",
@@ -63,5 +50,11 @@
       "note": "No due date said."
     }
   ],
-  "tentative": []
+  "tentative": [
+    {
+      "start_line": 7,
+      "end_line": 8,
+      "reason": "a meeting both sides agree to hold is not one person's task (guide, 17 Dec); the invitation (L9) is the commitment"
+    }
+  ]
 }

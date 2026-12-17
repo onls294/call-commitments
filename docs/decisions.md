@@ -49,6 +49,8 @@ Two kinds of change:
    commitments; "no le prometo nada" takes a promise back; `other` needs a name; a time said by reference ("ese día",
    "el de la otra semana") is copied from where the day is named.
 
+After c27 L7-8 became tentative (guide rule of 17 Dec, below), the same saved v3 predictions score 35, 35 and 36 of 36.
+
 Tuning stopped there on purpose: the remaining misses are label questions (below), and more changes against 20 calls
 would fit those 20.
 
@@ -76,6 +78,15 @@ So, fixed **before** any of it exists:
   alpha 0.05. Pooling with the first held-out set is reported only as a secondary number.
 - **Read either way:** p < 0.05 means the difference is shown on AI-written calls; p >= 0.05 means it is not shown,
   and the README says so. Nothing is re-run to change the answer.
+
+## Second held-out set: the result (17 Dec, ~02:55)
+
+As registered above, one run, this set alone: Opus 5.5 150 of 162, Haiku 5.5 129 of 162; only Opus 22, only Haiku 1;
+exact McNemar p ≈ 0.000006. **The difference is shown.** Secondary, pooled with the first held-out set (24 against 1):
+p ≈ 0.0000015. Not hidden: on these new calls Opus gets the date right in 124 of 150 (83%), well under the tuning
+calls' 34-35 of 35, so the date fixes fit the 20 tuning calls better than new ones; and 17 invented tasks in 60 calls.
+**Decision:** Opus 5.5 stays the extractor. Haiku would cut the cost by about 31 times and lose one commitment in five,
+and a missed commitment is the failure a sales rep notices.
 
 ## The error I found (17 Dec)
 

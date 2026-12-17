@@ -1,0 +1,67 @@
+{
+  "split": "holdout2",
+  "prompt": "v3",
+  "prompt_hash": {
+    "claude-opus-5-5": "1909cd7719641beb",
+    "claude-haiku-5-5": "e369dc58419d93da"
+  },
+  "runs": [
+    {
+      "model": "claude-opus-5-5",
+      "run": 1,
+      "summary": {
+        "calls": 60,
+        "labels": 162,
+        "detected": 150,
+        "detected_interval_95": [
+          0.875,
+          0.957
+        ],
+        "missed": 12,
+        "invented": 17,
+        "tentative_as_firm": 10,
+        "wrong_owner": 7,
+        "date_right_of_detected": 124,
+        "conditional": [
+          24,
+          25
+        ],
+        "cost_usd": 1.255744,
+        "cost_per_detected_usd": 0.008372
+      }
+    },
+    {
+      "model": "claude-haiku-5-5",
+      "run": 1,
+      "summary": {
+        "calls": 60,
+        "labels": 162,
+        "detected": 129,
+        "detected_interval_95": [
+          0.728,
+          0.851
+        ],
+        "missed": 33,
+        "invented": 22,
+        "tentative_as_firm": 8,
+        "wrong_owner": 9,
+        "date_right_of_detected": 99,
+        "conditional": [
+          16,
+          25
+        ],
+        "cost_usd": 0.040243,
+        "cost_per_detected_usd": 0.000312
+      }
+    }
+  ],
+  "paired": {
+    "a": "claude-opus-5-5",
+    "b": "claude-haiku-5-5",
+    "both": 128,
+    "only_a": 22,
+    "only_b": 1,
+    "neither": 11,
+    "mcnemar_p": 0.0
+  }
+}
