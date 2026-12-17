@@ -56,6 +56,13 @@ would fit those 20.
 their labels. Every code change came from a tuning call or from the guide, and the "fin de mes" fix came from the guide
 alone (no tuning label uses it), knowing that held-out calls use phrases like it. The held-out run is the check on that.
 
+## The held-out run (17 Dec)
+
+One run, prompt v3 frozen, launched by Luis: Opus 5.5 found 21 of 22, Haiku 5.5 19 of 22 (paired McNemar p = 0.5, not
+a difference the data can show). On the tuning set v3 found 35-36 of 37; the held-out number is in the same range, so
+the tuning did not visibly overfit, with the caveat above that Claude wrote the held-out calls. v1 was not run on the
+held-out set: "v3 is better than v1" is measured on the tuning calls only.
+
 ## The error I found (17 Dec)
 
 **The date code disagreed with the guide, and the tests agreed with the code.** The guide (14 Dec, before any label)

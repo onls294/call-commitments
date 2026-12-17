@@ -125,7 +125,16 @@ accepted as proposed. Matching rule written before any label: line ranges that s
 33 of 37, invented 3 and got 23-24 dates right. How it got there, and the error the evaluation found in the date code:
 [decisions](docs/decisions.md).
 
-**Held-out set (10 calls), one run:** pending (17 Dec 2026). It is run once, by Luis, with the prompt frozen.
+**Held-out set (10 calls, 22 commitments), one run on 17 Dec 2026, prompt v3 frozen, launched by Luis:**
+
+| Model | Detected (95% interval) | Missed | Invented | Date right, of detected | Cost of the 10 calls | Per commitment found |
+|---|---|---|---|---|---|---|
+| Claude Opus 5.5 (effort low) | **21 of 22** (0.78-0.99) | 1 | 2 (1 a tentative taken as firm) | 19 of 21 | USD 0.1606 | USD 0.0076 |
+| Claude Haiku 5.5 (effort low) | **19 of 22** (0.67-0.95) | 3 | 2 (0 tentative) | 17 of 19 | USD 0.0048 | USD 0.0003 |
+
+Paired, on the same 22 commitments: both found 19, only Opus 2, only Haiku 0, neither 1 (exact McNemar p = 0.5). **With 10
+calls the difference between the two models is not established**: Haiku costs about 33 times less and the data do not
+rule out that it is as good. The held-out run keeps only totals (`eval/results/20261217-061057-holdout-v3.json`).
 
 ## Cost
 
@@ -140,7 +149,7 @@ the two screens, the live demo, and the failures above, built and tested; three 
 duplicate delivery has no live switch and is shown by its tests.
 
 Not done yet, and not claimed:
-- **How well it finds commitments on unseen calls.** The tuning number is above; the held-out number is not in yet. The [labelling guide](docs/labelling-guide.md)
+- **How well it finds commitments on real calls.** The numbers above are on calls written by Claude. The [labelling guide](docs/labelling-guide.md)
   is written and its open questions are decided. The [30 evaluation calls](eval/calls/README.md) are written. Their
   labels were **proposed by a separate model run** (Claude Sonnet 5.5, given only the guide and the call: not the case
   table, not the file name, nothing from the session that wrote the calls), and Luis **reviewed them (most calls read) and

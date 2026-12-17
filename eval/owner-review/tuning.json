@@ -1,0 +1,22 @@
+{
+  "model": "claude-sonnet-5-5",
+  "on": "2026-12-17",
+  "reviews": [
+    {
+      "call": "c27-mezcla-ingles",
+      "label": {
+        "description": "Hacer la sesión de onboarding el jueves 17",
+        "owner_kind": "none",
+        "owner_name": "",
+        "start_line": 7,
+        "end_line": 8
+      },
+      "review": {
+        "verdict": "not_a_commitment",
+        "owner_kind": "none",
+        "owner_name": "",
+        "reason": "L7 'la hacemos el jueves 17, ¿te parece?' is a proposal that Tom accepts in L8, but 'la hacemos' is a joint action by both speakers, not a promise by one person to do a task. Holding the session is a shared event, so there is no single owner to assign and it is not an individual commitment. The concrete commitment in this part is Valeria's 'mando la invitación' (L9), which is a separate item and not the one labelled here."
+      }
+    }
+  ]
+}
