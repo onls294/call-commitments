@@ -29,6 +29,11 @@ A **firm promise by someone to do a concrete action**. Label it when all three h
   list, and the flag lets the results be read with and without them.
 - **"Yo me encargo" with no date** is a **commitment with no due date**, not tentative.
 
+**Decided 17 Dec 2026 (Luis delegated it to the guide's criterion):**
+- **A meeting both sides agree to hold** ("la sesión la hacemos el jueves 17", "nos vemos el lunes") is **not a commitment by
+  itself**: "hacemos" is both people, not one person's task. Label it `tentative` with that reason. The individual
+  actions around it **are** commitments when someone takes them ("mando la invitación", "llevo las muestras").
+
 ## Fields of each label
 
 | Field | Rule |
@@ -100,6 +105,8 @@ call that does not exist, so they do not hint at any real label:
 ## Changes
 
 - 2026-12-14: first draft (Claude).
+- 2026-12-17: a meeting both sides agree to hold is tentative, its individual actions are commitments (from c27 L7-8, after a
+  separate model run reviewed every label with owner `none`). Labels made before this are checked against it.
 - 2026-12-16: labels proposed by a separate model run and corrected by Luis; the second labeller is a model run too.
 - 2026-12-16: Luis decided the two open questions: conditional promises are commitments (`conditional: true`); "yo me
   encargo" with no date is a commitment with no due date.

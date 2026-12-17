@@ -63,6 +63,20 @@ a difference the data can show). On the tuning set v3 found 35-36 of 37; the hel
 the tuning did not visibly overfit, with the caveat above that Claude wrote the held-out calls. v1 was not run on the
 held-out set: "v3 is better than v1" is measured on the tuning calls only.
 
+## Second held-out set: written before it runs (17 Dec, ~02:00)
+
+Luis asked for the difference between the two models to be shown, not just observed. The first held-out run cannot
+show it (10 calls: only Opus found 2, only Haiku 0, p = 0.5), and running the same calls again adds no new evidence.
+So, fixed **before** any of it exists:
+- **Calls:** about 60 new fictional calls, written by three separate agents with no context (not the session that
+  tuned the prompt, which never reads them). They live in `data/gold/holdout2/`, out of git until the run.
+- **Labels:** proposed by the same no-context model run (`propose_labels --holdout2`), reviewed by Luis.
+- **One run**, prompt **v3 frozen**, Opus 5.5 and Haiku 5.5 at the same effort (`low`), launched by Luis.
+- **The test:** exact two-sided McNemar on the labelled commitments each model detects, **this set alone**,
+  alpha 0.05. Pooling with the first held-out set is reported only as a secondary number.
+- **Read either way:** p < 0.05 means the difference is shown on AI-written calls; p >= 0.05 means it is not shown,
+  and the README says so. Nothing is re-run to change the answer.
+
 ## The error I found (17 Dec)
 
 **The date code disagreed with the guide, and the tests agreed with the code.** The guide (14 Dec, before any label)

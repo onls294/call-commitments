@@ -85,20 +85,25 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--force", action="store_true")
     parser.add_argument("--only")
+    parser.add_argument("--holdout2", action="store_true",
+                        help="the second held-out set: calls and proposals in data/gold/holdout2/ (Luis runs it)")
     args = parser.parse_args()
+    calls_dir, out_dir = CALLS, OUT
+    if args.holdout2:
+        calls_dir, out_dir = ROOT / "data/gold/holdout2/calls", ROOT / "data/gold/holdout2/proposed"
     load_dotenv(ROOT / ".env.local")
 
     guide, guide_version = guide_for_labeller(GUIDE.read_text(encoding="utf-8"))
     system = SYSTEM.format(guide=guide)
     client = anthropic.Anthropic(max_retries=2, timeout=300.0)
-    OUT.mkdir(exist_ok=True)
-    files = sorted(CALLS.glob("c*.txt"))
+    out_dir.mkdir(exist_ok=True)
+    files = sorted(calls_dir.glob("*.txt"))
     if args.only:
         files = [f for f in files if f.stem == args.only]
     done = skipped = failed = 0
     total_cost = 0.0
     for f in files:
-        target = OUT / f"{f.stem}.json"
+        target = out_dir / f"{f.stem}.json"
         if target.exists() and not args.force:
             skipped += 1
             continue

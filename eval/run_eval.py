@@ -3,6 +3,10 @@
     .venv/Scripts/python -m eval.run_eval --runs 3                      # baseline v1 on the 20 tuning calls (noise)
     .venv/Scripts/python -m eval.run_eval --prompt v3
     .venv/Scripts/python -m eval.run_eval --holdout --models claude-opus-5-5,claude-haiku-5-5   # ONCE, by Luis
+    .venv/Scripts/python -m eval.run_eval --holdout2 --prompt v3 --models claude-opus-5-5,claude-haiku-5-5  # by Luis
+
+--holdout2 (17 Dec) is a second held-out set of new calls, written by a separate agent with no context, so that the
+session that tuned the prompt has not seen them either. Calls and labels both live in data/gold/holdout2/.
 
 The tuning labels are data/gold/<call>.json. The held-out ones (data/gold/holdout/) are read only with --holdout, and
 that run is launched by Luis in his own terminal: the hook stops Claude from running any command that names the
@@ -33,16 +37,16 @@ GOLD = ROOT / "data/gold"
 RESULTS = ROOT / "eval/results"
 
 
-def load_labels(held_out: bool) -> list[dict]:
-    folder = GOLD / "holdout" if held_out else GOLD
+def load_labels(split: str) -> list[dict]:
+    folder = GOLD if split == "tuning" else GOLD / split
     labels = [json.loads(p.read_text(encoding="utf-8")) for p in sorted(folder.glob("*.json"))]
     if not labels:
         raise SystemExit(f"no labels in {folder.relative_to(ROOT)}: Luis saves them there after reviewing")
     return labels
 
 
-def extract_call(extractor, call: str, prompt: str) -> tuple[list[dict], float]:
-    text = (CALLS / f"{call}.txt").read_text(encoding="utf-8")
+def extract_call(extractor, call: str, prompt: str, calls: Path = CALLS) -> tuple[list[dict], float]:
+    text = (calls / f"{call}.txt").read_text(encoding="utf-8")
     header = read_header(text)
     utterances = parse_transcript(text)
     speakers = speakers_of(utterances)
@@ -61,10 +65,10 @@ def extract_call(extractor, call: str, prompt: str) -> tuple[list[dict], float]:
     return build_drafts(result, call_date, speakers, utterances), cost
 
 
-def run_once(extractor, labels: list[dict], prompt: str) -> dict:
+def run_once(extractor, labels: list[dict], prompt: str, calls: Path = CALLS) -> dict:
     per_call, scores, cost = [], [], 0.0
     for label in labels:
-        drafts, c = extract_call(extractor, label["call"], prompt)
+        drafts, c = extract_call(extractor, label["call"], prompt, calls)
         s = score_call(label, drafts)
         scores.append(s)
         cost += c
@@ -100,22 +104,24 @@ def main() -> int:
     parser.add_argument("--models", default=extract.MODEL, help="comma-separated; two = paired comparison")
     parser.add_argument("--runs", type=int, default=1)
     parser.add_argument("--holdout", action="store_true", help="the held-out set, once, launched by Luis")
+    parser.add_argument("--holdout2", action="store_true", help="the second held-out set (new calls), by Luis")
     args = parser.parse_args()
     load_dotenv(ROOT / ".env.local")
-    labels = load_labels(args.holdout)
+    split = "holdout2" if args.holdout2 else "holdout" if args.holdout else "tuning"
+    labels = load_labels(split)
+    calls = GOLD / "holdout2" / "calls" if split == "holdout2" else CALLS
     models = [m.strip() for m in args.models.split(",") if m.strip()]
-    split = "holdout" if args.holdout else "tuning"
 
     rows, flags, record = [], {}, {"split": split, "prompt": args.prompt, "prompt_hash": {}, "runs": []}
     for model in models:
         extractor = extract.ClaudeExtractor(model=model)
         record["prompt_hash"][model] = extract.prompt_hash(model, args.prompt)
         for run in range(1, args.runs + 1):
-            out = run_once(extractor, labels, args.prompt)
+            out = run_once(extractor, labels, args.prompt, calls)
             rows.append(line(model, run, out["summary"]))
             flags.setdefault(model, out["flags"])          # first run of each model, for the paired comparison
             entry = {"model": model, "run": run, "summary": out["summary"]}
-            if not args.holdout:                           # per call only on tuning: held-out stays as totals
+            if split == "tuning":                          # per call only on tuning: held-out stays as totals
                 entry["per_call"] = out["per_call"]
             record["runs"].append(entry)
     if len(models) == 2:

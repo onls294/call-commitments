@@ -1,3 +1,4 @@
 # Read by ripgrep (Claude Code's Grep and Glob), not by git: the held-out calls stay in the repo but out of search.
 data/gold/holdout/
 eval/proposed/
+data/gold/holdout2/

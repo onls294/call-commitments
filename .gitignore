@@ -9,3 +9,5 @@ node_modules/
 eval/proposed/
 # Luis's held-out labels stay out of the public repo until the single final run (17 Dec)
 data/gold/holdout/
+# The second held-out set (calls, proposals, labels), out of the public repo until its final run (17 Dec)
+data/gold/holdout2/
