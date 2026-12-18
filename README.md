@@ -207,7 +207,9 @@ each, timed by me. Each logged three calls by hand (writing what, who and when) 
 other three; every call was done both ways, by different reps. **They reviewed the proposals on a plain-text copy, not
 on the screen** (a printout of what the app proposed, with the quote, owner, date and what it left out); I wrote their
 decisions down, and they were then recorded through the app's own approve and reject code, marked
-"registrado por Claude desde la hoja de Luis". Proposals made with prompt v3 before the sessions.
+"registrado por Claude desde la hoja de Luis". The proposals were made before the sessions with **prompt v1, not v3**: Render
+was on v1, most likely left over from the failure tests of 16 Dec, and I only saw it on 18 Dec, on each call's review page. So the pilot
+measures v1; the held-out numbers above are v3.
 
 | | By hand (3 calls each) | Reviewing the app's proposals (3 each) |
 |---|---|---|
