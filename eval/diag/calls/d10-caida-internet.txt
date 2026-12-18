@@ -1,0 +1,19 @@
+# Fictional call written for the diagnostic set (17 Dec 2026) by a separate agent. No real customer data.
+# external_id: diag-d10
+# date: 2026-12-02
+# timezone: America/Bogota
+# title: Caída del internet en la oficina de Soacha
+00:02 · Kevin: Línea de soporte empresarial de RedNova, habla Kevin.
+00:06 · Lorena: Hola Kevin, Lorena, de la oficina de Soacha, se nos cayó el internet desde ayer.
+00:12 · Kevin: Ya veo el reporte. Déjeme miro si hay daño masivo en la zona y le confirmo.
+00:18 · Lorena: Es que tenemos facturación hoy.
+00:21 · Kevin: Mire, yo me encargo hoy de agendar el técnico, eso se lo dejo programado antes de colgar.
+00:28 · Lorena: Gracias. ¿Y me van a descontar los días sin servicio?
+00:32 · Kevin: Sí, el descuento se lo aplico en la próxima factura.
+00:36 · Lorena: Perfecto.
+00:38 · Kevin: Espere... me corrijo, el descuento no lo puedo aplicar yo, eso lo tiene que aprobar el área de retención. Lo que sí hago es radicarle la solicitud hoy.
+00:49 · Lorena: Bueno, que quede radicada.
+00:52 · Kevin: Le llega el número de radicado por mensaje en un rato.
+00:56 · Lorena: Listo. Y lo de subir el plan a 300 megas, de pronto lo miramos el otro mes.
+01:02 · Kevin: Cuando quiera, nos llama.
+01:05 · Lorena: Gracias, Kevin.

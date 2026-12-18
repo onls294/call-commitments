@@ -38,7 +38,7 @@ RESULTS = ROOT / "eval/results"
 
 
 def load_labels(split: str) -> list[dict]:
-    folder = GOLD if split == "tuning" else GOLD / split
+    folder = GOLD if split == "tuning" else ROOT / "eval/diag/labels" if split == "diag" else GOLD / split
     labels = [json.loads(p.read_text(encoding="utf-8")) for p in sorted(folder.glob("*.json"))]
     if not labels:
         raise SystemExit(f"no labels in {folder.relative_to(ROOT)}: Luis saves them there after reviewing")
@@ -105,11 +105,13 @@ def main() -> int:
     parser.add_argument("--runs", type=int, default=1)
     parser.add_argument("--holdout", action="store_true", help="the held-out set, once, launched by Luis")
     parser.add_argument("--holdout2", action="store_true", help="the second held-out set (new calls), by Luis")
+    parser.add_argument("--diag", action="store_true",
+                        help="the diagnostic set (17 Dec): open to Claude, labels proposed by a model and not reviewed")
     args = parser.parse_args()
     load_dotenv(ROOT / ".env.local")
-    split = "holdout2" if args.holdout2 else "holdout" if args.holdout else "tuning"
+    split = "holdout2" if args.holdout2 else "holdout" if args.holdout else "diag" if args.diag else "tuning"
     labels = load_labels(split)
-    calls = GOLD / "holdout2" / "calls" if split == "holdout2" else CALLS
+    calls = {"holdout2": GOLD / "holdout2" / "calls", "diag": ROOT / "eval/diag/calls"}.get(split, CALLS)
     models = [m.strip() for m in args.models.split(",") if m.strip()]
 
     rows, flags, record = [], {}, {"split": split, "prompt": args.prompt, "prompt_hash": {}, "runs": []}
@@ -121,7 +123,7 @@ def main() -> int:
             rows.append(line(model, run, out["summary"]))
             flags.setdefault(model, out["flags"])          # first run of each model, for the paired comparison
             entry = {"model": model, "run": run, "summary": out["summary"]}
-            if split == "tuning":                          # per call only on tuning: held-out stays as totals
+            if split in ("tuning", "diag"):                # per call only where Claude may look: held-out stays as totals
                 entry["per_call"] = out["per_call"]
             record["runs"].append(entry)
     if len(models) == 2:

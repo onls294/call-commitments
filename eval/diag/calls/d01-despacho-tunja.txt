@@ -1,0 +1,19 @@
+# Fictional call written for the diagnostic set (17 Dec 2026) by a separate agent. No real customer data.
+# external_id: diag-d01
+# date: 2026-11-03
+# timezone: America/Bogota
+# title: Despacho a Tunja, placa y remisión
+00:02 · Marcela: Aló, buenos días, ¿hablo con Julián de Transportes Sabana Norte?
+00:06 · Julián: Sí señora, con él. ¿Quién habla?
+00:09 · Marcela: Marcela, de Bodegas El Retiro. Lo llamo por el despacho a Tunja que quedó pendiente.
+00:16 · Julián: Ah sí, sí. Mire, la programación dice que el camión sale pasado mañana a primera hora, eso lo decide despacho, no yo.
+00:25 · Marcela: ¿Pasado mañana jueves, cierto?
+00:28 · Julián: Jueves, sí. Yo le confirmo la placa del camión mañana antes del mediodía.
+00:35 · Marcela: Perfecto. Y la remisión firmada, ¿esa quién la manda?
+00:40 · Julián: Esa se la mando yo el lunes que viene, cuando el conductor regrese con el cumplido.
+00:48 · Marcela: Listo. Ah, y el año pasado ustedes nos mandaban fotos del cargue, ¿se acuerda?
+00:54 · Julián: Sí, eso lo hacía Rubén, pero él ya no está... eso era otra época.
+01:00 · Marcela: Bueno. Nosotros por nuestra parte dejamos la mercancía estibada desde mañana en la tarde.
+01:07 · Julián: Perfecto, así el conductor no espera.
+01:10 · Marcela: Bueno Julián, gracias, quedo atenta.
+01:13 · Julián: Con gusto, que esté bien.

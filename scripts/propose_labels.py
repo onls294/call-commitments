@@ -87,10 +87,14 @@ def main() -> int:
     parser.add_argument("--only")
     parser.add_argument("--holdout2", action="store_true",
                         help="the second held-out set: calls and proposals in data/gold/holdout2/ (Luis runs it)")
+    parser.add_argument("--diag", action="store_true",
+                        help="the diagnostic set (17 Dec): eval/diag/, open to Claude, labels not reviewed by a person")
     args = parser.parse_args()
     calls_dir, out_dir = CALLS, OUT
     if args.holdout2:
         calls_dir, out_dir = ROOT / "data/gold/holdout2/calls", ROOT / "data/gold/holdout2/proposed"
+    if args.diag:
+        calls_dir, out_dir = ROOT / "eval/diag/calls", ROOT / "eval/diag/labels"
     load_dotenv(ROOT / ".env.local")
 
     guide, guide_version = guide_for_labeller(GUIDE.read_text(encoding="utf-8"))

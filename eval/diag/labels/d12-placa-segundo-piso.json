@@ -1,0 +1,73 @@
+{
+  "call": "d12-placa-segundo-piso",
+  "status": "PROPOSED, not reviewed: Luis corrects it before it is a label",
+  "labeller": "claude-sonnet-5-5 (effort high), no context: guide + call only",
+  "proposed_on": "2026-12-17",
+  "guide_version": "draft-2026-12-16",
+  "usage": {
+    "input_tokens": 3427,
+    "output_tokens": 1527,
+    "cost_usd": 0.022124
+  },
+  "commitments": [
+    {
+      "description": "Cuadrar la cuadrilla para fundir la placa del segundo piso el jueves",
+      "owner_kind": "speaker",
+      "owner_name": "Jairo",
+      "due_phrase": "El jueves",
+      "due_start": "2026-12-10",
+      "due_end": "2026-12-10",
+      "start_line": 4,
+      "end_line": 5,
+      "also_lines": [],
+      "conditional": false,
+      "note": "Sofía's deadline 'antes del viernes' (L4) is corrected to Thursday in L5. The pour itself is 'fundimos' (joint), so the commitment is Jairo's 'yo cuadro la cuadrilla'."
+    },
+    {
+      "description": "Pedir el concreto a la planta para el jueves temprano",
+      "owner_kind": "speaker",
+      "owner_name": "Sofía",
+      "due_phrase": "hoy mismo",
+      "due_start": "2026-12-09",
+      "due_end": "2026-12-09",
+      "start_line": 6,
+      "end_line": 6,
+      "also_lines": [],
+      "conditional": false,
+      "note": ""
+    },
+    {
+      "description": "Pasar a Sofía la lista de quiénes vuelven después de las vacaciones",
+      "owner_kind": "speaker",
+      "owner_name": "Jairo",
+      "due_phrase": "el 5 de enero",
+      "due_start": "2027-01-05",
+      "due_end": "2027-01-05",
+      "start_line": 10,
+      "end_line": 11,
+      "also_lines": [],
+      "conditional": false,
+      "note": "Sofía asks for it by Jan 5 (L10) and Jairo accepts in L11."
+    },
+    {
+      "description": "Consignar el pago de la quincena a Jairo",
+      "owner_kind": "speaker",
+      "owner_name": "Sofía",
+      "due_phrase": "el 15",
+      "due_start": "2026-12-15",
+      "due_end": "2026-12-15",
+      "start_line": 12,
+      "end_line": 12,
+      "also_lines": [],
+      "conditional": false,
+      "note": "Said as 'consignamos' (the company) with 'como siempre'. Treated as Sofía's promise with a concrete date. The month is taken as December from the call date."
+    }
+  ],
+  "tentative": [
+    {
+      "start_line": 14,
+      "end_line": 14,
+      "reason": "'Ya hablé con contabilidad' is something already done, and 'no debería pasar' is not a promise to do a concrete action."
+    }
+  ]
+}

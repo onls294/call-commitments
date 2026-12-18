@@ -1,0 +1,73 @@
+{
+  "call": "d15-matricula-colegio",
+  "status": "PROPOSED, not reviewed: Luis corrects it before it is a label",
+  "labeller": "claude-sonnet-5-5 (effort high), no context: guide + call only",
+  "proposed_on": "2026-12-17",
+  "guide_version": "draft-2026-12-16",
+  "usage": {
+    "input_tokens": 3353,
+    "output_tokens": 1346,
+    "cost_usd": 0.020166
+  },
+  "commitments": [
+    {
+      "description": "Pagar la matrícula antes del plazo, en ocho días, cuando le llegue la prima",
+      "owner_kind": "speaker",
+      "owner_name": "Fernando",
+      "due_phrase": "en ocho días",
+      "due_start": "2026-12-26",
+      "due_end": "2026-12-26",
+      "start_line": 6,
+      "end_line": 6,
+      "also_lines": [],
+      "conditional": false,
+      "note": "\"cuando me llegue la prima\" is read as timing for the payment, not an \"if\" condition. \"En ocho días\" counted from 2026-12-18 gives 2026-12-26."
+    },
+    {
+      "description": "Enviar el recibo de pago al correo de Fernando",
+      "owner_kind": "speaker",
+      "owner_name": "Martha",
+      "due_phrase": "hoy mismo",
+      "due_start": "2026-12-18",
+      "due_end": "2026-12-18",
+      "start_line": 7,
+      "end_line": 7,
+      "also_lines": [],
+      "conditional": false,
+      "note": ""
+    },
+    {
+      "description": "Tener listo el certificado de notas para Fernando",
+      "owner_kind": "speaker",
+      "owner_name": "Martha",
+      "due_phrase": "el martes 22",
+      "due_start": "2026-12-22",
+      "due_end": "2026-12-22",
+      "start_line": 10,
+      "end_line": 11,
+      "also_lines": [],
+      "conditional": false,
+      "note": ""
+    },
+    {
+      "description": "Pasar por el certificado de notas al colegio",
+      "owner_kind": "speaker",
+      "owner_name": "Fernando",
+      "due_phrase": "El 22",
+      "due_start": "2026-12-22",
+      "due_end": "2026-12-22",
+      "start_line": 11,
+      "end_line": 12,
+      "also_lines": [],
+      "conditional": false,
+      "note": "Fernando accepts the pickup on the 22nd that Martha offered in L11."
+    }
+  ],
+  "tentative": [
+    {
+      "start_line": 9,
+      "end_line": 9,
+      "reason": "Coordinación (a group, not a named person) will publish the supply list in early January. Martha is giving information, not promising a task, and the date is vague."
+    }
+  ]
+}

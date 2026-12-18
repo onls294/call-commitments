@@ -1,0 +1,19 @@
+# Fictional call written for the diagnostic set (17 Dec 2026) by a separate agent. No real customer data.
+# external_id: diag-d09
+# date: 2026-11-30
+# timezone: America/Bogota
+# title: Novena de la empresa, invitados y visita al salón
+00:02 · Tatiana: Eventos Bambú, buenas, habla Tatiana.
+00:06 · Mauricio: Tati, hola, Mauricio, de la fundación. Es por la novena de la empresa.
+00:11 · Tatiana: Ay sí, la del 18. ¿Ya tienen el número de invitados?
+00:15 · Mauricio: Más o menos ciento veinte. El número exacto te lo paso este viernes, el 4.
+00:21 · Tatiana: Perfecto. Yo te mando la propuesta de decoración hoy en la tarde.
+00:26 · Mauricio: Buenísimo. ¿Y la visita al salón?
+00:29 · Tatiana: Podemos ir a principios de la otra semana, ¿el lunes 7 te sirve?
+00:34 · Mauricio: El 7 sí... ay no, el 7 es noche de velitas y el 8 es festivo, mucha gente no está. Mejor el miércoles 9.
+00:43 · Tatiana: Listo, miércoles 9, a las diez en el salón. Ahí nos vemos.
+00:48 · Mauricio: Ahí nos vemos. Y el anticipo te lo consigno mañana.
+00:52 · Tatiana: Perfecto, mañana primero de diciembre, anotado.
+00:56 · Mauricio: El año pasado nos quedó faltando el sonido, eso fue un desastre.
+01:01 · Tatiana: Sí, este año ya lo tenemos contratado desde octubre.
+01:05 · Mauricio: Bueno, gracias Tati.

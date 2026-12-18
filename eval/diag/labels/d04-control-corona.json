@@ -1,0 +1,60 @@
+{
+  "call": "d04-control-corona",
+  "status": "PROPOSED, not reviewed: Luis corrects it before it is a label",
+  "labeller": "claude-sonnet-5-5 (effort high), no context: guide + call only",
+  "proposed_on": "2026-12-17",
+  "guide_version": "draft-2026-12-16",
+  "usage": {
+    "input_tokens": 3313,
+    "output_tokens": 1405,
+    "cost_usd": 0.020676
+  },
+  "commitments": [
+    {
+      "description": "Dejar agendada la cita de control de Arturo el viernes 27 a las tres de la tarde",
+      "owner_kind": "speaker",
+      "owner_name": "Paola",
+      "due_phrase": "",
+      "due_start": "",
+      "due_end": "",
+      "start_line": 3,
+      "end_line": 5,
+      "also_lines": [],
+      "conditional": false,
+      "note": "The scheduling has no due date of its own; 27 Nov is the appointment date. The appointment itself is a shared meeting, but Paola's 'le dejo agendada' is her own action."
+    },
+    {
+      "description": "Enviar las radiografías por correo a Arturo",
+      "owner_kind": "speaker",
+      "owner_name": "Paola",
+      "due_phrase": "en ocho días",
+      "due_start": "2026-11-21",
+      "due_end": "2026-11-21",
+      "start_line": 6,
+      "end_line": 7,
+      "also_lines": [],
+      "conditional": false,
+      "note": "'Enviamos' is the clinic, so the owner is Paola as the speaker. 'Cuando el laboratorio las devuelva' is treated as timing, not a condition. 8 days from 13 Nov is 21 Nov."
+    },
+    {
+      "description": "Llevar la autorización de la EPS a la clínica",
+      "owner_kind": "speaker",
+      "owner_name": "Arturo",
+      "due_phrase": "a más tardar el miércoles",
+      "due_start": "2026-11-18",
+      "due_end": "2026-11-18",
+      "start_line": 8,
+      "end_line": 10,
+      "also_lines": [],
+      "conditional": false,
+      "note": "Paola's request in L9 is accepted by Arturo in L10. The next Wednesday after Friday 13 Nov is 18 Nov."
+    }
+  ],
+  "tentative": [
+    {
+      "start_line": 4,
+      "end_line": 5,
+      "reason": "Control appointment on Friday 27 at 3 pm is a meeting both sides agree to hold, not one person's task. Paola's scheduling action is labelled separately."
+    }
+  ]
+}

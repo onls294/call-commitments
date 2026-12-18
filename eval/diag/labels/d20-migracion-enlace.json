@@ -1,0 +1,78 @@
+{
+  "call": "d20-migracion-enlace",
+  "status": "PROPOSED, not reviewed: Luis corrects it before it is a label",
+  "labeller": "claude-sonnet-5-5 (effort high), no context: guide + call only",
+  "proposed_on": "2026-12-17",
+  "guide_version": "draft-2026-12-16",
+  "usage": {
+    "input_tokens": 3402,
+    "output_tokens": 1585,
+    "cost_usd": 0.022654
+  },
+  "commitments": [
+    {
+      "description": "Avisar a la sede de Villavicencio para que haya alguien a las 6 a.m. del martes 5",
+      "owner_kind": "speaker",
+      "owner_name": "Angélica",
+      "due_phrase": "hoy",
+      "due_start": "2026-12-30",
+      "due_end": "2026-12-30",
+      "start_line": 6,
+      "end_line": 6,
+      "also_lines": [],
+      "conditional": false,
+      "note": ""
+    },
+    {
+      "description": "Enviar el acta de entrega a Angélica cuando cierre la orden",
+      "owner_kind": "speaker",
+      "owner_name": "Santiago",
+      "due_phrase": "dentro de quince días",
+      "due_start": "2027-01-14",
+      "due_end": "2027-01-14",
+      "start_line": 7,
+      "end_line": 7,
+      "also_lines": [],
+      "conditional": false,
+      "note": "Treated as a deadline 15 days after the call date; 'cuando cierre la orden' describes timing, not a real condition."
+    },
+    {
+      "description": "Enviar el informe de SLA a más tardar el viernes 8 de enero",
+      "owner_kind": "speaker",
+      "owner_name": "Santiago",
+      "due_phrase": "El 8 se lo mando",
+      "due_start": "2027-01-08",
+      "due_end": "2027-01-08",
+      "start_line": 8,
+      "end_line": 11,
+      "also_lines": [],
+      "conditional": false,
+      "note": "The earlier delivery in L9 is hedged ('no le aseguro'), so the date agreed in L10-L11 is the commitment."
+    },
+    {
+      "description": "Escribir a Angélica para hablar de la renovación del contrato",
+      "owner_kind": "speaker",
+      "owner_name": "Santiago",
+      "due_phrase": "",
+      "due_start": "",
+      "due_end": "",
+      "start_line": 12,
+      "end_line": 13,
+      "also_lines": [],
+      "conditional": false,
+      "note": "'yo le escribo' is a firm promise with no date; 'vamos viendo' is vague, so the reviewer may prefer tentative. Angélica's 'principios de enero' was a suggestion, not agreed as a due date."
+    }
+  ],
+  "tentative": [
+    {
+      "start_line": 5,
+      "end_line": 6,
+      "reason": "Migration moved to Tuesday 5 at 6 a.m. is a joint event both sides agree to hold, not one person's task; Angélica's individual action (notifying the site) is labelled separately."
+    },
+    {
+      "start_line": 9,
+      "end_line": 9,
+      "reason": "'De pronto lo tengo antes, pero no le aseguro' is a possibility with no promise."
+    }
+  ]
+}

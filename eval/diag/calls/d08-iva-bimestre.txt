@@ -1,0 +1,17 @@
+# Fictional call written for the diagnostic set (17 Dec 2026) by a separate agent. No real customer data.
+# external_id: diag-d08
+# date: 2026-11-27
+# timezone: America/Bogota
+# title: Soportes para la declaración de IVA
+00:03 · Esperanza: Contadores Asociados Duitama, habla Esperanza.
+00:07 · Felipe: Hola Esperanza, Felipe, de la panadería. Es por la declaración de IVA.
+00:12 · Esperanza: Sí, Felipe. El IVA del bimestre vence el 3, entonces necesito los soportes ya.
+00:19 · Felipe: ¿El 3 de diciembre?
+00:21 · Esperanza: Sí, el jueves 3. Mándeme las facturas de compra antes del martes.
+00:26 · Felipe: Uy, trato, pero mi hermana es la que tiene las facturas... no, mire, yo se las mando el lunes, yo mismo voy y las escaneo.
+00:36 · Esperanza: Perfecto, el lunes. Y yo le presento la declaración el miércoles 2, un día antes, para no correr.
+00:43 · Felipe: Listo. ¿Y la nómina de diciembre con la prima?
+00:47 · Esperanza: La prima se paga a mitad de mes, a más tardar el 20... eso lo vemos la otra semana.
+00:54 · Felipe: Bueno. ¿Y lo del cambio a régimen simple?
+00:58 · Esperanza: Eso quedamos en hablarlo en enero, con calma.
+01:02 · Felipe: Bueno, gracias.

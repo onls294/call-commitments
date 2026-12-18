@@ -1,0 +1,19 @@
+# Fictional call written for the diagnostic set (17 Dec 2026) by a separate agent. No real customer data.
+# external_id: diag-d07
+# date: 2026-11-26
+# timezone: America/Bogota
+# title: Siniestro de vehículo y carro de reemplazo
+00:02 · Andrés: Seguros Cordillera, buenos días, habla Andrés.
+00:06 · Beatriz: Buenos días, Andrés, habla Beatriz Montoya, tengo el siniestro del carro, el choque del sábado.
+00:13 · Andrés: Sí, señora Beatriz, ya tengo su caso abierto.
+00:17 · Beatriz: ¿Cuándo me dicen si me cubren?
+00:20 · Andrés: Lo más seguro es que el ajustador la llame el lunes, pero eso no depende de mí.
+00:27 · Beatriz: Ay, es que necesito el carro para trabajar.
+00:30 · Andrés: Entiendo. Mire, yo voy a escalar el caso hoy con supervisión, eso sí lo hago ya.
+00:37 · Beatriz: Gracias. ¿Y el carro de reemplazo?
+00:40 · Andrés: Eso vamos viendo, depende de la póliza... déjeme reviso... sí, su póliza lo incluye. Entonces le confirmo el carro de reemplazo mañana antes de las once.
+00:52 · Beatriz: Bueno. Yo le mando las fotos del choque y el croquis por el correo hoy mismo.
+00:58 · Andrés: Perfecto. Sería bueno que también mande la cotización del taller.
+01:03 · Beatriz: Esa de pronto la tengo el lunes, el taller está lleno.
+01:08 · Andrés: Listo, cuando la tenga.
+01:10 · Beatriz: Gracias, Andrés.

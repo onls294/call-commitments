@@ -1,0 +1,18 @@
+# Fictional call written for the diagnostic set (17 Dec 2026) by a separate agent. No real customer data.
+# external_id: diag-d11
+# date: 2026-12-04
+# timezone: America/Bogota
+# title: Contenedor en puerto y póliza de la carga
+00:01 · Wilson: Operador Logístico Puerto Seco, buenas, habla Wilson.
+00:05 · Adriana: Wilson, buenas, Adriana de Importaciones Macarena. ¿Cómo va el contenedor?
+00:10 · Wilson: Ya está en puerto. Lo más seguro es que lo nacionalicen el lunes que viene.
+00:16 · Adriana: ¿Y ustedes cuándo lo traen a Bogotá?
+00:19 · Wilson: Apenas salga de aduana. Le confirmo la fecha de entrega a más tardar el miércoles.
+00:25 · Adriana: Ok, a más tardar el miércoles 9.
+00:28 · Wilson: Sí. Yo necesito que me mande la póliza de seguro de la carga, ¿se la puede mandar hoy?
+00:34 · Adriana: Si alcanzo hoy se la mando, si no, el lunes.
+00:38 · Wilson: Hágale, pero que sea el lunes a más tardar, porque sin eso no despachamos.
+00:43 · Adriana: Listo, el lunes en la mañana se la mando sin falta.
+00:47 · Wilson: Perfecto. Y le reenvío la factura de bodegaje hoy en la tarde.
+00:52 · Adriana: Bueno, gracias. Feliz fin de semana.
+00:55 · Wilson: Igualmente.

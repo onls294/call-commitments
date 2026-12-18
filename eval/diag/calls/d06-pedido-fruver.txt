@@ -1,0 +1,19 @@
+# Fictional call written for the diagnostic set (17 Dec 2026) by a separate agent. No real customer data.
+# external_id: diag-d06
+# date: 2026-11-24
+# timezone: America/Bogota
+# title: Pedido semanal y evento de diciembre
+00:01 · Rodrigo: Distribuidora Fruver Andino, habla Rodrigo.
+00:05 · Natalia: Hola Rodrigo, Natalia del restaurante La Cazuela de Chapinero.
+00:10 · Rodrigo: Hola Nata, ¿cómo vamos?
+00:12 · Natalia: Bien. Necesito el pedido de aguacate y tomate de esta semana, ¿lo pueden traer?
+00:18 · Rodrigo: Esta semana sí, se lo llevo el jueves en la mañana.
+00:22 · Natalia: Bueno. Y para diciembre tengo el evento grande, la cena de la empresa, entre el 10 y el 12.
+00:30 · Rodrigo: ¿Entre el 10 y el 12 necesita la entrega?
+00:33 · Natalia: Sí, cualquiera de esos días me sirve, pero tiene que ser ahí.
+00:37 · Rodrigo: Listo, eso se lo aparto y se lo entrego en esos días. Le mando la lista de precios de diciembre el primer día hábil del mes.
+00:46 · Natalia: O sea el martes primero.
+00:48 · Rodrigo: Exacto. Ah, y la factura de octubre, esa ya se la mandamos.
+00:53 · Natalia: Sí, ya la recibí. La pago la próxima semana.
+00:57 · Rodrigo: Listo, perfecto.
+01:00 · Natalia: Gracias, Rodrigo, hablamos.

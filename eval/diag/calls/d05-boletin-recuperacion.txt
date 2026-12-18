@@ -1,0 +1,18 @@
+# Fictional call written for the diagnostic set (17 Dec 2026) by a separate agent. No real customer data.
+# external_id: diag-d05
+# date: 2026-11-18
+# timezone: America/Bogota
+# title: Boletín y recuperación de matemáticas
+00:02 · Liliana: Buenas tardes, ¿señor Óscar? Le habla Liliana, la directora de grupo de Samuel.
+00:08 · Óscar: Sí, profe, buenas tardes. Dígame.
+00:11 · Liliana: Lo llamo por el boletín y por la actividad de recuperación de matemáticas.
+00:17 · Óscar: Sí, Samuel me contó. ¿Qué tiene que hacer?
+00:21 · Liliana: Un taller. Yo trato de tenerlo listo para el viernes, pero estoy con los cierres de notas.
+00:28 · Óscar: Entiendo. ¿Y el boletín cuándo sale?
+00:31 · Liliana: El boletín yo me encargo de subirlo a la plataforma hoy, antes de las seis.
+00:37 · Óscar: Perfecto. Yo voy a la reunión de padres el martes, ya lo tengo apartado.
+00:42 · Liliana: Ah, sería bueno, pero... sabe qué, la reunión se cancela, la van a reprogramar desde coordinación.
+00:49 · Óscar: Ah bueno. Entonces no voy el martes.
+00:52 · Liliana: No, no vaya, le avisamos. Y si alcanzo, le mando también unos ejercicios extra.
+00:59 · Óscar: Listo, profe. Yo me siento con Samuel el fin de semana a repasar.
+01:05 · Liliana: Eso le sirve mucho. Muchas gracias, señor Óscar.

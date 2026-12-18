@@ -1,0 +1,62 @@
+{
+  "call": "d19-fiesta-fin-de-ano",
+  "status": "PROPOSED, not reviewed: Luis corrects it before it is a label",
+  "labeller": "claude-sonnet-5-5 (effort high), no context: guide + call only",
+  "proposed_on": "2026-12-17",
+  "guide_version": "draft-2026-12-16",
+  "usage": {
+    "input_tokens": 3339,
+    "output_tokens": 1093,
+    "cost_usd": 0.017608
+  },
+  "commitments": [
+    {
+      "description": "Confirmar a Valeria el salón para la fiesta del 31 (grande o terraza)",
+      "owner_kind": "speaker",
+      "owner_name": "Esteban",
+      "due_phrase": "mañana antes del mediodía",
+      "due_start": "2026-12-29",
+      "due_end": "2026-12-29",
+      "start_line": 6,
+      "end_line": 6,
+      "also_lines": [],
+      "conditional": false,
+      "note": ""
+    },
+    {
+      "description": "Enviar a Esteban el plano de luces",
+      "owner_kind": "speaker",
+      "owner_name": "Valeria",
+      "due_phrase": "mañana en la tarde",
+      "due_start": "2026-12-29",
+      "due_end": "2026-12-29",
+      "start_line": 7,
+      "end_line": 7,
+      "also_lines": [
+        8
+      ],
+      "conditional": false,
+      "note": "Fecha corregida en la misma línea: de 'hoy en la noche' a 'mañana en la tarde'; se usa la última. Esteban la repite en L8."
+    },
+    {
+      "description": "Emitir la factura al hotel",
+      "owner_kind": "speaker",
+      "owner_name": "Valeria",
+      "due_phrase": "el primer día hábil del año",
+      "due_start": "2027-01-04",
+      "due_end": "2027-01-04",
+      "start_line": 9,
+      "end_line": 11,
+      "also_lines": [],
+      "conditional": false,
+      "note": "Valeria habla en nombre de la empresa ('emitimos'); se asigna a ella. Fecha resuelta en L10-L11 como el 4 de enero de 2027."
+    }
+  ],
+  "tentative": [
+    {
+      "start_line": 11,
+      "end_line": 12,
+      "reason": "La reunión de balance es entre ambas partes ('la hacemos'), sin fecha firme ('después de Reyes, en principio', 'lo cuadramos en enero'); no es tarea de una sola persona."
+    }
+  ]
+}

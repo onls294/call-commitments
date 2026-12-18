@@ -1,0 +1,18 @@
+# Fictional call written for the diagnostic set (17 Dec 2026) by a separate agent. No real customer data.
+# external_id: diag-d19
+# date: 2026-12-28
+# timezone: America/Bogota
+# title: Fiesta de fin de año, salón y montaje
+00:02 · Valeria: Producciones Altamira, buenas, habla Valeria.
+00:06 · Esteban: Vale, hola, Esteban, del hotel. Es por la fiesta de fin de año del 31.
+00:11 · Valeria: Sí, ¿pasó algo?
+00:13 · Esteban: Nos cambiaron el salón. Vamos viendo si nos dan el grande o el de la terraza.
+00:19 · Valeria: Ay no. Nosotros montamos el 30 desde las ocho, necesito saberlo antes.
+00:25 · Esteban: Yo le confirmo el salón mañana antes del mediodía, eso sí se lo prometo.
+00:31 · Valeria: Bueno. Yo le mando el plano de luces hoy en la noche... bueno, no, sin el salón no puedo; entonces mañana en la tarde.
+00:42 · Esteban: Listo, mañana en la tarde. ¿Y la factura?
+00:45 · Valeria: La factura se la emitimos el primer día hábil del año, por cierre contable.
+00:51 · Esteban: O sea el 4 de enero.
+00:53 · Valeria: El 4, sí. Y la reunión de balance la hacemos después de Reyes, en principio.
+00:59 · Esteban: Sí, en principio. Lo cuadramos en enero.
+01:03 · Valeria: Perfecto, Esteban, hablamos mañana.

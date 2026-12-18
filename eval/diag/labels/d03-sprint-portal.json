@@ -1,0 +1,65 @@
+{
+  "call": "d03-sprint-portal",
+  "status": "PROPOSED, not reviewed: Luis corrects it before it is a label",
+  "labeller": "claude-sonnet-5-5 (effort high), no context: guide + call only",
+  "proposed_on": "2026-12-17",
+  "guide_version": "draft-2026-12-16",
+  "usage": {
+    "input_tokens": 3320,
+    "output_tokens": 1009,
+    "cost_usd": 0.01673
+  },
+  "commitments": [
+    {
+      "description": "Enviar el diseño de la pantalla de pagos a Tom",
+      "owner_kind": "speaker",
+      "owner_name": "Camila",
+      "due_phrase": "el miércoles sin falta",
+      "due_start": "2026-11-11",
+      "due_end": "2026-11-11",
+      "start_line": 7,
+      "end_line": 7,
+      "also_lines": [],
+      "conditional": false,
+      "note": "Camila corrects the date within L7 from Thursday to Wednesday, so the last date agreed (Wednesday) is used."
+    },
+    {
+      "description": "Entregar la documentación de la API a Tom",
+      "owner_kind": "speaker",
+      "owner_name": "Camila",
+      "due_phrase": "el viernes 20",
+      "due_start": "2026-11-20",
+      "due_end": "2026-11-20",
+      "start_line": 8,
+      "end_line": 9,
+      "also_lines": [],
+      "conditional": false,
+      "note": "Tom asked for it by the end of next week and Camila accepted with a specific date (Friday 20 Nov) and said 'Me comprometo'."
+    },
+    {
+      "description": "Enviar a Camila los accesos del servidor de pruebas",
+      "owner_kind": "speaker",
+      "owner_name": "Tom",
+      "due_phrase": "hoy",
+      "due_start": "2026-11-10",
+      "due_end": "2026-11-10",
+      "start_line": 10,
+      "end_line": 10,
+      "also_lines": [],
+      "conditional": false,
+      "note": ""
+    }
+  ],
+  "tentative": [
+    {
+      "start_line": 5,
+      "end_line": 5,
+      "reason": "The staging date is hedged ('En principio el martes') and depends on the backend closing the login, so it is not a firm promise."
+    },
+    {
+      "start_line": 12,
+      "end_line": 13,
+      "reason": "The mobile app discussion in January is vague ('maybe', 'después'). It is a talk both sides would hold, not one person's concrete task."
+    }
+  ]
+}

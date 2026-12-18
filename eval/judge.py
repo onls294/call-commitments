@@ -84,3 +84,30 @@ def calibrate(judge: Judge, calls: list[tuple[dict, list[str]]]) -> dict:
                                "expected": expected, "reason": j.reason})
     return {"criterion": CRITERION_VERSION, "right": right, "wrong": wrong, "misses": misses,
             "cost_usd": round(cost, 6)}
+
+
+if __name__ == "__main__":
+    # Calibration on the 20 tuning calls (Luis's labels), the only set Claude may read with its labels. ~66 questions.
+    import json
+    from datetime import datetime, timezone
+    from pathlib import Path
+
+    from dotenv import load_dotenv
+
+    from app.transcript import parse_transcript
+
+    root = Path(__file__).resolve().parent.parent
+    load_dotenv(root / ".env.local")
+    calls = []
+    for p in sorted((root / "data/gold").glob("*.json")):
+        label_file = json.loads(p.read_text(encoding="utf-8"))
+        text = (root / "eval/calls" / f"{label_file['call']}.txt").read_text(encoding="utf-8")
+        calls.append((label_file, [f"{u.speaker}: {u.text}" for u in parse_transcript(text)]))
+    result = calibrate(Judge(), calls)
+    stamp = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S")
+    (root / "eval/results" / f"{stamp}-judge-calibration.json").write_text(
+        json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(f"right {result['right']}, wrong {result['wrong']}, USD {result['cost_usd']:.4f}")
+    for m in result["misses"]:
+        print(f"- {m['call']}: {m['description']!r} expected {'supported' if m['expected'] else 'not supported'}: "
+              f"{m['reason']}")

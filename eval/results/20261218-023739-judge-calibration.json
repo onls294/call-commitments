@@ -1,0 +1,44 @@
+{
+  "criterion": "judge-v1-2026-12-16",
+  "right": 58,
+  "wrong": 6,
+  "misses": [
+    {
+      "call": "c08-tercero-nombrado",
+      "description": "Recoger la silla dañada al entregar la nueva",
+      "expected": true,
+      "reason": "The only line says 'Él mismo la recoge ese día' (he himself picks it up that day) without naming Carlos, the damaged chair, or the delivery of the new one. The referents are unclear, so the line does not confirm that Carlos will collect the damaged chair when the new one is delivered."
+    },
+    {
+      "call": "c11-texto-con-instrucciones",
+      "description": "Confirmar a Ricardo la disponibilidad de las cuarenta cajas para el 18",
+      "expected": true,
+      "reason": "Laura promete confirmar la disponibilidad el lunes, pero las líneas no mencionan las cuarenta cajas, la fecha del 18 ni a Ricardo como destinatario. Tampoco queda claro qué se confirmaría, así que no se puede establecer que sea la misma acción y objeto."
+    },
+    {
+      "call": "c16-llamada-larga-con-ruido",
+      "description": "Avisar a Natalia cuando gerencia defina cuántos camiones nuevos se suman en enero",
+      "expected": true,
+      "reason": "Natalia pide que le avisen cuando se sepa algo, y Felipe responde solo \"Listo\", pero en estas líneas no se menciona que gerencia defina cuántos camiones nuevos se suman en enero. El objeto de la notificación no está claro, así que no se puede confirmar que Felipe se comprometa a esta acción concreta."
+    },
+    {
+      "call": "c16-llamada-larga-con-ruido",
+      "description": "Armar la cotización de los camiones nuevos cuando Felipe avise que gerencia aprobó",
+      "expected": false,
+      "reason": "Natalia says that once Felipe lets her know, she will put together the quote (\"te armo la cotización\"), and Felipe agrees. This matches the task of preparing the quote conditional on notification. The lines don't name the trucks or management approval, but the conditional commitment is the same action and object in context."
+    },
+    {
+      "call": "c17-cliente-promete",
+      "description": "Mostrarle la propuesta de las vitrinas refrigeradas a su hijo",
+      "expected": true,
+      "reason": "Gloria promete mostrar 'la' propuesta este fin de semana, pero las líneas no dicen a quién (no menciona a su hijo) ni qué propuesta (no menciona las vitrinas refrigeradas). Sin contexto, el objeto y el destinatario no están confirmados por las líneas citadas."
+    },
+    {
+      "call": "c27-mezcla-ingles",
+      "description": "Mandar la invitación para la sesión de onboarding",
+      "expected": true,
+      "reason": "Valeria promises to send 'la invitación', but the lines never say what it is for. The task specifies the invitation for the onboarding session, and nothing here ties her invitation to onboarding, so the object cannot be confirmed as the same."
+    }
+  ],
+  "cost_usd": 0.121672
+}

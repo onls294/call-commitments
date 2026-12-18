@@ -1,0 +1,18 @@
+# Fictional call written for the diagnostic set (17 Dec 2026) by a separate agent. No real customer data.
+# external_id: diag-d04
+# date: 2026-11-13
+# timezone: America/Bogota
+# title: Control de corona y autorización de EPS
+00:03 · Paola: Clínica Dental Sonrisa del Parque, buenos días, habla Paola.
+00:08 · Arturo: Buenos días, señorita, habla Arturo Cifuentes, tengo control de la corona.
+00:14 · Paola: Sí, don Arturo. El doctor pide que la cita de control sea dentro de quince días.
+00:21 · Arturo: Quince días... o sea como el 27.
+00:24 · Paola: Exacto, viernes 27. Le dejo agendada la cita a las tres de la tarde.
+00:30 · Arturo: Listo. ¿Y las radiografías?
+00:33 · Paola: Esas se las enviamos por correo en ocho días, cuando el laboratorio las devuelva.
+00:40 · Arturo: Bueno. Yo tengo que llevar la autorización de la EPS, ¿cierto?
+00:44 · Paola: Sí señor, a más tardar el miércoles, para que alcancemos a radicarla.
+00:50 · Arturo: Listo, a más tardar el miércoles la llevo.
+00:53 · Paola: La última vez el doctor le recetó un enjuage, ¿lo siguió usando?
+00:58 · Arturo: Sí, sí, eso ya lo terminé.
+01:01 · Paola: Perfecto, don Arturo. Que tenga buen día.

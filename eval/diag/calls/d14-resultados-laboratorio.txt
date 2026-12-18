@@ -1,0 +1,19 @@
+# Fictional call written for the diagnostic set (17 Dec 2026) by a separate agent. No real customer data.
+# external_id: diag-d14
+# date: 2026-12-15
+# timezone: America/Bogota
+# title: Resultados de laboratorio y tarifas 2027
+00:03 · Gloria: Laboratorio Clínico San Mateo, buenas tardes, habla Gloria.
+00:07 · Ricardo: Buenas, habla Ricardo Peña, del consultorio del doctor Vargas.
+00:12 · Gloria: Sí, señor Ricardo.
+00:14 · Ricardo: Necesitamos los resultados de los exámenes de la paciente que vino el viernes.
+00:19 · Gloria: En principio salen pasado mañana, pero el cultivo a veces se demora más.
+00:25 · Ricardo: ¿Pasado mañana jueves?
+00:27 · Gloria: Jueves 17, sí. Ya revisé con el bacteriólogo y están listos el jueves, se los envío ese día antes de las cinco.
+00:36 · Ricardo: Perfecto. Y el convenio para el próximo año, ¿cuándo lo firmamos?
+00:41 · Gloria: La gerente dice que la próxima semana, pero con Navidad... yo creo que en enero.
+00:47 · Ricardo: Bueno, quedamos en hablar después de festivos.
+00:51 · Gloria: Sí. Lo que sí le mando hoy es la tarifa nueva del 2027, para que la vayan revisando.
+00:58 · Ricardo: Listo, se la paso al doctor mañana.
+01:02 · Gloria: Perfecto. Feliz Navidad, si no hablamos.
+01:05 · Ricardo: Igualmente.

@@ -1,0 +1,19 @@
+# Fictional call written for the diagnostic set (17 Dec 2026) by a separate agent. No real customer data.
+# external_id: diag-d03
+# date: 2026-11-10
+# timezone: America/Bogota
+# title: Avance del sprint del portal de clientes
+00:02 · Camila: Hi Tom, ¿me escuchas bien?
+00:05 · Tom: Yes, perfecto, te escucho.
+00:08 · Camila: Bueno, te cuento cómo va el sprint del portal de clientes.
+00:13 · Tom: Sí, la pregunta es cuándo tenemos el staging para que lo pruebe mi equipo.
+00:19 · Camila: En principio el martes, pero depende de que el backend cierre el login.
+00:26 · Tom: Ok. ¿Y el diseño de la pantalla de pagos?
+00:30 · Camila: Eso te lo mando el jueves... no, perdón, el miércoles, que el jueves tengo comité. El miércoles sin falta.
+00:39 · Tom: Great. Y la documentación de la API, I need it end of next week.
+00:45 · Camila: End of next week, ok, la tienes el viernes 20. Me comprometo.
+00:51 · Tom: Perfect. Yo te mando los accesos del servidor de pruebas hoy.
+00:56 · Camila: Ay sí, porfa, que sin eso no arrancamos.
+01:00 · Tom: Y lo de la app móvil, eso lo hablamos en enero, maybe.
+01:05 · Camila: Sí, quedamos en hablar de eso después.
+01:08 · Tom: Ok, thanks Camila.

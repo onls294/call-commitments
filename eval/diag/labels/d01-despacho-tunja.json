@@ -1,0 +1,60 @@
+{
+  "call": "d01-despacho-tunja",
+  "status": "PROPOSED, not reviewed: Luis corrects it before it is a label",
+  "labeller": "claude-sonnet-5-5 (effort high), no context: guide + call only",
+  "proposed_on": "2026-12-17",
+  "guide_version": "draft-2026-12-16",
+  "usage": {
+    "input_tokens": 3404,
+    "output_tokens": 965,
+    "cost_usd": 0.016458
+  },
+  "commitments": [
+    {
+      "description": "Confirmar la placa del camión a Marcela",
+      "owner_kind": "speaker",
+      "owner_name": "Julián",
+      "due_phrase": "mañana antes del mediodía",
+      "due_start": "2026-11-04",
+      "due_end": "2026-11-04",
+      "start_line": 6,
+      "end_line": 6,
+      "also_lines": [],
+      "conditional": false,
+      "note": ""
+    },
+    {
+      "description": "Enviar a Marcela la remisión firmada cuando el conductor regrese con el cumplido",
+      "owner_kind": "speaker",
+      "owner_name": "Julián",
+      "due_phrase": "el lunes que viene",
+      "due_start": "2026-11-09",
+      "due_end": "2026-11-09",
+      "start_line": 7,
+      "end_line": 8,
+      "also_lines": [],
+      "conditional": false,
+      "note": "L8 says 'cuando el conductor regrese con el cumplido' as the timing, but the date given is the next Monday after the call date (2026-11-09). L7 is included because it names the task."
+    },
+    {
+      "description": "Dejar la mercancía estibada desde mañana en la tarde",
+      "owner_kind": "speaker",
+      "owner_name": "Marcela",
+      "due_phrase": "desde mañana en la tarde",
+      "due_start": "2026-11-04",
+      "due_end": "2026-11-04",
+      "start_line": 11,
+      "end_line": 11,
+      "also_lines": [],
+      "conditional": false,
+      "note": "'Nosotros' is Marcela's company, and she states it as a firm action. Labelled with Marcela as owner."
+    }
+  ],
+  "tentative": [
+    {
+      "start_line": 9,
+      "end_line": 10,
+      "reason": "Marcela mentions that photos of the loading used to be sent, but she does not clearly ask for them. Julián does not accept and says the person who did it has left, so there is no promise."
+    }
+  ]
+}

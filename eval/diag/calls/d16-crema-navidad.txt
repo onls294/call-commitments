@@ -1,0 +1,20 @@
+# Fictional call written for the diagnostic set (17 Dec 2026) by a separate agent. No real customer data.
+# external_id: diag-d16
+# date: 2026-12-21
+# timezone: America/Bogota
+# title: Pedido urgente de crema de leche para Navidad
+00:01 · Yesid: Lácteos El Rodeo, buenas tardes, habla Yesid.
+00:05 · Carolina: Yesid, hola, Carolina, de la pastelería Dulce Abril. Es urgente, por lo del 24.
+00:11 · Yesid: Dígame, Caro.
+00:13 · Carolina: Necesito cuarenta litros más de crema de leche para el 23.
+00:18 · Yesid: Uy, cuarenta... trato de tenerlo, pero la planta está a reventar.
+00:24 · Carolina: Yesid, sin eso no saco las tortas.
+00:27 · Yesid: Ya, ya. Déjeme llamo a la planta... listo, me confirmaron. Se los llevo el miércoles 23 a las seis de la mañana, fijo.
+00:38 · Carolina: Ay, gracias. Y el queso campesino de siempre también.
+00:42 · Yesid: Ese va en el mismo viaje del 23. Ah, y le iba a llevar la nevera nueva mañana...
+00:47 · Carolina: Sí, eso me dijo.
+00:49 · Yesid: No, eso ya no, el técnico sale a vacaciones. Lo más seguro es que sea en enero.
+00:55 · Carolina: Bueno, no importa. Yo le transfiero lo de la factura pendiente hoy.
+01:00 · Yesid: Listo, gracias. Y sería bueno que me mande el pedido de fin de año por escrito.
+01:05 · Carolina: Sí, se lo mando por WhatsApp ahorita que cuelgue.
+01:09 · Yesid: Perfecto.

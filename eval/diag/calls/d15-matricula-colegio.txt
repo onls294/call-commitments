@@ -1,0 +1,19 @@
+# Fictional call written for the diagnostic set (17 Dec 2026) by a separate agent. No real customer data.
+# external_id: diag-d15
+# date: 2026-12-18
+# timezone: America/Bogota
+# title: Matrícula 2027 y certificado de notas
+00:02 · Martha: Colegio Campestre Los Pinos, secretaría, habla Martha.
+00:06 · Fernando: Buenos días, señora Martha, habla Fernando Rojas, papá de Valentina, de quinto.
+00:12 · Martha: Sí señor, dígame.
+00:14 · Fernando: Es por la matrícula del año que viene. ¿Hasta cuándo hay plazo?
+00:19 · Martha: La matrícula ordinaria va hasta el primer día hábil de enero... o sea el sábado 2 no, el lunes 4.
+00:27 · Fernando: El lunes 4. Yo pago la matrícula antes, en ocho días, cuando me llegue la prima.
+00:33 · Martha: Perfecto. Le envío el recibo de pago hoy mismo al correo.
+00:38 · Fernando: Gracias. ¿Y la lista de útiles?
+00:41 · Martha: La lista sale a principios de enero, la publica coordinación en la página.
+00:47 · Fernando: Ah bueno. ¿Y el certificado de notas que pedí?
+00:51 · Martha: Ese se lo tengo el martes 22, puede pasar por él en la mañana.
+00:56 · Fernando: El 22 paso, entonces.
+00:59 · Martha: Listo. Recuerde que el colegio cierra del 24 al 1 de enero.
+01:04 · Fernando: Sí, gracias, feliz Navidad.

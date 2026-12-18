@@ -1,0 +1,20 @@
+# Fictional call written for the diagnostic set (17 Dec 2026) by a separate agent. No real customer data.
+# external_id: diag-d20
+# date: 2026-12-30
+# timezone: America/Bogota
+# title: Migración del enlace de fibra en enero
+00:02 · Santiago: Buenas, ¿Angélica? Habla Santiago, de Fibra Llanera.
+00:06 · Angélica: Hola Santiago, sí, dígame.
+00:09 · Santiago: Es por la migración del enlace de la sede de Villavicencio, la que teníamos para el 2.
+00:15 · Angélica: El 2 es sábado, ¿ustedes trabajan el 2?
+00:18 · Santiago: Esa es la cosa, no. Entonces la corremos para el martes 5, a las seis de la mañana. Esa ya queda fija.
+00:26 · Angélica: Martes 5. Perfecto. Yo aviso a la sede hoy para que haya alguien a esa hora.
+00:32 · Santiago: Gracias. El acta de entrega se la mando dentro de quince días, cuando cierre la orden.
+00:39 · Angélica: Ok. And the SLA report? Nuestro jefe lo pide end of next week.
+00:45 · Santiago: End of next week sería el viernes 8. De pronto lo tengo antes, pero no le aseguro.
+00:51 · Angélica: Con que esté el 8 está bien.
+00:54 · Santiago: El 8 se lo mando, entonces.
+00:56 · Angélica: Listo. Y la renovación del contrato, sería bueno hablarla a principios de enero.
+01:02 · Santiago: Sí, vamos viendo, yo le escribo.
+01:05 · Angélica: Bueno. Feliz año, Santiago.
+01:07 · Santiago: Igualmente, Angélica.

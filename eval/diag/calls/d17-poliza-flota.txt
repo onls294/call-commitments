@@ -1,0 +1,17 @@
+# Fictional call written for the diagnostic set (17 Dec 2026) by a separate agent. No real customer data.
+# external_id: diag-d17
+# date: 2026-12-22
+# timezone: America/Bogota
+# title: Renovación de la póliza de la flota
+00:02 · Juliana: Aseguradora Pacífico Verde, habla Juliana, buenos días.
+00:06 · Hugo: Buenos días, Juliana, Hugo Salcedo, de la transportadora. La póliza de la flota se vence el 31.
+00:13 · Juliana: Sí, don Hugo, la tengo aquí. Para renovarla necesito el listado actualizado de vehículos.
+00:19 · Hugo: Ese se lo mando esta semana, máximo el miércoles... mañana, pues.
+00:25 · Juliana: Mañana 23, perfecto. Yo le envío la propuesta de renovación el lunes 28.
+00:31 · Hugo: ¿No puede ser antes? Es que la junta se reúne el 29.
+00:35 · Juliana: Bueno, se la mando el sábado... no, no trabajamos el sábado. Se la mando el jueves 24 en la mañana, que es medio día.
+00:44 · Hugo: Mejor. Y el pago lo hacemos el 30, después de la junta.
+00:48 · Juliana: Perfecto, antes del 31 queda cubierto.
+00:51 · Hugo: ¿Y lo de agregar las dos motos nuevas?
+00:54 · Juliana: Eso se incluye la próxima semana, cuando llegue la matrícula. O en enero, según.
+01:00 · Hugo: Listo. Gracias, Juliana, felices fiestas.

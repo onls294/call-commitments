@@ -57,3 +57,32 @@ def test_unknown_phrase_is_flagged_not_guessed():
 
 def test_impossible_date_is_vague():
     assert resolve("el 31 de febrero", MON).vague
+
+
+# Diagnostic set (17 Dec): the phrase was right and the code computed the wrong date.
+@pytest.mark.parametrize("phrase,call,expected", [
+    ("el viernes 20", date(2026, 11, 10), ("day", date(2026, 11, 20), date(2026, 11, 20))),
+    ("miércoles 9, a las diez", date(2026, 11, 30), ("day", date(2026, 12, 9), date(2026, 12, 9))),
+    ("el martes 5, a las seis de la mañana", date(2026, 12, 30), ("day", date(2027, 1, 5), date(2027, 1, 5))),
+    ("este viernes, el 4", date(2026, 11, 30), ("day", date(2026, 12, 4), date(2026, 12, 4))),
+    ("entre el 10 y el 12", date(2026, 11, 24), ("range", date(2026, 12, 10), date(2026, 12, 12))),
+    ("el primer día hábil del mes", date(2026, 11, 24), ("day", date(2026, 12, 1), date(2026, 12, 1))),
+    ("el primer día hábil del año", date(2026, 12, 28), ("day", date(2027, 1, 4), date(2027, 1, 4))),
+    ("en un rato", date(2026, 12, 2), ("day", date(2026, 12, 2), date(2026, 12, 2))),
+])
+def test_dates_found_by_the_diagnostic_set(phrase, call, expected):
+    d = resolve(phrase, call)
+    assert (d.kind, d.start, d.end) == expected
+
+
+# Pilot calls (17 Dec): found by reading the drafts the app saved for p00, p03 and p06.
+@pytest.mark.parametrize("phrase,call,expected", [
+    ("en dos días hábiles", date(2026, 12, 11), ("day", date(2026, 12, 15), date(2026, 12, 15))),
+    ("mañana en la mañana", date(2026, 12, 1), ("day", date(2026, 12, 2), date(2026, 12, 2))),
+    ("antes del quince", date(2026, 12, 4), ("day", date(2026, 12, 15), date(2026, 12, 15))),
+    ("el viernes en la mañana", date(2026, 11, 23), ("day", date(2026, 11, 27), date(2026, 11, 27))),
+    ("en la mañana", date(2026, 11, 23), ("none", None, None)),
+])
+def test_dates_found_in_the_pilot_drafts(phrase, call, expected):
+    d = resolve(phrase, call)
+    assert (d.kind, d.start, d.end) == expected

@@ -1,0 +1,20 @@
+# Fictional call written for the diagnostic set (17 Dec 2026) by a separate agent. No real customer data.
+# external_id: diag-d18
+# date: 2026-12-23
+# timezone: America/Bogota
+# title: Cierre contable del año de un cliente
+00:02 · Nicolás: Hola, Paula, ¿cómo vas? Nicolás, de la oficina.
+00:05 · Paula: Hola Nico, aquí cerrando todo antes de Navidad.
+00:09 · Nicolás: Te llamo por el cierre contable del año del cliente de Medellín.
+00:13 · Paula: Sí. Los estados financieros preliminares, si alcanzo, te los paso antes de irme.
+00:19 · Nicolás: ¿Antes de irte hoy?
+00:21 · Paula: Hoy. Pero no sé, me falta conciliar dos cuentas.
+00:25 · Nicolás: Ok. El cliente me pidió el certificado de retenciones.
+00:29 · Paula: Ese yo me encargo hoy, ya está casi listo, te lo mando a las tres.
+00:34 · Nicolás: Perfect. Y yo le confirmo al cliente la reunión de cierre.
+00:38 · Paula: ¿Para cuándo?
+00:40 · Nicolás: Let me check... él dijo que el 29, pero de pronto prefiere enero. Le escribo hoy y te aviso.
+00:47 · Paula: Bueno. Sería bueno revisar también lo del impuesto de renta, pero eso es de abril.
+00:53 · Nicolás: Sí, quedamos en hablar de renta en febrero.
+00:57 · Paula: Listo. Feliz Navidad, Nico.
+01:00 · Nicolás: Igual, Paula.

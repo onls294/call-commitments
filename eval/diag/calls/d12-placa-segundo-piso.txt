@@ -1,0 +1,19 @@
+# Fictional call written for the diagnostic set (17 Dec 2026) by a separate agent. No real customer data.
+# external_id: diag-d12
+# date: 2026-12-09
+# timezone: America/Bogota
+# title: Fundida de placa y regreso de la cuadrilla en enero
+00:02 · Jairo: Ingeniera, buenas, habla Jairo, el maestro de obra.
+00:06 · Sofía: Hola Jairo, dígame.
+00:09 · Jairo: Es para cuadrar lo de la placa del segundo piso, antes de que salgamos a vacaciones.
+00:15 · Sofía: Sí. La fundida de la placa tiene que ser antes del viernes, o se nos pasa a enero.
+00:21 · Jairo: Antes del viernes... entonces el jueves. El jueves la fundimos, yo cuadro la cuadrilla.
+00:28 · Sofía: Perfecto. Yo le pido el concreto a la planta hoy mismo para el jueves temprano.
+00:34 · Jairo: Listo. ¿Y la obra cuándo para?
+00:37 · Sofía: Paramos a mitad de mes, el 18 es el último día, y volvemos después de Reyes.
+00:43 · Jairo: ¿Después de Reyes es el lunes 11?
+00:46 · Sofía: El lunes 11 es el festivo de Reyes, que lo corren... arrancamos el martes 12. Usted me confirma quiénes vuelven a más tardar el 5 de enero.
+00:57 · Jairo: Listo, ingeniera, el 5 de enero le paso la lista.
+01:01 · Sofía: Y el pago de la quincena se lo consignamos el 15, como siempre.
+01:06 · Jairo: Perfecto. El de noviembre llegó tarde, eso sí.
+01:10 · Sofía: Ya hablé con contabilidad, no debería pasar. Bueno, Jairo, gracias.

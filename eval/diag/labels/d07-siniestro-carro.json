@@ -1,0 +1,65 @@
+{
+  "call": "d07-siniestro-carro",
+  "status": "PROPOSED, not reviewed: Luis corrects it before it is a label",
+  "labeller": "claude-sonnet-5-5 (effort high), no context: guide + call only",
+  "proposed_on": "2026-12-17",
+  "guide_version": "draft-2026-12-16",
+  "usage": {
+    "input_tokens": 3398,
+    "output_tokens": 822,
+    "cost_usd": 0.015016
+  },
+  "commitments": [
+    {
+      "description": "Escalar el caso con supervisión",
+      "owner_kind": "speaker",
+      "owner_name": "Andrés",
+      "due_phrase": "hoy",
+      "due_start": "2026-11-26",
+      "due_end": "2026-11-26",
+      "start_line": 7,
+      "end_line": 7,
+      "also_lines": [],
+      "conditional": false,
+      "note": ""
+    },
+    {
+      "description": "Confirmar a Beatriz el carro de reemplazo",
+      "owner_kind": "speaker",
+      "owner_name": "Andrés",
+      "due_phrase": "mañana antes de las once",
+      "due_start": "2026-11-27",
+      "due_end": "2026-11-27",
+      "start_line": 9,
+      "end_line": 9,
+      "also_lines": [],
+      "conditional": false,
+      "note": "Policy check in the same line shows the car is covered; the promise is the confirmation. Deadline is a time of day on 27 Nov."
+    },
+    {
+      "description": "Enviar por correo las fotos del choque y el croquis",
+      "owner_kind": "speaker",
+      "owner_name": "Beatriz",
+      "due_phrase": "hoy mismo",
+      "due_start": "2026-11-26",
+      "due_end": "2026-11-26",
+      "start_line": 10,
+      "end_line": 10,
+      "also_lines": [],
+      "conditional": false,
+      "note": "Photos and sketch are one promise in one sentence."
+    }
+  ],
+  "tentative": [
+    {
+      "start_line": 5,
+      "end_line": 5,
+      "reason": "The adjuster calling on Monday is hedged ('lo más seguro') and Andrés says it does not depend on him. The adjuster is not named and is not on the call."
+    },
+    {
+      "start_line": 11,
+      "end_line": 13,
+      "reason": "Andrés asks for the workshop quote. Beatriz only says she might have it Monday ('de pronto'), so she does not clearly accept the request."
+    }
+  ]
+}

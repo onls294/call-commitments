@@ -1,0 +1,52 @@
+{
+  "call": "d18-cierre-contable",
+  "status": "PROPOSED, not reviewed: Luis corrects it before it is a label",
+  "labeller": "claude-sonnet-5-5 (effort high), no context: guide + call only",
+  "proposed_on": "2026-12-17",
+  "guide_version": "draft-2026-12-16",
+  "usage": {
+    "input_tokens": 3377,
+    "output_tokens": 1225,
+    "cost_usd": 0.019004
+  },
+  "commitments": [
+    {
+      "description": "Enviar a Nicolás el certificado de retenciones del cliente",
+      "owner_kind": "speaker",
+      "owner_name": "Paula",
+      "due_phrase": "a las tres",
+      "due_start": "2026-12-23",
+      "due_end": "2026-12-23",
+      "start_line": 7,
+      "end_line": 8,
+      "also_lines": [],
+      "conditional": false,
+      "note": "'Yo me encargo hoy' answers the request at L7, so the range starts at the line that names the task. 'Hoy' and 'a las tres' both point to 2026-12-23."
+    },
+    {
+      "description": "Escribirle al cliente para confirmar la reunión de cierre (fecha 29 de diciembre o enero) y avisar a Paula",
+      "owner_kind": "speaker",
+      "owner_name": "Nicolás",
+      "due_phrase": "hoy",
+      "due_start": "2026-12-23",
+      "due_end": "2026-12-23",
+      "start_line": 9,
+      "end_line": 11,
+      "also_lines": [],
+      "conditional": false,
+      "note": "'Le escribo hoy y te aviso' holds two actions, writing to the client and telling Paula. I kept them as one commitment, since the notification has no separate time and depends on the client's reply."
+    }
+  ],
+  "tentative": [
+    {
+      "start_line": 4,
+      "end_line": 6,
+      "reason": "Paula would send the preliminary financial statements before leaving only 'si alcanzo', then says 'no sé, me falta conciliar dos cuentas'. She leaves the promise open, so it is not firm."
+    },
+    {
+      "start_line": 12,
+      "end_line": 13,
+      "reason": "Talking about income tax (renta) in February is a joint agreement, not one person's task. L12 is only a suggestion, and the topic is left for later."
+    }
+  ]
+}

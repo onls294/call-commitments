@@ -1,0 +1,62 @@
+{
+  "call": "d13-bug-checkout",
+  "status": "PROPOSED, not reviewed: Luis corrects it before it is a label",
+  "labeller": "claude-sonnet-5-5 (effort high), no context: guide + call only",
+  "proposed_on": "2026-12-17",
+  "guide_version": "draft-2026-12-16",
+  "usage": {
+    "input_tokens": 3344,
+    "output_tokens": 823,
+    "cost_usd": 0.014918
+  },
+  "commitments": [
+    {
+      "description": "Enviar a Mateo el informe del incidente del bug del checkout",
+      "owner_kind": "speaker",
+      "owner_name": "Laura",
+      "due_phrase": "el lunes",
+      "due_start": "2026-12-14",
+      "due_end": "2026-12-14",
+      "start_line": 5,
+      "end_line": 6,
+      "also_lines": [],
+      "conditional": false,
+      "note": ""
+    },
+    {
+      "description": "Escribir al cliente para contarle que están trabajando en el bug",
+      "owner_kind": "speaker",
+      "owner_name": "Mateo",
+      "due_phrase": "hoy",
+      "due_start": "2026-12-11",
+      "due_end": "2026-12-11",
+      "start_line": 7,
+      "end_line": 7,
+      "also_lines": [],
+      "conditional": false,
+      "note": ""
+    }
+  ],
+  "tentative": [
+    {
+      "start_line": 4,
+      "end_line": 4,
+      "reason": "Laura only says she will try to push a fix today and explicitly does not promise it (\"no te prometo\")."
+    },
+    {
+      "start_line": 8,
+      "end_line": 11,
+      "reason": "Laura withdraws from the demo on Friday the 18th. Sebastián is only suggested and has not been asked, and Mateo says only \"vamos viendo quién la hace\", so nobody has taken it."
+    },
+    {
+      "start_line": 12,
+      "end_line": 13,
+      "reason": "Mateo offers to review the logs but hedges (\"bueno, de pronto, si me da el tiempo\"), so it is not a firm promise."
+    },
+    {
+      "start_line": 14,
+      "end_line": 14,
+      "reason": "\"Hablamos el lunes\" is a joint follow-up conversation, not one person's task, so it is not a commitment by itself."
+    }
+  ]
+}

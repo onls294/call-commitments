@@ -1,0 +1,78 @@
+{
+  "call": "d16-crema-navidad",
+  "status": "PROPOSED, not reviewed: Luis corrects it before it is a label",
+  "labeller": "claude-sonnet-5-5 (effort high), no context: guide + call only",
+  "proposed_on": "2026-12-17",
+  "guide_version": "draft-2026-12-16",
+  "usage": {
+    "input_tokens": 3423,
+    "output_tokens": 768,
+    "cost_usd": 0.014526
+  },
+  "commitments": [
+    {
+      "description": "Entregar 40 litros de crema de leche a Carolina el miércoles 23 a las seis de la mañana",
+      "owner_kind": "speaker",
+      "owner_name": "Yesid",
+      "due_phrase": "el miércoles 23 a las seis de la mañana",
+      "due_start": "2026-12-23",
+      "due_end": "2026-12-23",
+      "start_line": 7,
+      "end_line": 7,
+      "also_lines": [],
+      "conditional": false,
+      "note": "L4 is the request; the promise is in L7 after confirming with the plant. L5 'trato de tenerlo' was tentative but L7 firms it up."
+    },
+    {
+      "description": "Entregar el queso campesino en el mismo viaje del 23",
+      "owner_kind": "speaker",
+      "owner_name": "Yesid",
+      "due_phrase": "en el mismo viaje del 23",
+      "due_start": "2026-12-23",
+      "due_end": "2026-12-23",
+      "start_line": 8,
+      "end_line": 9,
+      "also_lines": [],
+      "conditional": false,
+      "note": "Carolina requests in L8, Yesid accepts in L9."
+    },
+    {
+      "description": "Transferir el pago de la factura pendiente a Lácteos El Rodeo",
+      "owner_kind": "speaker",
+      "owner_name": "Carolina",
+      "due_phrase": "hoy",
+      "due_start": "2026-12-21",
+      "due_end": "2026-12-21",
+      "start_line": 12,
+      "end_line": 12,
+      "also_lines": [],
+      "conditional": false,
+      "note": ""
+    },
+    {
+      "description": "Enviar por WhatsApp el pedido de fin de año por escrito",
+      "owner_kind": "speaker",
+      "owner_name": "Carolina",
+      "due_phrase": "ahorita que cuelgue",
+      "due_start": "2026-12-21",
+      "due_end": "2026-12-21",
+      "start_line": 13,
+      "end_line": 14,
+      "also_lines": [],
+      "conditional": false,
+      "note": "Yesid's request in L13, Carolina accepts in L14."
+    }
+  ],
+  "tentative": [
+    {
+      "start_line": 5,
+      "end_line": 5,
+      "reason": "'trato de tenerlo' is an attempt with no promise of outcome; superseded by the firm confirmation in L7"
+    },
+    {
+      "start_line": 9,
+      "end_line": 11,
+      "reason": "Nevera delivery tomorrow was withdrawn; 'lo más seguro es que sea en enero' is only a likely, undefined possibility, not a firm promise"
+    }
+  ]
+}

@@ -68,7 +68,14 @@ _V3_RULES = """
   "antes de irme" after "me voy el 20"), copy into `due_phrase` the words that name that day ("el jueves",
   "el viernes", "el 20"), not the reference."""
 PROMPTS["v3"] = SYSTEM_PROMPT.replace(_DESCRIPTION_V1, _DESCRIPTION_V1 + _V3_RULES)
-assert PROMPTS["v2"] != PROMPTS["v1"] and PROMPTS["v3"] != PROMPTS["v1"]
+# v4 (17 Dec, after the pilot calls were loaded with v3): one rule the labelling guide added on 17 Dec, after v3 was
+# frozen (from c27 L7-8), and the diagnostic set showed v3 missing it ("miércoles 9, a las diez en el salón. Ahí nos vemos").
+_V4_RULES = """
+- A meeting both sides agree to hold ("la sesión la hacemos el jueves", "nos vemos el lunes en el salón") is NOT a
+  commitment by itself: discard it. The individual actions around it ARE commitments when someone takes them
+  ("mando la invitación", "llevo las muestras")."""
+PROMPTS["v4"] = SYSTEM_PROMPT.replace(_DESCRIPTION_V1, _DESCRIPTION_V1 + _V3_RULES + _V4_RULES)
+assert PROMPTS["v2"] != PROMPTS["v1"] and PROMPTS["v3"] != PROMPTS["v1"] and PROMPTS["v4"] != PROMPTS["v3"]
 if PROMPT_VERSION not in PROMPTS:       # a typo must stop the app, not queue jobs nobody can run
     raise ValueError(f"unknown PROMPT_VERSION={PROMPT_VERSION!r} (known: {', '.join(PROMPTS)})")
 

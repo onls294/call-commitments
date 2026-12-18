@@ -1,0 +1,60 @@
+{
+  "call": "d11-contenedor-puerto",
+  "status": "PROPOSED, not reviewed: Luis corrects it before it is a label",
+  "labeller": "claude-sonnet-5-5 (effort high), no context: guide + call only",
+  "proposed_on": "2026-12-17",
+  "guide_version": "draft-2026-12-16",
+  "usage": {
+    "input_tokens": 3336,
+    "output_tokens": 978,
+    "cost_usd": 0.016452
+  },
+  "commitments": [
+    {
+      "description": "Confirmar a Adriana la fecha de entrega del contenedor en Bogotá",
+      "owner_kind": "speaker",
+      "owner_name": "Wilson",
+      "due_phrase": "a más tardar el miércoles",
+      "due_start": "2026-12-09",
+      "due_end": "2026-12-09",
+      "start_line": 5,
+      "end_line": 6,
+      "also_lines": [],
+      "conditional": false,
+      "note": "Adriana's L6 resolves the date as miércoles 9."
+    },
+    {
+      "description": "Mandar a Wilson la póliza de seguro de la carga",
+      "owner_kind": "speaker",
+      "owner_name": "Adriana",
+      "due_phrase": "el lunes en la mañana",
+      "due_start": "2026-12-07",
+      "due_end": "2026-12-07",
+      "start_line": 7,
+      "end_line": 10,
+      "also_lines": [],
+      "conditional": false,
+      "note": "The date was changed in the call: first 'hoy si alcanzo, si no el lunes' (L8), then Wilson set Monday as the latest (L9), and Adriana settled on Monday morning 'sin falta' (L10). The label uses the last date agreed."
+    },
+    {
+      "description": "Reenviar a Adriana la factura de bodegaje",
+      "owner_kind": "speaker",
+      "owner_name": "Wilson",
+      "due_phrase": "hoy en la tarde",
+      "due_start": "2026-12-04",
+      "due_end": "2026-12-04",
+      "start_line": 11,
+      "end_line": 11,
+      "also_lines": [],
+      "conditional": false,
+      "note": ""
+    }
+  ],
+  "tentative": [
+    {
+      "start_line": 3,
+      "end_line": 3,
+      "reason": "Wilson only predicts that customs clearance will happen next Monday ('lo más seguro es'). That is a forecast, not a promise to do something."
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "call": "d08-iva-bimestre",
+  "status": "PROPOSED, not reviewed: Luis corrects it before it is a label",
+  "labeller": "claude-sonnet-5-5 (effort high), no context: guide + call only",
+  "proposed_on": "2026-12-17",
+  "guide_version": "draft-2026-12-16",
+  "usage": {
+    "input_tokens": 3319,
+    "output_tokens": 818,
+    "cost_usd": 0.014818
+  },
+  "commitments": [
+    {
+      "description": "Enviar a Esperanza las facturas de compra escaneadas",
+      "owner_kind": "speaker",
+      "owner_name": "Felipe",
+      "due_phrase": "el lunes",
+      "due_start": "2026-11-30",
+      "due_end": "2026-11-30",
+      "start_line": 5,
+      "end_line": 6,
+      "also_lines": [],
+      "conditional": false,
+      "note": "Esperanza asked for the invoices 'antes del martes'; Felipe then committed to 'el lunes'. The last date agreed is used and the range covers both lines. L7 only confirms it."
+    },
+    {
+      "description": "Presentar la declaración de IVA",
+      "owner_kind": "speaker",
+      "owner_name": "Esperanza",
+      "due_phrase": "el miércoles 2, un día antes",
+      "due_start": "2026-12-02",
+      "due_end": "2026-12-02",
+      "start_line": 7,
+      "end_line": 7,
+      "also_lines": [],
+      "conditional": false,
+      "note": ""
+    }
+  ],
+  "tentative": [
+    {
+      "start_line": 9,
+      "end_line": 9,
+      "reason": "Payroll and prima: 'eso lo vemos la otra semana' is a joint, vague discussion with no one taking a concrete action."
+    },
+    {
+      "start_line": 10,
+      "end_line": 11,
+      "reason": "Switch to the simple tax regime: 'quedamos en hablarlo en enero' is a joint conversation with no owner and no concrete action."
+    }
+  ]
+}

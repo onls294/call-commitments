@@ -1,0 +1,65 @@
+{
+  "call": "d14-resultados-laboratorio",
+  "status": "PROPOSED, not reviewed: Luis corrects it before it is a label",
+  "labeller": "claude-sonnet-5-5 (effort high), no context: guide + call only",
+  "proposed_on": "2026-12-17",
+  "guide_version": "draft-2026-12-16",
+  "usage": {
+    "input_tokens": 3366,
+    "output_tokens": 600,
+    "cost_usd": 0.012732
+  },
+  "commitments": [
+    {
+      "description": "Enviar los resultados de los exámenes de la paciente al consultorio",
+      "owner_kind": "speaker",
+      "owner_name": "Gloria",
+      "due_phrase": "el jueves... se los envío ese día antes de las cinco",
+      "due_start": "2026-12-17",
+      "due_end": "2026-12-17",
+      "start_line": 7,
+      "end_line": 7,
+      "also_lines": [],
+      "conditional": false,
+      "note": "Jueves 17 confirmed in L6-L7; 'antes de las cinco' is a time of day on that date."
+    },
+    {
+      "description": "Enviar la tarifa nueva del 2027 para que la revisen",
+      "owner_kind": "speaker",
+      "owner_name": "Gloria",
+      "due_phrase": "hoy",
+      "due_start": "2026-12-15",
+      "due_end": "2026-12-15",
+      "start_line": 11,
+      "end_line": 11,
+      "also_lines": [],
+      "conditional": false,
+      "note": ""
+    },
+    {
+      "description": "Pasar la tarifa nueva al doctor Vargas",
+      "owner_kind": "speaker",
+      "owner_name": "Ricardo",
+      "due_phrase": "mañana",
+      "due_start": "2026-12-16",
+      "due_end": "2026-12-16",
+      "start_line": 12,
+      "end_line": 12,
+      "also_lines": [],
+      "conditional": false,
+      "note": "'se la paso al doctor' refers to the tarifa Gloria promised to send."
+    }
+  ],
+  "tentative": [
+    {
+      "start_line": 9,
+      "end_line": 10,
+      "reason": "Contract signing date is undecided (next week vs January); 'quedamos en hablar después de festivos' is a mutual, vague agreement to talk, not one person's concrete task."
+    },
+    {
+      "start_line": 5,
+      "end_line": 5,
+      "reason": "'En principio salen pasado mañana' is an estimate with a caveat that the culture may take longer; it is superseded by the firm promise in L7."
+    }
+  ]
+}

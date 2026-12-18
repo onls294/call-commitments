@@ -1,0 +1,59 @@
+{
+  "call": "d02-cotizacion-cemento",
+  "status": "PROPOSED, not reviewed: Luis corrects it before it is a label",
+  "labeller": "claude-sonnet-5-5 (effort high), no context: guide + call only",
+  "proposed_on": "2026-12-17",
+  "guide_version": "draft-2026-12-16",
+  "usage": {
+    "input_tokens": 3394,
+    "output_tokens": 533,
+    "cost_usd": 0.012118
+  },
+  "commitments": [
+    {
+      "description": "Enviar la cotización con transporte incluido a Diana",
+      "owner_kind": "speaker",
+      "owner_name": "Gustavo",
+      "due_phrase": "mañana a las diez",
+      "due_start": "2026-11-06",
+      "due_end": "2026-11-06",
+      "start_line": 9,
+      "end_line": 9,
+      "also_lines": [
+        10
+      ],
+      "conditional": false,
+      "note": "Gustavo's earlier hedged offer (L5, 'no le prometo') was taken back; the firm promise is L9, a corrected/replacement offer with transport included. Diana confirms it in L10."
+    },
+    {
+      "description": "Reenviar los planos de la cubierta a Gustavo",
+      "owner_kind": "speaker",
+      "owner_name": "Diana",
+      "due_phrase": "hoy en la tarde",
+      "due_start": "2026-11-05",
+      "due_end": "2026-11-05",
+      "start_line": 10,
+      "end_line": 10,
+      "also_lines": [],
+      "conditional": false,
+      "note": ""
+    }
+  ],
+  "tentative": [
+    {
+      "start_line": 5,
+      "end_line": 5,
+      "reason": "'De pronto le mando la cotización hoy mismo, pero no le prometo' explicitly takes back the promise; superseded by the firm promise in L9."
+    },
+    {
+      "start_line": 7,
+      "end_line": 7,
+      "reason": "'Déjeme miro con el de logística y le confirmo' is a 'lo miro' with no promise of a concrete outcome or date; transport is then covered in L9."
+    },
+    {
+      "start_line": 11,
+      "end_line": 12,
+      "reason": "Request for the RUT was not accepted by Diana: 'vamos viendo' is non-committal and the owner is accounting."
+    }
+  ]
+}

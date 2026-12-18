@@ -1,0 +1,19 @@
+# Fictional call written for the diagnostic set (17 Dec 2026) by a separate agent. No real customer data.
+# external_id: diag-d02
+# date: 2026-11-05
+# timezone: America/Bogota
+# title: Cotización de cemento y varilla para obra
+00:01 · Gustavo: Depósito Materiales La Pradera, buenas tardes.
+00:05 · Diana: Buenas tardes, habla Diana, de la obra del conjunto Altos del Río. Necesito cotización de cemento y varilla.
+00:13 · Gustavo: Claro. ¿Cuántos bultos más o menos?
+00:16 · Diana: Unos doscientos bultos y como dos toneladas de varilla de media.
+00:22 · Gustavo: Listo. De pronto le mando la cotización hoy mismo, pero no le prometo porque el sistema está lento.
+00:30 · Diana: Ojalá. ¿Y el transporte?
+00:33 · Gustavo: Eso déjeme miro con el de logística y le confirmo.
+00:38 · Diana: Es que sin transporte no me sirve, me toca comparar con otro depósito.
+00:44 · Gustavo: Entiendo. Bueno, mire, mejor hagamos así: la cotización con transporte incluido se la mando mañana a las diez, eso sí se lo garantizo.
+00:53 · Diana: Bueno, mañana a las diez. Yo le reenvío los planos de la cubierta hoy en la tarde para que calculen bien.
+01:01 · Gustavo: Perfecto. Sería bueno que también nos mande el RUT de la constructora, para la factura.
+01:08 · Diana: Eso lo tiene contabilidad, vamos viendo.
+01:11 · Gustavo: Listo, sin afán.
+01:14 · Diana: Gracias, Gustavo.

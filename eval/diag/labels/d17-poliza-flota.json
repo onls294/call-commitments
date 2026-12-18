@@ -1,0 +1,60 @@
+{
+  "call": "d17-poliza-flota",
+  "status": "PROPOSED, not reviewed: Luis corrects it before it is a label",
+  "labeller": "claude-sonnet-5-5 (effort high), no context: guide + call only",
+  "proposed_on": "2026-12-17",
+  "guide_version": "draft-2026-12-16",
+  "usage": {
+    "input_tokens": 3341,
+    "output_tokens": 1237,
+    "cost_usd": 0.019052
+  },
+  "commitments": [
+    {
+      "description": "Enviar el listado actualizado de vehículos de la flota",
+      "owner_kind": "speaker",
+      "owner_name": "Hugo",
+      "due_phrase": "esta semana, máximo el miércoles... mañana, pues",
+      "due_start": "2026-12-23",
+      "due_end": "2026-12-23",
+      "start_line": 3,
+      "end_line": 4,
+      "also_lines": [],
+      "conditional": false,
+      "note": "L3 is Juliana's request that gives context for 'Ese'. L5 confirms 'Mañana 23'."
+    },
+    {
+      "description": "Enviar la propuesta de renovación de la póliza",
+      "owner_kind": "speaker",
+      "owner_name": "Juliana",
+      "due_phrase": "el jueves 24 en la mañana",
+      "due_start": "2026-12-24",
+      "due_end": "2026-12-24",
+      "start_line": 5,
+      "end_line": 7,
+      "also_lines": [],
+      "conditional": false,
+      "note": "Date corrected in the call: Monday 28 (L5), then Thursday 24 in the morning (L7). The label has the last one agreed."
+    },
+    {
+      "description": "Hacer el pago de la renovación de la póliza después de la junta",
+      "owner_kind": "speaker",
+      "owner_name": "Hugo",
+      "due_phrase": "el 30, después de la junta",
+      "due_start": "2026-12-30",
+      "due_end": "2026-12-30",
+      "start_line": 8,
+      "end_line": 8,
+      "also_lines": [],
+      "conditional": false,
+      "note": "Hugo says 'hacemos' for his company. I took it as his firm promise because he states the payment date for his own company. Unclear case, the reviewer should check."
+    }
+  ],
+  "tentative": [
+    {
+      "start_line": 10,
+      "end_line": 11,
+      "reason": "Juliana gives no firm date for adding the two new motorcycles ('la próxima semana, cuando llegue la matrícula. O en enero, según'). The timing depends on something else and is left open."
+    }
+  ]
+}

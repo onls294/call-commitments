@@ -1,0 +1,62 @@
+{
+  "call": "d09-novena-empresa",
+  "status": "PROPOSED, not reviewed: Luis corrects it before it is a label",
+  "labeller": "claude-sonnet-5-5 (effort high), no context: guide + call only",
+  "proposed_on": "2026-12-17",
+  "guide_version": "draft-2026-12-16",
+  "usage": {
+    "input_tokens": 3399,
+    "output_tokens": 488,
+    "cost_usd": 0.011678
+  },
+  "commitments": [
+    {
+      "description": "Pasar el número exacto de invitados",
+      "owner_kind": "speaker",
+      "owner_name": "Mauricio",
+      "due_phrase": "este viernes, el 4",
+      "due_start": "2026-12-04",
+      "due_end": "2026-12-04",
+      "start_line": 4,
+      "end_line": 4,
+      "also_lines": [],
+      "conditional": false,
+      "note": ""
+    },
+    {
+      "description": "Enviar la propuesta de decoración",
+      "owner_kind": "speaker",
+      "owner_name": "Tatiana",
+      "due_phrase": "hoy en la tarde",
+      "due_start": "2026-11-30",
+      "due_end": "2026-11-30",
+      "start_line": 5,
+      "end_line": 5,
+      "also_lines": [],
+      "conditional": false,
+      "note": ""
+    },
+    {
+      "description": "Consignar el anticipo",
+      "owner_kind": "speaker",
+      "owner_name": "Mauricio",
+      "due_phrase": "mañana",
+      "due_start": "2026-12-01",
+      "due_end": "2026-12-01",
+      "start_line": 10,
+      "end_line": 10,
+      "also_lines": [
+        11
+      ],
+      "conditional": false,
+      "note": "Tatiana confirms the date in L11 (mañana primero de diciembre); added as also_lines."
+    }
+  ],
+  "tentative": [
+    {
+      "start_line": 7,
+      "end_line": 9,
+      "reason": "Site visit to the salón on Wednesday 9 at ten is a meeting both sides agree to hold; per guide it is not a commitment by itself, and no individual action is taken. Date was corrected from Monday 7 to Wednesday 9."
+    }
+  ]
+}

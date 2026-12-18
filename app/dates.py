@@ -45,6 +45,27 @@ def _count(word: str) -> int | None:
     return int(word) if word.isdigit() else NUMBERS.get(word)
 
 
+def _bare_day(day: int, call_date: date) -> Due:
+    """The next day-of-month `day` on or after the call date ("el 20", "antes del 20")."""
+    year, month = call_date.year, call_date.month
+    for _ in range(3):
+        try:
+            if (d := date(year, month, day)) >= call_date:
+                return _day(d)
+        except ValueError:
+            pass
+        year, month = (year + 1, 1) if month == 12 else (year, month + 1)
+    return Due("none", vague=True)
+
+
+def _first_working_day(year: int, month: int) -> date:
+    """Monday to Friday, skipping the fixed holidays that fall on a 1st in Colombia (1 Jan, 1 May)."""
+    d = date(year, month, 1)
+    while d.weekday() >= 5 or (d.month, d.day) in {(1, 1), (5, 1)}:
+        d += timedelta(days=1)
+    return d
+
+
 def resolve(phrase: str | None, call_date: date) -> Due:
     if not phrase or not phrase.strip():
         return Due("none")
@@ -62,29 +83,57 @@ def resolve(phrase: str | None, call_date: date) -> Due:
                 return Due("none", vague=True)
             if d >= call_date:
                 return _day(d)
+    # "entre el 10 y el 12": a range of two bare days (diagnostic set, 17 Dec)
+    m = re.search(r"\bentre el (\d{1,2}) y el (\d{1,2})\b", p)
+    if m:
+        a, b = _bare_day(int(m.group(1)), call_date), _bare_day(int(m.group(2)), call_date)
+        if a.start and b.start and a.start <= b.start:
+            return Due("range", a.start, b.start)
+    # "el primer día hábil del mes / del año / de enero" (diagnostic set, 17 Dec)
+    m = re.search(r"\bprimer dia habil (?:del (mes|ano)|de (\w+))", p)
+    if m:
+        if m.group(1) == "ano" or m.group(2) == "enero":
+            d = _first_working_day(call_date.year, 1)
+            return _day(d if d >= call_date else _first_working_day(call_date.year + 1, 1))
+        if m.group(1) == "mes":
+            d = _first_working_day(call_date.year, call_date.month)
+            if d < call_date:
+                y, mo = (call_date.year + 1, 1) if call_date.month == 12 else (call_date.year, call_date.month + 1)
+                d = _first_working_day(y, mo)
+            return _day(d)
+        if m.group(2) in MONTHS:
+            month = MONTHS[m.group(2)]
+            year = call_date.year if month > call_date.month else call_date.year + 1
+            return _day(_first_working_day(year, month))
+    # A weekday with its day number ("el viernes 20", "miércoles 9"): the number is the more precise of the two
+    # (diagnostic set, 17 Dec: the weekday alone sent "el viernes 20" said on Tue 10 Nov to Fri 13)
+    for name in WEEKDAYS:
+        m = re.search(rf"\b{name} (?:el )?(\d{{1,2}})\b(?! (?:de|por))", p)
+        if m and 1 <= int(m.group(1)) <= 31:
+            return _bare_day(int(m.group(1)), call_date)
     # A weekday wins over "mañana" ("el viernes en la mañana")
     for name, wd in WEEKDAYS.items():
         if re.search(rf"\b{name}\b", p):
             return _day(_next_weekday(call_date, wd))
     # A bare day of the month ("el 20", "antes del 20"): the next one on or after the call date (17 Dec, from c26)
-    m = re.search(r"\b(?:el|del) (\d{1,2})\b(?! (?:de|por))", p)
-    if m and 1 <= int(m.group(1)) <= 31:
-        day, year, month = int(m.group(1)), call_date.year, call_date.month
-        for _ in range(3):
-            try:
-                if (d := date(year, month, day)) >= call_date:
-                    return _day(d)
-            except ValueError:
-                pass
-            year, month = (year + 1, 1) if month == 12 else (year, month + 1)
-        return Due("none", vague=True)
+    m = re.search(r"\b(?:el|del) (\d{1,2}|" + "|".join(NUMBERS) + r")\b(?! (?:de|por|dias?|semanas?))", p)
+    if m and 1 <= (n := _count(m.group(1))) <= 31:
+        return _bare_day(n, call_date)          # "antes del quince" too (pilot, 17 Dec)
     if re.search(r"\bpasado manana\b", p):
         return _day(call_date + timedelta(days=2))
-    if re.search(r"\b(hoy|today|ahorita|ahora|apenas colguemos|esta tarde|esta noche)\b", p):
+    if re.search(r"\b(hoy|today|ahorita|ahora|apenas colguemos|esta tarde|esta noche|en un rato|en un ratico)\b", p):
         return _day(call_date)
-    if re.search(r"\bmanana\b", p) and not re.search(r"\b(la|en la|por la) manana\b", p):
+    if re.search(r"\bmanana\b", p) and (not re.search(r"\b(la|en la|por la) manana\b", p)
+                                        or re.search(r"^manana\b|\bmanana (en|por) la manana\b", p)):
         return _day(call_date + timedelta(days=1))
     # "en 3 días", "en dos semanas", "dentro de una semana"
+    m = re.search(r"\b(?:en|dentro de) (\w+) dias? habiles\b", p)
+    if m and (count := _count(m.group(1))):    # Monday to Friday (pilot, 17 Dec: "en dos días hábiles" fell on a Sunday)
+        d = call_date
+        while count:
+            d += timedelta(days=1)
+            count -= d.weekday() < 5
+        return _day(d)
     m = re.search(r"\b(?:en|dentro de) (\w+) (dias?|semanas?)\b", p)
     count = _count(m.group(1)) if m else None
     if m and count:

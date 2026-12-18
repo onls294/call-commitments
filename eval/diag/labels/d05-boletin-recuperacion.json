@@ -1,0 +1,57 @@
+{
+  "call": "d05-boletin-recuperacion",
+  "status": "PROPOSED, not reviewed: Luis corrects it before it is a label",
+  "labeller": "claude-sonnet-5-5 (effort high), no context: guide + call only",
+  "proposed_on": "2026-12-17",
+  "guide_version": "draft-2026-12-16",
+  "usage": {
+    "input_tokens": 3380,
+    "output_tokens": 519,
+    "cost_usd": 0.01195
+  },
+  "commitments": [
+    {
+      "description": "Subir el boletín a la plataforma",
+      "owner_kind": "speaker",
+      "owner_name": "Liliana",
+      "due_phrase": "hoy, antes de las seis",
+      "due_start": "2026-11-18",
+      "due_end": "2026-11-18",
+      "start_line": 7,
+      "end_line": 7,
+      "also_lines": [],
+      "conditional": false,
+      "note": ""
+    },
+    {
+      "description": "Sentarse con Samuel a repasar",
+      "owner_kind": "speaker",
+      "owner_name": "Óscar",
+      "due_phrase": "el fin de semana",
+      "due_start": "2026-11-21",
+      "due_end": "2026-11-22",
+      "start_line": 12,
+      "end_line": 12,
+      "also_lines": [],
+      "conditional": false,
+      "note": "Weekend after Wed 2026-11-18 is Sat 21 - Sun 22 Nov. Concrete action firmly stated by Óscar."
+    }
+  ],
+  "tentative": [
+    {
+      "start_line": 5,
+      "end_line": 5,
+      "reason": "\"Yo trato de tenerlo listo\" is an attempt, not a firm promise, and she mentions being busy."
+    },
+    {
+      "start_line": 8,
+      "end_line": 10,
+      "reason": "Óscar's plan to attend the parents' meeting on Tuesday is taken back: the meeting is cancelled and he says he will not go."
+    },
+    {
+      "start_line": 11,
+      "end_line": 11,
+      "reason": "\"Le avisamos\" is vague (plural, no clear owner or when) about the rescheduled meeting; \"si alcanzo, le mando unos ejercicios extra\" is a hedged possibility, not a firm promise."
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+# Fictional call written for the diagnostic set (17 Dec 2026) by a separate agent. No real customer data.
+# external_id: diag-d13
+# date: 2026-12-11
+# timezone: America/Bogota
+# title: Bug del checkout e informe del incidente
+00:02 · Mateo: Laura, ¿hola? ¿Me oyes?
+00:05 · Laura: Sí, Mateo, ahora sí. Se cortó un segundo.
+00:09 · Mateo: Te llamo por el bug del checkout que reportó el cliente.
+00:13 · Laura: Sí, ya lo vi. I'll try to push a fix today, pero no te prometo, estoy sola esta semana.
+00:20 · Mateo: Ok. El cliente quiere un informe del incidente.
+00:24 · Laura: El informe te lo mando el lunes, eso sí, seguro.
+00:28 · Mateo: Perfect. Y yo le escribo al cliente hoy para contarle que estamos en eso.
+00:33 · Laura: Sí, porfa. Ah, y yo te había dicho que hacía la demo del viernes 18...
+00:39 · Mateo: Sí.
+00:40 · Laura: Eso ya no, no puedo, me voy de vacaciones el 17. Que la haga Sebastián, pero toca preguntarle.
+00:47 · Mateo: Uy. Bueno, vamos viendo quién la hace.
+00:51 · Laura: Sorry. Sería bueno que alguien revise los logs también.
+00:55 · Mateo: Yo reviso los logs... bueno, de pronto, si me da el tiempo.
+01:00 · Laura: Ok. Hablamos el lunes entonces.

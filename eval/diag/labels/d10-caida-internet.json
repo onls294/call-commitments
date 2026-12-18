@@ -1,0 +1,72 @@
+{
+  "call": "d10-caida-internet",
+  "status": "PROPOSED, not reviewed: Luis corrects it before it is a label",
+  "labeller": "claude-sonnet-5-5 (effort high), no context: guide + call only",
+  "proposed_on": "2026-12-17",
+  "guide_version": "draft-2026-12-16",
+  "usage": {
+    "input_tokens": 3364,
+    "output_tokens": 743,
+    "cost_usd": 0.014158
+  },
+  "commitments": [
+    {
+      "description": "Agendar el técnico para la oficina de Soacha",
+      "owner_kind": "speaker",
+      "owner_name": "Kevin",
+      "due_phrase": "hoy",
+      "due_start": "2026-12-02",
+      "due_end": "2026-12-02",
+      "start_line": 5,
+      "end_line": 5,
+      "also_lines": [],
+      "conditional": false,
+      "note": "\"Yo me encargo hoy de agendar el técnico... antes de colgar\"; due today."
+    },
+    {
+      "description": "Radicar la solicitud de descuento ante el área de retención",
+      "owner_kind": "speaker",
+      "owner_name": "Kevin",
+      "due_phrase": "hoy",
+      "due_start": "2026-12-02",
+      "due_end": "2026-12-02",
+      "start_line": 9,
+      "end_line": 9,
+      "also_lines": [
+        10
+      ],
+      "conditional": false,
+      "note": "Kevin retracts the promise to apply the discount himself (L7) and replaces it with filing the request today; Lorena accepts in L10. The L7 promise is taken back, so only the filing is labelled."
+    },
+    {
+      "description": "Enviar el número de radicado por mensaje a Lorena",
+      "owner_kind": "speaker",
+      "owner_name": "Kevin",
+      "due_phrase": "en un rato",
+      "due_start": "2026-12-02",
+      "due_end": "2026-12-02",
+      "start_line": 11,
+      "end_line": 11,
+      "also_lines": [],
+      "conditional": false,
+      "note": "\"Le llega el número de radicado por mensaje en un rato\" is a firm statement of what he will send. \"En un rato\" is vague, so it is resolved to the call day."
+    }
+  ],
+  "tentative": [
+    {
+      "start_line": 3,
+      "end_line": 3,
+      "reason": "\"Déjeme miro... y le confirmo\" - checking if there is widespread damage, with a vague promise to confirm; treated as a \"lo miro\" with no firm outcome."
+    },
+    {
+      "start_line": 7,
+      "end_line": 7,
+      "reason": "Kevin promises to apply the discount on the next invoice, but takes it back in L9 (he cannot apply it), so it is not a commitment."
+    },
+    {
+      "start_line": 12,
+      "end_line": 13,
+      "reason": "Upgrading the plan to 300 megas is only a possibility (\"de pronto lo miramos el otro mes\"); no one takes a concrete action."
+    }
+  ]
+}
