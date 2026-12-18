@@ -1,0 +1,20 @@
+# Fictional call written for the usability pilot by a separate agent. No real customer data.
+# external_id: pilot-p06
+# date: 2026-12-11
+# timezone: America/Bogota
+# title: Seguimiento de lead, combo hogar y móvil, Jorge
+00:04 · Natalia: Aló, buenas tardes, ¿Jorge? Le habla Natalia, de Conecta Andina.
+00:09 · Jorge: Sí, buenas. ¿De qué es?
+00:13 · Natalia: Usted dejó sus datos en la página por el combo de internet y dos líneas móviles.
+00:21 · Jorge: Ah, sí, sí. Usted me había escrito, ¿no?
+00:26 · Natalia: Sí, el folleto del combo ya se lo envié ayer por WhatsApp.
+00:32 · Jorge: Sí, lo vi por encima. Un segundo... ¡Mateo, bájele a ese televisor! Perdón, siga.
+00:41 · Natalia: Tranquilo. Lo primero es saber si hay cobertura de fibra en su barrio.
+00:48 · Jorge: ¿Y eso cómo se sabe?
+00:52 · Natalia: Yo le dejo agendada la consulta de cobertura y el área de cobertura le confirma por mensaje en dos días hábiles.
+01:03 · Jorge: Bueno. Lo de las líneas sí lo tengo que hablar con mi esposa, porque una es de ella.
+01:11 · Jorge: Ella llega como a las siete. Yo le escribo por WhatsApp hoy en la noche con lo que diga.
+01:19 · Natalia: Perfecto, hoy en la noche. Y si sale la cobertura, yo lo vuelvo a llamar a fin de mes, que sale la promoción de diciembre.
+01:30 · Jorge: Listo. Bueno, y de pronto el otro año nos cambiamos también la televisión, quién sabe.
+01:38 · Natalia: Cuando quiera lo miramos. Que tenga buena tarde, Jorge.
+01:43 · Jorge: Igualmente, gracias.

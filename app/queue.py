@@ -3,6 +3,7 @@
 claim()    takes one job with FOR UPDATE SKIP LOCKED and COMMITS at once; attempts grows HERE, so a job that
            kills its worker still runs out of attempts. Ready jobs and running jobs whose lease expired are both
            claimable: no separate "reaper" process.
+record_answer() writes the run as 'pending' (with its cost) as soon as the model answers, before anything else.
 complete() saves the run + drafts and closes the job in ONE transaction, only if the lease is still ours.
 fail()     records the failed attempt (its cost counts) and schedules a retry with backoff, or marks it dead.
 Each connection must be in autocommit mode: transactions are explicit, and none is open during the LLM call."""
@@ -54,6 +55,11 @@ def claim(conn: psycopg.Connection, lease: timedelta = LEASE) -> Job | None:
                    FOR UPDATE SKIP LOCKED)
                RETURNING id, call_id, lease_id, attempts, max_attempts, prompt_version, prompt_hash, model""",
             (lease,)).fetchone()
+        if row:
+            # A 'pending' run left by an earlier attempt means that worker died after the model answered.
+            conn.execute(
+                """UPDATE runs SET status = 'lost', error = 'the worker died after the model answered; nothing saved'
+                   WHERE job_id = %s AND status = 'pending'""", (row[0],))
     return Job(*row) if row else None
 
 
@@ -75,13 +81,25 @@ def _insert_run(conn, job: Job, status: str, meta: dict) -> int:
     ).fetchone()[0]
 
 
-def complete(conn: psycopg.Connection, job: Job, meta: dict, drafts: list[dict]) -> bool:
-    """True if saved. False if the lease was lost (zombie): the run is kept as 'rejected', drafts are not."""
+def record_answer(conn: psycopg.Connection, job: Job, meta: dict) -> int:
+    """The model answered and was paid: write that down now, so a worker that dies before saving leaves its cost."""
+    return _insert_run(conn, job, "pending", meta)
+
+
+def complete(conn: psycopg.Connection, job: Job, meta: dict, drafts: list[dict], run_id: int | None = None) -> bool:
+    """True if saved. False if the lease was lost (zombie): the run is kept as 'rejected', drafts are not.
+    run_id is the 'pending' run from record_answer (the worker's path); without it the run is inserted here."""
     with conn.transaction():
         if not _lease_is_ours(conn, job):
-            _insert_run(conn, job, "rejected", meta)
+            if run_id is None:
+                _insert_run(conn, job, "rejected", meta)
+            else:
+                conn.execute("UPDATE runs SET status = 'rejected' WHERE id = %s", (run_id,))
             return False
-        run_id = _insert_run(conn, job, "committed", meta)
+        if run_id is None:
+            run_id = _insert_run(conn, job, "committed", meta)
+        else:
+            conn.execute("UPDATE runs SET status = 'committed' WHERE id = %s", (run_id,))
         with conn.cursor() as cur:
             cur.executemany(
                 """INSERT INTO drafts (run_id, call_id, kind, description, owner_kind, owner_name, due_phrase,

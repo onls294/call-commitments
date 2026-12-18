@@ -28,6 +28,19 @@
 </head>
 <body>
 <header><strong>Call commitments</strong><a href="/commitments">Commitments</a><a href="/jobs">Jobs</a></header>
+{% if fault_injection() %}<p class="badge no" id="fault-warning">FAULT_INJECTION={{ fault_injection() }} is still set on the
+  worker: a job reprocessed now meets the same injected fault. Remove the variable first.</p>{% endif %}
 {% block content %}{% endblock %}
+<script>
+  // The reviewer's name and the demo key are remembered while this tab is open (sessionStorage), so a person
+  // reviewing several cards does not type them on each one (pilot, 17 Dec). Closing the tab forgets them.
+  for (const name of ["reviewer", "demo_key"]) {
+    const saved = sessionStorage.getItem(name);
+    document.querySelectorAll(`input[name="${name}"]`).forEach((input) => {
+      if (saved && !input.value) input.value = saved;
+      input.addEventListener("change", () => sessionStorage.setItem(name, input.value));
+    });
+  }
+</script>
 </body>
 </html>

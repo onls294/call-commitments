@@ -22,6 +22,8 @@ from app.transcript import Utterance, format_ts
 
 router = APIRouter()
 templates = Jinja2Templates(directory=Path(__file__).parent / "templates")
+# Read on every page: a fault left on after a test makes Reprocess fail again (seen live, 16 Dec).
+templates.env.globals["fault_injection"] = lambda: os.environ.get("FAULT_INJECTION")
 
 
 def key_ok(*candidates: str | None) -> bool:

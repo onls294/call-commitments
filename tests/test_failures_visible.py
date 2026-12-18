@@ -122,11 +122,23 @@ def test_crash_after_model_dies_before_saving_then_attempt_2_saves_once(conn, mo
         worker.process_one(conn, model)                       # attempt 1: the model answered, then the process died
     assert model.calls == 1
     assert conn.execute("SELECT state, attempts FROM jobs").fetchone() == ("running", 1)
-    assert conn.execute("SELECT count(*) FROM runs").fetchone()[0] == 0   # it died before writing: no run, no cost row
+    assert conn.execute("SELECT status, attempt, cost_usd > 0 FROM runs").fetchall() == [("pending", 1, True)]  # paid: on record
     assert conn.execute("SELECT count(*) FROM drafts").fetchone()[0] == 0
     assert worker.process_one(conn, model) is None            # its lease still holds: nobody can take it yet
     conn.execute("UPDATE jobs SET locked_until = now() - interval '1 second'")   # 4 minutes later
     assert worker.process_one(conn, model) == "done"          # attempt 2, same variable still set: it saves
     assert conn.execute("SELECT state, attempts FROM jobs").fetchone() == ("done", 2)
-    assert conn.execute("SELECT status, attempt FROM runs").fetchall() == [("committed", 2)]
+    assert conn.execute("SELECT status, attempt, cost_usd > 0 FROM runs ORDER BY attempt").fetchall() == [
+        ("lost", 1, True), ("committed", 2, True)]           # attempt 1's cost stays visible, marked lost
     assert conn.execute("SELECT count(*) FROM drafts").fetchone()[0] == 3     # one result, nothing duplicated
+
+
+def test_screens_warn_while_a_fault_is_still_injected(client, conn, monkeypatch):
+    call_id = add_call(conn)
+    kill_with_timeouts(conn)
+    monkeypatch.delenv("FAULT_INJECTION", raising=False)
+    assert 'id="fault-warning"' not in client.get("/jobs").text
+    monkeypatch.setenv("FAULT_INJECTION", "timeout")                 # left on after the test (16 Dec)
+    for page in ("/jobs", f"/calls/{call_id}/review"):
+        html = client.get(page).text
+        assert 'id="fault-warning"' in html and "FAULT_INJECTION=timeout" in html

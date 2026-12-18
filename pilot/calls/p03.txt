@@ -1,0 +1,21 @@
+# Fictional call written for the usability pilot by a separate agent. No real customer data.
+# external_id: pilot-p03
+# date: 2026-12-04
+# timezone: America/Bogota
+# title: Reclamo por cobro doble en factura, Andrés Felipe
+00:02 · Paola: Buenas tardes, Andrés, le habla Paola de Conecta Andina. ¿Me escucha?
+00:07 · Andrés: Sí, sí, la escucho. Qué bueno que llama, porque esta factura vino carísima.
+00:15 · Paola: Sí, la estoy revisando. Le cobraron dos veces el cargo de reconexión.
+00:23 · Andrés: Eso. Y el mes pasado también me cobraron de más.
+00:30 · Paola: Lo del mes pasado ya se lo ajusté, los doce mil pesos ya le aparecen como saldo a favor.
+00:39 · Andrés: Ah, no había visto. Bueno, ¿y lo de este mes?
+00:45 · Paola: Hoy mismo le radico el reclamo por el cobro doble.
+00:51 · Andrés: ¿Y cuánto se demora eso?
+00:56 · Paola: Gloria, de facturación, le da respuesta antes del quince. Ella lo llama directamente.
+01:05 · Andrés: Perdón, se me fue la señal, ¿antes del qué?
+01:09 · Paola: Antes del quince, del quince de este mes.
+01:14 · Andrés: Listo. Entonces la parte que sí está bien cobrada la pago a fin de mes, como siempre.
+01:22 · Paola: Perfecto, así no le genera mora. Y otra cosa, podríamos mirar un plan más barato, porque usted casi no usa los minutos.
+01:32 · Andrés: Puede ser, pero eso después, primero que me arreglen esto.
+01:37 · Paola: Entendido. Le queda el número de radicado por mensaje de texto.
+01:43 · Andrés: Gracias, Paola.

@@ -32,13 +32,14 @@ appears in `/commitments`. The model's draft is never edited: the correction is 
 |---|---|---|
 | The same call arrives twice | `UNIQUE(source, external_id)` + content hash: same text = same id; different text = 409 | In the tests (`test_api_upload.py`, `test_same_job_delivered_twice_gives_one_committed_run`); there is no live switch for it |
 | The model times out or returns 429/5xx | Retried with growing backoff (and `retry-after`), up to 4 attempts; then `dead`, shown in `/jobs` with every attempt and a **Reprocess** button. 400s and refusals are not retried | Live, with `FAULT_INJECTION=timeout` |
-| The worker dies after the model answered | The lease (4 min) expires, another attempt takes the job and saves once. If the old worker comes back late (a zombie), its write is rejected by `lease_id` and its cost stays in `runs` as `rejected`. A worker that **dies and never comes back** writes nothing, so its cost is **not** in `runs` | Live, with `FAULT_INJECTION=crash_after_model` |
+| The worker dies after the model answered | The lease (4 min) expires, another attempt takes the job and saves once. If the old worker comes back late (a zombie), its write is rejected by `lease_id` and its cost stays in `runs` as `rejected`. The run is written as `pending`, with its cost, as soon as the model answers; if the worker **dies and never comes back**, the next attempt marks it `lost`, so what Anthropic billed stays visible | Live, with `FAULT_INJECTION=crash_after_model` |
 | Two approvals at the same time | `UNIQUE(draft_id)` on reviews and commitments: one task, the second request gets 409 | In the tests |
 | The prompt changes (v1 → v2) | A job runs with the prompt it was queued with. Under a new prompt a done call can be run again: a new job and run, approved tasks untouched. New drafts are matched against them (line ranges that share a line + same owner): a clear match shows as **already approved**, an unclear one as **possible duplicate** and the person decides. Nothing is hidden | Live, with `PROMPT_VERSION=v2` |
 
 Every attempt that gets an answer or an error back is a row in `runs` (tokens, cost, latency, error), so cost per
-approved commitment counts the failures too. The one exception is the process that dies mid-call (row 3): Anthropic
-bills that call and the app never sees it.
+approved commitment counts the failures too, including a worker that dies after the answer arrives (row 3, since
+17 Dec). The one exception left is a process that dies **while waiting** for the model: no answer reached the app, so
+nothing can be written. While `FAULT_INJECTION` is set, every screen says so (Reprocess would meet the same fault).
 
 To see the timeout path without spending anything, start the worker with `FAULT_INJECTION=timeout`: every model call
 times out at once and the API is never called. Upload a call, watch it retry and go dead in `/jobs`, restart without

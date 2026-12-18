@@ -1,0 +1,21 @@
+# Fictional call written for the usability pilot by a separate agent. No real customer data.
+# external_id: pilot-p05
+# date: 2026-12-09
+# timezone: America/Bogota
+# title: Líneas empresariales para Panadería Doña Marleny
+00:03 · Carolina: Buenos días, doña Marleny, le habla Carolina de Conecta Andina, línea empresarial.
+00:10 · Marleny: Buenos días, Carolina. Sí, sí, ya la estaba esperando.
+00:16 · Carolina: Usted me había dicho que quería tres líneas para la panadería, ¿cierto?
+00:23 · Marleny: Tres, sí. Una para mí y dos para los muchachos de los domicilios.
+00:31 · Carolina: Perfecto. La cotización de las tres líneas se la mando mañana.
+00:38 · Marleny: Y el descuento que me dijo, ¿eso sí va?
+00:43 · Carolina: Eso depende de Iván, mi coordinador. Él me da la respuesta del descuento esta semana.
+00:51 · Marleny: Bueno. ¿Qué papeles necesita?
+00:56 · Carolina: El RUT y la cámara de comercio.
+01:01 · Marleny: El RUT se lo mando el viernes. La cámara de comercio la tiene el contador, don Julio... [ruido] ...él se la manda.
+01:12 · Carolina: Perdón, no la escuché bien, ¿quién me la manda?
+01:16 · Marleny: Don Julio, el contador. Yo le doy su número y él se la manda.
+01:22 · Carolina: Listo. Y podríamos poner también un internet para el datáfono de la caja, por si se cae el de ahora.
+01:31 · Marleny: Ay, eso no lo había pensado. Ahí miramos.
+01:36 · Carolina: Bueno, doña Marleny, quedo atenta.
+01:40 · Marleny: Gracias, mija, que Dios le pague.

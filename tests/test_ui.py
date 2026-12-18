@@ -131,5 +131,10 @@ def test_call_text_is_escaped_before_highlighting(client, conn):
         quote="Te mando <script>alert(1)</script> el viernes.", start_line=1, end_line=1)], discarded=[])
     call_id = processed_call(conn, transcript=hostile, extraction=extraction)
     html = client.get(f"/calls/{call_id}/review").text
-    assert "<script>" not in html and "<b>Mandar</b>" not in html
+    assert "<script>alert(1)" not in html and "<b>Mandar</b>" not in html   # the page's own script is not from the call
     assert "<mark>Te mando &lt;script&gt;alert(1)&lt;/script&gt; el viernes.</mark>" in html
+
+
+def test_review_screen_remembers_name_and_key_in_the_tab_only(client):
+    html = client.get("/jobs").text                       # base.html: every screen
+    assert "sessionStorage" in html and "localStorage" not in html

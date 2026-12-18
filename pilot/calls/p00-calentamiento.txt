@@ -1,0 +1,12 @@
+# Fictional call written for the usability pilot by a separate agent. No real customer data.
+# external_id: pilot-p00
+# date: 2026-12-01
+# timezone: America/Bogota
+# title: Confirmación de plan móvil, cliente nuevo
+00:03 · Sandra: Buenas tardes, don Efraín, le habla Sandra de Conecta Andina.
+00:08 · Efraín: Ah, sí, señorita Sandra, buenas tardes.
+00:15 · Sandra: Lo llamaba para confirmar que el plan de 20 gigas le quedó activo desde hoy.
+00:24 · Efraín: Sí, ya me llegó el mensaje. Lo que no entiendo es cuánto me va a llegar la factura.
+00:33 · Sandra: Tranquilo, yo le mando el detalle de la factura por WhatsApp mañana en la mañana.
+00:41 · Efraín: Listo, muy amable.
+00:45 · Sandra: Con gusto, que tenga buena tarde.

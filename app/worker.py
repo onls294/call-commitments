@@ -105,6 +105,10 @@ def process_one(conn: psycopg.Connection, extractor) -> str | None:
         state = queue.fail(conn, job, meta, retryable=False)
         log.warning("job %s fatal error: %s -> %s", job.id, _safe(str(e)), state)
         return f"failed:{state}"
+    meta = {"input_tokens": result.input_tokens, "output_tokens": result.output_tokens,
+            "cost_usd": extract.cost_usd(job.model, result.input_tokens, result.output_tokens),
+            "latency_ms": result.latency_ms, "stop_reason": result.stop_reason, "raw": result.raw}
+    run_id = queue.record_answer(conn, job, meta)     # its cost is on record even if the process dies next
     if os.environ.get("FAULT_INJECTION") == "crash_after_model" and job.attempts == 1:
         # Step 6: the model answered (and was paid), and the process dies before saving anything. Only on the first
         # attempt: after the restart the lease expires, attempt 2 saves, and nothing is duplicated.
@@ -112,10 +116,7 @@ def process_one(conn: psycopg.Connection, extractor) -> str | None:
                     "saving", job.id)
         _die(1)
     drafts = build_drafts(result, call_date, speakers, utterances)
-    meta = {"input_tokens": result.input_tokens, "output_tokens": result.output_tokens,
-            "cost_usd": extract.cost_usd(job.model, result.input_tokens, result.output_tokens),
-            "latency_ms": result.latency_ms, "stop_reason": result.stop_reason, "raw": result.raw}
-    saved = queue.complete(conn, job, meta, drafts)
+    saved = queue.complete(conn, job, meta, drafts, run_id=run_id)
     log.info("job %s %s: %d drafts", job.id, "saved" if saved else "REJECTED (lease lost)", len(drafts))
     return "done" if saved else "rejected"
 

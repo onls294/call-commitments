@@ -1,0 +1,15 @@
+asesora,orden,llamada,modo,tiempo_mm_ss,comentario
+a1,0,p00-calentamiento,app,,calentamiento: no cuenta
+a1,1,p01,mano,,
+a1,2,p02,app,,
+a1,3,p04,mano,,
+a1,4,p03,app,,
+a1,5,p05,mano,,
+a1,6,p06,app,,
+a2,0,p00-calentamiento,app,,calentamiento: no cuenta
+a2,1,p01,app,,
+a2,2,p02,mano,,
+a2,3,p04,app,,
+a2,4,p03,mano,,
+a2,5,p05,app,,
+a2,6,p06,mano,,
