@@ -96,9 +96,57 @@ says "la próxima semana" is Monday to Friday and "a fin de mes" is the last day
 evaluation found it: 9-10 of 33 dates wrong on the first baseline; fixing the code alone (no prompt change) took them to 29 of 33. The tests now follow the
 guide. **Lesson: a test written from the code checks the code against itself; the check has to come from the rule.**
 
-## Label questions for Luis (17 Dec, not tuned against)
+## Label questions (17 Dec): decided
 
-- **c01:** "Con eso cierro la orden" is labelled tentative; by the guide it may be a conditional promise (a commitment).
-- **c16:** "Cuando sepas me avisas…" / "Listo": two commitments in the label; the model finds Natalia's, not Felipe's.
-- **c19:** "eso ya sería en enero" has no date in the label; the model reads "en enero".
-- **c27:** the onboarding session has owner `none`; by the matching rule `none` never matches, so no model can find it.
+Luis delegated these to the guide's criterion (17 Dec). Each is **Decided by Claude, 17 Dec (Luis can override)**, with
+the rule that holds it:
+- **c01 L7 "Con eso cierro la orden": a conditional commitment of Marta** (`conditional: true`, no date). Rule: conditional
+  promises are commitments (guide, decided by Luis 16 Dec). Marta will close the order once Óscar confirms the
+  quantities. **It moves the tuning figures** from 36 to 37 commitments; recomputed from the saved predictions, no new
+  run: v3 36, 36 and 37 of 37, v4 37 of 37 in all three runs, 0 invented (the model had proposed it every time, which was
+  the one "invented" task in tuning). The label file is changed by Luis (Claude does not write in `data/gold/`).
+- **c16 L17-18 "Cuando sepas me avisas…" / "Listo": the label stays, two commitments.** Rule (in the guide and in v3): a
+  request the other person clearly accepts ("Listo") is a commitment of the person who accepted. The model misses
+  Felipe's; that is a model miss, not a label error.
+- **c19 L10 "eso ya sería en enero": the label stays, no date.** Rule: `due_phrase` is when the promised action is due.
+  "En enero" is when the activity happens; when Ramiro will confirm the day is not said.
+- **c27 L7-8:** decided earlier the same day (tentative: a meeting both sides agree to hold).
+
+
+## After the held-out runs (17 Dec, evening)
+
+**Why a diagnostic set.** The second held-out set showed dates at 124 of 150 and 17 invented tasks, but its result file
+keeps totals only, by design. Re-running it to read the misses one by one would have turned it into a tuning set. So a
+separate agent with no context wrote 20 new calls aimed at the two weak spots (`eval/diag/calls/`), the no-context model
+run proposed their labels (`eval/diag/labels/`, **not reviewed by a person**: USD 0.33), and the misses were read there.
+The held-out numbers stay those of v3 with the old date code.
+
+**What it found.** v3 on it: 59 of 60, 3 invented, dates 53 of 59 (USD 0.42).
+- **All six date misses were the code**: the model copied the right phrase and `app/dates.py` computed the wrong day. A
+  weekday with its number ("el viernes 20") went to the next Friday; "entre el 10 y el 12" became one day; "el primer día
+  hábil del mes / del año" and "en un rato" were not understood. Fixed, each with a test. Recomputed from the saved
+  predictions: dates 58 of 59.
+- **One of the three invented was a real miss:** "miércoles 9, a las diez en el salón. Ahí nos vemos", a meeting both
+  sides agree to hold. The guide added that rule on 17 Dec, after v3 was frozen. **Prompt v4** is v3 plus that one rule.
+  The other two (d05 "No, no vaya, le avisamos"; d20 "la corremos para el martes 5… Esa ya queda fija") read as firm to
+  me; the unreviewed labels say tentative. Not tuned against.
+- **v4 measured** on tuning ×3 (USD 1.00) and on the diagnostic set (USD 0.43): see the README. v4 is not deployed: the live
+  demo stays on v3, the prompt the held-out sets measured.
+
+**The pilot found three more date errors in the code**, by reading the drafts the app saved for the pilot calls: "en dos
+días hábiles" counted calendar days (a Friday gave Sunday the 13th, and it passed one rep's review), "mañana en la mañana"
+was dropped by the rule that keeps "en la mañana" from meaning tomorrow, and "antes del quince" was only understood in
+digits. Fixed with tests; the saved tuning and diagnostic runs recompute to the same figures.
+
+**The pilot calls are not the tuning calls.** The plan said to use tuning calls; v3 was tuned on them (dates 97% there
+against 83% on new calls), so they would have flattered the app. Seven new telecom calls were written by a no-context
+agent (`pilot/calls/`).
+
+**The judge (criterion judge-v1-2026-12-16), calibrated on the tuning labels:** 58 of 64 (USD 0.12). Five of the six misses
+are "not supported" because the judge sees only the task's lines and not the context before them; the sixth is a pair
+where two labels share lines. Not trusted; no number depends on it. Next: show it the lines before the range.
+
+**A worker that died left no cost.** Found live again on 17 Dec: `FAULT_INJECTION=crash_after_model` was still set on
+Render, and each of the 8 pilot calls died on attempt 1 and saved on attempt 2, with nothing in `runs` for attempt 1 (about
+USD 0.15 billed and unseen). Since then a run is written as `pending` with its cost the moment the model answers, and the
+next attempt marks it `lost`; and every screen warns while a fault is injected.

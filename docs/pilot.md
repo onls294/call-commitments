@@ -39,6 +39,12 @@ So every call is timed once by hand and once in the app, by different people.
 
 Nobody helps during the timed calls. Luis writes the times in `pilot/tiempos.csv`.
 
+**How it was actually run (17 Dec, evening):** the reps reviewed the app's proposals on a **plain-text copy** (each
+proposal with its task, owner, date, quote and quote check, plus what the model left out), not on the screen. Luis timed
+them and wrote down each decision; the decisions were then recorded through the app's own approve and reject code
+(`scripts/record_pilot_decisions.py`), marked "registrado por Claude desde la hoja de Luis". So the pilot measures
+reviewing the proposals, not the screen. Results: README, "Pilot with two sales reps".
+
 ## Three questions at the end, plus two from discovery
 
 1. What commitment was missing?

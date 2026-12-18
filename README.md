@@ -1,5 +1,30 @@
 # From calls to commitments
 
+## The two-minute story
+
+**The user and the pain.** I talked to a telecom saleswoman who manages her own customers. She is a relative of mine,
+which is a bias worth naming. She writes notes by hand, in a notebook, about ten minutes per call (her estimate). I
+expected to hear that she forgets commitments; she said no: what costs her is **finding** later what she wrote about
+each customer. That changed what I measure.
+
+**What I built.** An app that reads the call transcript and proposes the commitments: what, who and by when, each with
+the exact quote as evidence. The model proposes; code checks the quote is in the call and computes the date; a person
+approves. Approved tasks go to a follow-up list.
+
+**The result.** On 60 new calls, never seen by the session that tuned the prompt, it found 150 of 162 commitments, at
+under one US cent per commitment found. Then two sales reps tried it on six fictional calls each: logging a call by
+hand took 3:27 on average; reviewing the app's proposals, 3:15. With two people that is **no clear saving**, and I say
+so. They approved 13 of 22 proposals without changing anything, and by hand they found no commitment the app had missed.
+
+**What taught me most.** A date that fell on a Sunday ("en dos días hábiles", said on a Friday) passed one rep's review;
+the other, writing by hand, put Tuesday. The code counted calendar days; it counts working days now. A person reviewing
+does not catch everything, so the code has to be right first. And for a salesperson, a tentative idea ("podríamos pasar
+la línea de su hija") is a sales lead she wants to keep.
+
+**What's next.** What the two reps asked for: the screen in Spanish, the list searchable by customer and sorted by date,
+and the time of day kept. Then bringing it to where reps already work and, with customers' authorization, real calls.
+Today every call is fictional and written by AI.
+
 Upload a call transcript. A background worker asks Claude for the commitments in it, each with its quote and line
 range, and **code** checks that the quote really is in the transcript. A person corrects and approves; approved tasks go
 to a follow-up list. Tentative ideas ("we could review the budget") are shown as *left out, with the reason*.
@@ -121,11 +146,13 @@ On **30 fictional calls written by Claude** (see [decisions](docs/decisions.md):
 wrote, not on real calls). Labels proposed by a separate model run (Sonnet 5.5, no context), reviewed by Luis and
 accepted as proposed. Matching rule written before any label: line ranges that share a line, and the same owner.
 
-**Tuning set (20 calls, 36 commitments after c27 L7-8 became tentative on 17 Dec), prompt v3, Opus 5.5:** 35, 35 and 36 of 36
-detected in three runs (35-36 of 37 before that change); 1 invented
-(a tentative taken as firm); the date right in 34-35 of the detected; USD 0.32 per run of 20 calls. The baseline v1 found
-33 of 37, invented 3 and got 23-24 dates right. How it got there, and the error the evaluation found in the date code:
-[decisions](docs/decisions.md).
+**Tuning set (20 calls, 37 commitments), Opus 5.5.** Two label decisions changed it on 17 Dec: c27 L7-8 became
+tentative (36 commitments), then c01 L7 "Con eso cierro la orden" became a conditional commitment (37), both by rules the
+guide declares ([decisions](docs/decisions.md)). With the labels and date code of 17 Dec, recomputed from the saved
+predictions: **prompt v3, 36, 36 and 37 of 37** detected in three runs, 0 invented; **prompt v4, 37, 37 and 37 of 37**,
+0 invented, the date right in 35, 36 and 35 of the detected; USD 0.33 per run of 20 calls. The baseline v1 found 33 of 37
+(before both decisions), invented 3 and got 23-24 dates right. How it got there, and the errors the evaluation found in
+the date code: [decisions](docs/decisions.md).
 
 **Held-out set (10 calls, 22 commitments), one run on 17 Dec 2026, prompt v3 frozen, launched by Luis:**
 
@@ -152,9 +179,62 @@ Paired: both found 128, **only Opus 22, only Haiku 1**, neither 11. **Exact McNe
 thirteen. Totals only: `eval/results/20261217-065923-holdout2-v3.json`.
 
 **What the second set also showed:** dates. Opus got the date right in 124 of 150 here, against 34 of 35 and 35 of 36 (97%) on the
-tuning calls: the date work done on 20 calls did not carry over fully, and it is the first thing to look at next.
-And 17 invented tasks in 60 calls (10 of them a tentative taken as firm) means a reviewer still rejects about one
-proposal in ten.
+tuning calls: the date work done on 20 calls did not carry over fully. And 17 invented tasks in 60 calls (10 of them a
+tentative taken as firm). The held-out files keep totals only, so those misses cannot be read one by one; the next
+step was a set built to look at them.
+
+**Diagnostic set (20 new calls, 60 commitments), 17 Dec.** Written by a separate agent with no context to stress the two
+weak spots (dates said in many ways; tentative against firm). **Its labels were proposed by the no-context model run and
+not reviewed by a person**, so it is for finding errors, not for headline numbers. Prompt v3 with the old date code: 59
+of 60 detected, 3 invented, the date right in 53 of 59. **Every date miss was in the code, not the model:** the phrase
+was copied right and computed wrong ("el viernes 20" went to the next Friday, "entre el 10 y el 12" became one day, "el
+primer día hábil del mes", "en un rato" and, from the pilot, "en dos días hábiles", "mañana en la mañana" and "antes del
+quince"). Fixed with tests. Of the 3 invented, one was a meeting both sides agreed to hold, a rule the guide added after
+v3 was frozen; prompt v4 adds it. The other two are label disagreements. **v4 with the new date code: 59 of 60, 1
+invented, the date right in 58 of 59** (USD 0.43). The held-out sets were **not** run again: their numbers above stay
+those of v3 and the old date code, so they remain clean. The live demo runs v3.
+
+**The judge** (`eval/judge.py`: do these lines support this task?) agreed with Luis's tuning labels in **58 of 64**
+checks (each labelled task on its own lines, and moved onto another task's lines). Five of the six misses were the judge
+saying "not supported" because it sees only the task's lines, without the context before them ("él mismo la recoge ese
+día"). It is **not trusted yet, and no number in this README depends on it**.
+
+## Pilot with two sales reps (17 Dec 2026)
+
+Protocol: [docs/pilot.md](docs/pilot.md). Two telecom sales reps (one is a relative of mine, the same person as the
+discovery conversation; the other a friend of hers, also in telecom sales, for about six years), six new fictional telecom calls
+each, timed by me. Each logged three calls by hand (writing what, who and when) and reviewed the app's proposals for the
+other three; every call was done both ways, by different reps. **They reviewed the proposals on a plain-text copy, not
+on the screen** (a printout of what the app proposed, with the quote, owner, date and what it left out); I wrote their
+decisions down, and they were then recorded through the app's own approve and reject code, marked
+"registrado por Claude desde la hoja de Luis". Proposals made with prompt v3 before the sessions.
+
+| | By hand (3 calls each) | Reviewing the app's proposals (3 each) |
+|---|---|---|
+| Rep 1 | 3:38 per call on average (10:55 in all) | 3:17 (9:50) |
+| Rep 2 | 3:15 (9:45) | 3:13 (9:40) |
+| **Both, 12 calls** | **3:27** | **3:15** |
+
+- **Time:** about 12 seconds less per call (6%). On the same call done both ways, the app was faster in 5 of 6, mostly
+  by 5-10 seconds, and the gap is the size of the difference between the two reps. **With 2 people and 12 calls there
+  is no demonstrated saving.** By hand here means writing after reading the transcript; in her real work she notes during
+  the call.
+- **Proposals (22):** 13 approved unchanged, 6 approved with changes, 3 rejected. Changes: 3 dates the app had left
+  empty (2 were the date-code errors above, now fixed), 2 times of day added to the task ("después de las 10", "en la
+  tarde": the app keeps the day, not the hour), 1 owner.
+- **A date error passed the review:** "en dos días hábiles" on a Friday gave Sunday the 13th; rep 1 approved it, rep 2
+  wrote Tuesday the 15th by hand. Fixed in the code.
+- **By hand they found no commitment the app had missed.** What they wrote in addition were 5 **sales leads** nobody
+  promised (the daughter's line, a card-reader connection, TV, a cheaper plan, a phone model): the app lists them under
+  "left out" as tentative. Rep 1: "eso yo lo anoto, porque es venta".
+- **What the customer promises is read two ways:** rep 1 rejected "the son opens the door" and "he pays at the end of
+  the month" ("eso es del cliente, no mío"); rep 2 wrote both by hand.
+- **What they asked for:** rep 1, the screen in Spanish ("así me toca adivinar algunas palabras") and searching by
+  customer name; rep 2, the list by date, today first. Time spent searching the notebook: "como media hora al día" (rep
+  1), "unos 15 o 20 minutos" (rep 2). Would they use it tomorrow? Rep 1: "si estuviera en español, sí"; rep 2: "sí, es
+  más rápido que el cuaderno si ya viene hecho".
+
+Raw data: `pilot/tiempos.csv` and `pilot/decisiones.csv`. It is a usability pilot on fictional calls, not adoption.
 
 ## Cost
 
@@ -162,24 +242,20 @@ One call through the model (Claude Opus 5.5, effort `low`, Ana's call) cost **US
 from the `runs` table shown in `/jobs`). A daily cap (`DAILY_RUN_CAP`, 40 model calls, every attempt counted) stops a
 loop from spending: past it, jobs wait in `ready` until the next day. The web service is on Render's free plan.
 
-## Status (17 Dec 2026)
+## Status (v1.0, 17 Dec 2026)
 
-Done: steps 1-6 of the plan, the evaluation set and the tuning (step 8). Schema, idempotent upload, a hand-written Postgres queue tested against a real database,
-the two screens, the live demo, and the failures above, built and tested; three of them reproduced live (below). The
-duplicate delivery has no live switch and is shown by its tests.
+Done: steps 1-9 of the plan. Schema, idempotent upload, a hand-written Postgres queue tested against a real database,
+the two screens, the live demo, the failures above (three reproduced live, the duplicate delivery shown by its tests),
+the evaluation (tuning, two held-out sets, a diagnostic set), and a one-session pilot with two sales reps.
 
-Not done yet, and not claimed:
-- **How well it finds commitments on real calls.** The numbers above are on calls written by Claude. The [labelling guide](docs/labelling-guide.md)
-  is written and its open questions are decided. The [30 evaluation calls](eval/calls/README.md) are written. Their
-  labels were **proposed by a separate model run** (Claude Sonnet 5.5, given only the guide and the call: not the case
-  table, not the file name, nothing from the session that wrote the calls), and Luis **reviewed them (most calls read) and
-  accepted them as proposed**; then he split them, 20 for tuning and 10 held out. The scoring code
-  (`eval/scoring.py`, `eval/run_eval.py`, `eval/judge.py`) is written and tested, and has run on the tuning set (above).
-  The judge is written but not calibrated yet, so no result here depends on it.
-  **What the number will and will not say:** every call was written by Claude, so it will measure the app on calls
-  written by Claude, not on real calls.
-- **Whether it saves anyone time.** A one-week pilot with two sales reps, on role-played calls, is planned for
-  4-8 Jan 2027: time to log commitments by hand against reviewing them in the app, and drafts approved unchanged.
+Not done, and not claimed:
+- **How well it finds commitments on real calls.** Every call here was written by AI. Real calls need the customers'
+  authorization first (see Data and Ley 1581).
+- **That it saves time.** The pilot shows no clear saving with two people; a longer pilot, on the screen and in Spanish,
+  is the next measure.
+- **The judge** is written and measured (58 of 64) but not trusted.
+- **Known issues:** the screens are in English; times of day are not kept; after a call is run again, the links in
+  `/commitments` point at the older drafts.
 
 Before building more, one discovery conversation: [what I heard](docs/lo-que-oi.md). The pain it found is finding
 commitments again, not forgetting them.

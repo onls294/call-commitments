@@ -1,15 +1,15 @@
 asesora,orden,llamada,modo,tiempo_mm_ss,comentario
-a1,0,p00-calentamiento,app,,calentamiento: no cuenta
-a1,1,p01,mano,,
-a1,2,p02,app,,
-a1,3,p04,mano,,
-a1,4,p03,app,,
-a1,5,p05,mano,,
-a1,6,p06,app,,
-a2,0,p00-calentamiento,app,,calentamiento: no cuenta
-a2,1,p01,app,,
-a2,2,p02,mano,,
-a2,3,p04,app,,
-a2,4,p03,mano,,
-a2,5,p05,app,,
-a2,6,p06,mano,,
+a1,0,p00-calentamiento,app,,"Preguntó qué es Due; Luis le mostró que la fecha se puede cambiar. Puso 2 dic."
+a1,1,p01,mano,04:10,"Preguntó qué día era la llamada. Luis: haz lo que harías tú. Escribió jueves."
+a1,2,p02,app,03:35,"Se demoró en la tarjeta del hijo: ¿eso es mío o de la clienta?"
+a1,3,p04,mano,02:50,""
+a1,4,p03,app,03:20,"Dijo: aquí no está la fecha y ella sí dijo el 15."
+a1,5,p05,mano,03:55,"Anotó también lo del datáfono: eso es venta."
+a1,6,p06,app,02:55,"Llenó el responsable de cobertura. No notó que el 13 es domingo."
+a2,0,p00-calentamiento,app,,"Sin problemas."
+a2,1,p01,app,04:05,"Leyó la cita de la tarjeta 4 dos veces: esa frase no dice eso. Rechazó."
+a2,2,p02,mano,03:10,""
+a2,3,p04,app,01:50,"Agregó 'en la tarde' a la tarea de Mauricio."
+a2,4,p03,mano,03:30,""
+a2,5,p05,app,03:45,"Aprobó lo de don Julio sin comentar."
+a2,6,p06,mano,03:05,"Escribió martes 15 para la cobertura."

@@ -1,0 +1,25 @@
+asesora,llamada,call_id,propuesta,decision,cambios
+a1,p00-calentamiento,4,1,aprobada_con_cambio,"Due: sin fecha -> 2026-12-02"
+a1,p02,5,1,aprobada_sin_cambio,
+a1,p02,5,2,rechazada,
+a1,p02,5,3,aprobada_sin_cambio,
+a1,p03,6,1,aprobada_sin_cambio,
+a1,p03,6,2,aprobada_con_cambio,"Due: sin fecha -> 2026-12-04 a 2026-12-15"
+a1,p03,6,3,rechazada,
+a1,p03,6,4,aprobada_con_cambio,"Due: sin fecha -> 2026-12-04"
+a1,p06,7,1,aprobada_con_cambio,"Due: sin fecha -> 2026-12-11"
+a1,p06,7,2,aprobada_con_cambio,"Owner: — -> Área de cobertura"
+a1,p06,7,3,aprobada_sin_cambio,
+a1,p06,7,4,aprobada_sin_cambio,
+a2,p00-calentamiento,8,1,aprobada_sin_cambio,
+a2,p01,9,1,aprobada_sin_cambio,
+a2,p01,9,2,aprobada_sin_cambio,
+a2,p01,9,3,aprobada_con_cambio,"Task: Llamar a Hernán para confirmar el código de verificación -> Llamar a Hernán para confirmar el código de verificación (después de las 10 a.m.)"
+a2,p01,9,4,rechazada,
+a2,p04,10,1,aprobada_sin_cambio,
+a2,p04,10,2,aprobada_con_cambio,"Task: Llamar a Yuliana para darle una respuesta sobre el cambio de plan -> Llamar a Yuliana el lunes en la tarde con la respuesta sobre el cambio de plan"
+a2,p05,11,1,aprobada_sin_cambio,
+a2,p05,11,2,aprobada_sin_cambio,
+a2,p05,11,3,aprobada_sin_cambio,
+a2,p05,11,4,aprobada_sin_cambio,
+a2,p05,11,5,aprobada_sin_cambio,
