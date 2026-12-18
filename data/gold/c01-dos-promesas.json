@@ -35,13 +35,20 @@
       "also_lines": [],
       "conditional": false,
       "note": ""
-    }
-  ],
-  "tentative": [
+    },
     {
+      "description": "Cerrar la orden con las cantidades que confirme Óscar",
+      "owner_kind": "speaker",
+      "owner_name": "Marta",
+      "due_phrase": "",
+      "due_start": "",
+      "due_end": "",
       "start_line": 7,
       "end_line": 7,
-      "reason": "Marta says 'Con eso cierro la orden', which depends on Óscar's confirmation and is not a clearly dated, concrete promise; it is borderline and was left as tentative."
+      "also_lines": [],
+      "conditional": true,
+      "note": "Decided by Claude, 17 Dec (Luis can override): a conditional promise is a commitment (guide, 16 Dec)."
     }
-  ]
+  ],
+  "tentative": []
 }
